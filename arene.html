@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -134,7 +134,7 @@
 <h2 class="c-scoreboard__title" id="score-title">Tableau de score</h2>
 <div class="c-stat"><span class="c-stat__label">Manche</span><span class="c-stat__value" data-arena-round>3/3</span></div>
 <div class="c-stat"><span class="c-stat__label">Votre camp</span><span class="c-stat__value" data-arena-side>Contre</span></div>
-<ol class="c-rounds" aria-label="Progression des manches" data-arena-rounds>
+<ol class="c-rounds" role="list" aria-label="Progression des manches" data-arena-rounds>
 <li class="c-rounds__item" data-state="done">1</li><li class="c-rounds__item" data-state="done">2</li><li class="c-rounds__item" data-state="done">3</li>
 </ol>
 <button class="c-button c-button--ai u-js-only" type="button" data-arena-verdict><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-scale"></use></svg> Voir la fiche du juge</button>
@@ -160,11 +160,11 @@
 <dialog class="c-dialog" aria-labelledby="juge-title" data-judge-dialog>
 <div class="c-dialog__inner">
 <div class="c-dialog__head"><h2 id="juge-title" class="h3"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-scale"></use></svg> Fiche du juge</h2>
-<form method="dialog"><button class="c-button c-button--ghost c-button--icon" aria-label="Fermer la fiche"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></form></div>
+<form method="dialog"><button type="submit" class="c-button c-button--ghost c-button--icon" aria-label="Fermer la fiche"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></form></div>
 <ul class="c-scorecard" role="list" data-judge-scores></ul>
 <p data-judge-feedback></p>
 <p class="c-ai-label" data-judge-label><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-ai"></use></svg> Généré par IA locale — peut contenir des erreurs</p>
-<form method="dialog" class="c-dialog__actions"><button class="c-button c-button--primary">Fermer</button></form>
+<form method="dialog" class="c-dialog__actions"><button type="submit" class="c-button c-button--primary">Fermer</button></form>
 </div>
 </dialog>
 </main>
