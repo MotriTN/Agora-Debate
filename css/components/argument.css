@@ -1,0 +1,86 @@
+/* Argument column + item. Pro and con columns have an icon + label heading; colour is a reinforcement. */
+.c-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.c-side__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block-end: var(--space-2);
+  border-block-end: 3px solid currentColor;
+  font-size: var(--font-size-4);
+}
+
+.c-side--pro .c-side__title {
+  color: var(--color-pro);
+}
+
+.c-side--con .c-side__title {
+  color: var(--color-con);
+}
+
+.c-argument {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-inline-start-width: 5px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.c-argument--pro {
+  border-inline-start-color: var(--color-pro);
+}
+
+.c-argument--con {
+  border-inline-start-color: var(--color-con);
+}
+
+.c-argument__text {
+  font-size: var(--font-size-1);
+}
+
+.c-argument__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-0);
+}
+
+.c-argument__author {
+  font-weight: 600;
+}
+
+.c-argument__translation {
+  padding: var(--space-3);
+  border-radius: var(--radius-1);
+  background-color: var(--color-ai-soft);
+}
+
+.c-vote {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.c-vote__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  & [aria-pressed="true"] {
+    --_border: var(--color-accent);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+}
