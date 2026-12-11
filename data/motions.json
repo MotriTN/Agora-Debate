@@ -1,0 +1,206 @@
+{
+  "themes": {
+    "education": "Éducation",
+    "technologie": "Technologie",
+    "travail": "Travail",
+    "societe": "Société",
+    "environnement": "Environnement"
+  },
+  "motions": [
+    {
+      "id": "smartphones-lycee",
+      "title": "Faut-il interdire les smartphones au lycée ?",
+      "theme": "education",
+      "status": "ouvert",
+      "trending": true,
+      "votes": { "pro": 128, "con": 94 },
+      "context": "Plusieurs pays ont restreint l'usage du téléphone à l'école. Les partisans y voient un remède à la distraction et au harcèlement ; les opposants rappellent que le smartphone est aussi un outil d'apprentissage et de sécurité.",
+      "pro": [
+        { "id": "sl-p1", "author": "Lina_K", "votes": 41, "text": "Les notifications coupent la concentration : il faut plusieurs minutes pour revenir pleinement à une tâche après chaque interruption. Sans téléphone, les cours redeviennent un temps d'attention continue." },
+        { "id": "sl-p2", "author": "Yassine.d", "votes": 33, "text": "L'interdiction réduit les occasions de harcèlement en ligne pendant la journée : moins de photos prises à l'insu des élèves, moins de messages humiliants partagés en direct dans la cour." },
+        { "id": "sl-p3", "author": "Prof_Hela", "votes": 27, "text": "Les récréations sans écran favorisent les échanges en face à face. Le lycée est l'un des derniers lieux où les jeunes peuvent apprendre à se parler sans intermédiaire." },
+        { "id": "sl-p4", "author": "Mehdi_B", "votes": 15, "text": "Une règle commune est plus simple à faire respecter qu'une tolérance au cas par cas, qui crée des inégalités entre les classes et épuise les enseignants." }
+      ],
+      "con": [
+        { "id": "sl-c1", "author": "Sarra.m", "votes": 38, "text": "Le smartphone est un outil pédagogique : dictionnaire, calculatrice, quiz interactifs, accès aux ressources. L'interdire revient à se priver d'un ordinateur que presque tous les élèves possèdent déjà." },
+        { "id": "sl-c2", "author": "Karim_92", "votes": 29, "text": "Les familles veulent pouvoir joindre leurs enfants en cas d'urgence ou de changement d'emploi du temps. Une interdiction totale ignore ce besoin de sécurité." },
+        { "id": "sl-c3", "author": "Nour_debat", "votes": 21, "text": "Interdire n'apprend rien : mieux vaut former les élèves à un usage raisonné, qu'ils devront de toute façon maîtriser une fois adultes." }
+      ],
+      "summary": "Le camp Pour met en avant la concentration, la lutte contre le harcèlement et la qualité des relations en présence. Le camp Contre défend l'usage pédagogique, la sécurité des familles et l'éducation à un usage responsable plutôt que la prohibition.",
+      "sources": [
+        { "title": "UNESCO : Rapport mondial de suivi sur l'éducation (technologie dans l'éducation)", "url": "https://www.unesco.org/gem-report/fr" },
+        { "title": "Ministère de l'Éducation nationale (France)", "url": "https://www.education.gouv.fr/" }
+      ]
+    },
+    {
+      "id": "ia-examens",
+      "title": "L'IA doit-elle corriger les examens ?",
+      "theme": "technologie",
+      "status": "ouvert",
+      "trending": true,
+      "votes": { "pro": 76, "con": 131 },
+      "context": "Les outils d'IA savent déjà noter des QCM et proposer une évaluation de copies rédigées. Faut-il leur confier la correction des examens, en partie ou en totalité ?",
+      "pro": [
+        { "id": "ia-p1", "author": "Adam.tech", "votes": 30, "text": "Une IA applique le même barème à toutes les copies, sans fatigue ni effet d'ordre : la quarantième copie est notée comme la première." },
+        { "id": "ia-p2", "author": "Rim_S", "votes": 22, "text": "Les enseignants gagneraient des heures de correction qu'ils pourraient consacrer à l'accompagnement individuel des élèves en difficulté." },
+        { "id": "ia-p3", "author": "Oussama", "votes": 14, "text": "Un retour détaillé et immédiat sur chaque erreur aide davantage à progresser qu'une note seule rendue trois semaines plus tard." }
+      ],
+      "con": [
+        { "id": "ia-c1", "author": "Prof_Hela", "votes": 47, "text": "Un modèle peut reproduire des biais présents dans ses données d'entraînement et pénaliser des styles d'écriture moins courants, sans que personne ne s'en aperçoive." },
+        { "id": "ia-c2", "author": "Sarra.m", "votes": 39, "text": "Une note d'examen engage l'avenir d'un élève : il doit pouvoir demander des comptes à une personne responsable, pas à un système opaque." },
+        { "id": "ia-c3", "author": "Yassine.d", "votes": 28, "text": "L'originalité et le raisonnement personnel sont difficiles à évaluer automatiquement ; on risque de récompenser les copies conformes plutôt que les copies brillantes." },
+        { "id": "ia-c4", "author": "Lina_K", "votes": 17, "text": "Les élèves apprendraient vite à écrire « pour la machine », ce qui appauvrirait l'écriture au lieu de la développer." }
+      ],
+      "summary": "Le Pour souligne l'équité du barème, le temps libéré pour les enseignants et la rapidité du retour. Le Contre insiste sur les biais, la responsabilité humaine d'une décision à fort enjeu et le risque d'uniformiser l'écriture.",
+      "sources": [
+        { "title": "UNESCO : Orientations pour l'IA générative dans l'éducation et la recherche", "url": "https://www.unesco.org/fr/digital-education/artificial-intelligence" },
+        { "title": "CNIL : Intelligence artificielle", "url": "https://www.cnil.fr/fr/intelligence-artificielle" }
+      ]
+    },
+    {
+      "id": "teletravail-droit",
+      "title": "Le télétravail doit-il devenir un droit ?",
+      "theme": "travail",
+      "status": "ouvert",
+      "trending": true,
+      "votes": { "pro": 152, "con": 88 },
+      "context": "Le télétravail s'est généralisé dans de nombreux métiers de bureau. La question est de savoir s'il doit rester une faveur négociée ou devenir un droit que le salarié peut demander dès que son poste le permet.",
+      "pro": [
+        { "id": "tt-p1", "author": "Mehdi_B", "votes": 44, "text": "Moins de trajets, c'est du temps rendu aux salariés, moins de fatigue et moins d'émissions liées aux déplacements quotidiens." },
+        { "id": "tt-p2", "author": "Rim_S", "votes": 36, "text": "Un droit clair protège les salariés contre l'arbitraire : aujourd'hui, deux collègues au même poste peuvent être traités différemment selon leur manager." },
+        { "id": "tt-p3", "author": "Karim_92", "votes": 25, "text": "Le télétravail ouvre l'emploi aux personnes en situation de handicap et à celles qui vivent loin des grandes villes." }
+      ],
+      "con": [
+        { "id": "tt-c1", "author": "Nour_debat", "votes": 31, "text": "Le travail en équipe, la formation des nouveaux et la créativité reposent en partie sur les échanges informels, difficiles à recréer à distance." },
+        { "id": "tt-c2", "author": "Adam.tech", "votes": 24, "text": "Un droit général crée une inégalité entre les métiers qui peuvent être exercés à distance et ceux qui ne le peuvent pas, comme la santé ou le commerce." },
+        { "id": "tt-c3", "author": "Lina_K", "votes": 19, "text": "Les petites entreprises n'ont pas toujours les moyens d'équiper et de sécuriser des postes à domicile pour chaque salarié." }
+      ],
+      "summary": "Le Pour défend le temps gagné, l'égalité de traitement et l'inclusion. Le Contre met en garde contre l'isolement des équipes, la fracture entre métiers et le coût pour les petites structures.",
+      "sources": [
+        { "title": "Organisation internationale du Travail : télétravail", "url": "https://www.ilo.org/fr" },
+        { "title": "Service-Public.fr : le télétravail dans le secteur privé", "url": "https://www.service-public.fr/" }
+      ]
+    },
+    {
+      "id": "transports-gratuits",
+      "title": "Faut-il rendre les transports publics gratuits ?",
+      "theme": "societe",
+      "status": "ouvert",
+      "trending": false,
+      "votes": { "pro": 97, "con": 85 },
+      "context": "Quelques villes ont supprimé le ticket de bus ou de tramway. Est-ce une mesure sociale et écologique à généraliser, ou une fausse bonne idée qui prive les réseaux de ressources ?",
+      "pro": [
+        { "id": "tg-p1", "author": "Yassine.d", "votes": 34, "text": "La gratuité rend la ville accessible aux ménages modestes, aux étudiants et aux personnes âgées, pour qui le prix du transport limite les déplacements." },
+        { "id": "tg-p2", "author": "Sarra.m", "votes": 27, "text": "Inciter à laisser la voiture au garage réduit les embouteillages, la pollution de l'air et les émissions de gaz à effet de serre." },
+        { "id": "tg-p3", "author": "Mehdi_B", "votes": 18, "text": "La vente et le contrôle des titres coûtent cher : une partie des recettes de billetterie sert seulement à financer ce système." }
+      ],
+      "con": [
+        { "id": "tg-c1", "author": "Adam.tech", "votes": 32, "text": "Sans recettes de billetterie, il faut financer le réseau par l'impôt, au risque de réduire les investissements dans les nouvelles lignes et la fréquence." },
+        { "id": "tg-c2", "author": "Prof_Hela", "votes": 26, "text": "Les nouveaux usagers sont souvent d'anciens piétons ou cyclistes plutôt que des automobilistes : le gain écologique est alors faible." },
+        { "id": "tg-c3", "author": "Nour_debat", "votes": 15, "text": "Des tarifs sociaux ciblés aident les personnes qui en ont besoin sans faire payer aux contribuables les trajets de ceux qui peuvent payer." }
+      ],
+      "summary": "Le Pour avance l'accès à la ville pour tous, l'effet sur la pollution et l'économie du système de billetterie. Le Contre questionne le financement, le report modal réel et préfère une tarification sociale ciblée.",
+      "sources": [
+        { "title": "UITP : Union internationale des transports publics", "url": "https://www.uitp.org/" },
+        { "title": "ADEME : mobilité et transports", "url": "https://www.ademe.fr/" }
+      ]
+    },
+    {
+      "id": "reseaux-age",
+      "title": "Les réseaux sociaux doivent-ils vérifier l'âge ?",
+      "theme": "technologie",
+      "status": "ouvert",
+      "trending": false,
+      "votes": { "pro": 143, "con": 61 },
+      "context": "La plupart des réseaux sociaux fixent un âge minimum, mais se contentent d'une simple déclaration. Faut-il imposer une vraie vérification de l'âge à l'inscription ?",
+      "pro": [
+        { "id": "ra-p1", "author": "Prof_Hela", "votes": 49, "text": "Une règle d'âge que personne ne contrôle n'existe pas vraiment : des enfants très jeunes sont exposés à des contenus et à des contacts qui ne leur sont pas destinés." },
+        { "id": "ra-p2", "author": "Rim_S", "votes": 31, "text": "On vérifie l'âge pour acheter de l'alcool ou jouer en ligne ; il est cohérent de le faire pour des services qui influencent fortement les adolescents." },
+        { "id": "ra-p3", "author": "Karim_92", "votes": 22, "text": "Une vérification obligatoire soulage les parents, qui ne peuvent pas surveiller seuls chaque application installée sur le téléphone de leur enfant." }
+      ],
+      "con": [
+        { "id": "ra-c1", "author": "Adam.tech", "votes": 27, "text": "Vérifier l'âge suppose souvent de transmettre une pièce d'identité ou un visage : on crée de nouvelles bases de données sensibles, exposées aux fuites." },
+        { "id": "ra-c2", "author": "Lina_K", "votes": 19, "text": "Les adolescents contourneront le contrôle avec des comptes empruntés ou des outils de contournement, et iront vers des espaces encore moins modérés." },
+        { "id": "ra-c3", "author": "Oussama", "votes": 11, "text": "L'anonymat protège aussi des jeunes isolés qui cherchent de l'aide ou une communauté sans pouvoir en parler autour d'eux." }
+      ],
+      "summary": "Le Pour défend la protection effective des mineurs, la cohérence avec d'autres contrôles d'âge et l'aide aux parents. Le Contre souligne les risques pour la vie privée, l'efficacité limitée et la valeur de l'anonymat.",
+      "sources": [
+        { "title": "CNIL : contrôle de l'âge en ligne", "url": "https://www.cnil.fr/fr" },
+        { "title": "UNICEF : les enfants et le numérique", "url": "https://www.unicef.org/fr" }
+      ]
+    },
+    {
+      "id": "nucleaire-avenir",
+      "title": "Le nucléaire est-il une énergie d'avenir ?",
+      "theme": "environnement",
+      "status": "clos",
+      "trending": false,
+      "votes": { "pro": 118, "con": 112 },
+      "context": "Face à l'urgence climatique, certains pays relancent le nucléaire tandis que d'autres en sortent. Faut-il en faire un pilier de la production d'électricité des prochaines décennies ?",
+      "pro": [
+        { "id": "nu-p1", "author": "Oussama", "votes": 42, "text": "Le nucléaire produit une électricité très peu émettrice de CO₂ sur l'ensemble de son cycle de vie, comparable à l'éolien." },
+        { "id": "nu-p2", "author": "Mehdi_B", "votes": 35, "text": "Il fournit une production stable, jour et nuit, qui complète les énergies renouvelables dont la production varie avec la météo." },
+        { "id": "nu-p3", "author": "Adam.tech", "votes": 21, "text": "Une centrale occupe peu de surface au sol pour la quantité d'énergie qu'elle produit." },
+        { "id": "nu-p4", "author": "Karim_92", "votes": 12, "text": "Les pays qui maîtrisent cette filière gagnent en indépendance énergétique vis-à-vis des importations de gaz et de pétrole." }
+      ],
+      "con": [
+        { "id": "nu-c1", "author": "Sarra.m", "votes": 44, "text": "Les déchets à vie longue restent dangereux pendant des milliers d'années et aucune solution de stockage n'est pleinement opérationnelle partout." },
+        { "id": "nu-c2", "author": "Nour_debat", "votes": 33, "text": "Les nouveaux réacteurs prennent souvent plus de dix ans à construire et dépassent leur budget, alors que l'urgence climatique impose d'agir vite." },
+        { "id": "nu-c3", "author": "Lina_K", "votes": 25, "text": "Un accident, même rare, a des conséquences humaines et territoriales considérables et durables." }
+      ],
+      "summary": "Débat clos, presque à égalité. Le Pour retient la faible empreinte carbone, la stabilité de production et l'indépendance. Le Contre retient les déchets, les délais et coûts de construction et le risque d'accident.",
+      "sources": [
+        { "title": "GIEC (IPCC) : rapports d'évaluation", "url": "https://www.ipcc.ch/" },
+        { "title": "Agence internationale de l'énergie atomique", "url": "https://www.iaea.org/" }
+      ]
+    },
+    {
+      "id": "notes-ecole",
+      "title": "Faut-il supprimer les notes à l'école ?",
+      "theme": "education",
+      "status": "ouvert",
+      "trending": false,
+      "votes": { "pro": 89, "con": 104 },
+      "context": "Certaines écoles remplacent les notes chiffrées par des évaluations par compétences ou des appréciations écrites. Faut-il généraliser cette approche ?",
+      "pro": [
+        { "id": "ne-p1", "author": "Nour_debat", "votes": 35, "text": "La note chiffrée résume tout en un nombre et génère du stress ; une évaluation par compétences dit précisément ce qui est acquis et ce qui reste à travailler." },
+        { "id": "ne-p2", "author": "Lina_K", "votes": 26, "text": "Les élèves qui accumulent les mauvaises notes finissent par se décourager et décrocher, alors qu'ils progressent parfois réellement." },
+        { "id": "ne-p3", "author": "Rim_S", "votes": 16, "text": "Sans classement, la coopération entre élèves remplace la compétition." }
+      ],
+      "con": [
+        { "id": "ne-c1", "author": "Karim_92", "votes": 37, "text": "Une note est simple à comprendre pour les élèves comme pour les familles ; les grilles de compétences sont souvent jugées floues." },
+        { "id": "ne-c2", "author": "Oussama", "votes": 30, "text": "L'orientation et les admissions dans le supérieur s'appuient sur des résultats comparables : supprimer les notes déplace la sélection vers d'autres critères moins transparents." },
+        { "id": "ne-c3", "author": "Yassine.d", "votes": 18, "text": "Pour beaucoup d'élèves, une bonne note est une motivation concrète et une reconnaissance de l'effort fourni." }
+      ],
+      "summary": "Le Pour vise une évaluation plus précise, moins anxiogène et plus coopérative. Le Contre défend la lisibilité de la note, la comparabilité pour l'orientation et sa valeur de motivation.",
+      "sources": [
+        { "title": "OCDE : Regards sur l'éducation", "url": "https://www.oecd.org/fr/education/" },
+        { "title": "Réseau Canopé : évaluation des apprentissages", "url": "https://www.reseau-canope.fr/" }
+      ]
+    },
+    {
+      "id": "vote-obligatoire",
+      "title": "Le vote doit-il être obligatoire ?",
+      "theme": "societe",
+      "status": "clos",
+      "trending": false,
+      "votes": { "pro": 66, "con": 121 },
+      "context": "Dans quelques pays, voter est une obligation légale assortie d'une petite amende. Faut-il adopter ce système pour lutter contre l'abstention ?",
+      "pro": [
+        { "id": "vo-p1", "author": "Rim_S", "votes": 29, "text": "Quand tout le monde vote, les élus représentent l'ensemble de la population et pas seulement les groupes qui se déplacent le plus." },
+        { "id": "vo-p2", "author": "Mehdi_B", "votes": 20, "text": "L'obligation pousse chacun à s'informer un minimum et fait du vote une habitude civique dès la majorité." },
+        { "id": "vo-p3", "author": "Prof_Hela", "votes": 12, "text": "Avec un vote blanc reconnu, l'obligation n'impose aucun choix de candidat, seulement une participation." }
+      ],
+      "con": [
+        { "id": "vo-c1", "author": "Yassine.d", "votes": 45, "text": "Ne pas voter est aussi une manière de s'exprimer ; contraindre au vote porte atteinte à la liberté de chacun." },
+        { "id": "vo-c2", "author": "Adam.tech", "votes": 33, "text": "Un électeur forcé et mal informé peut voter au hasard, ce qui n'améliore pas la qualité de la décision collective." },
+        { "id": "vo-c3", "author": "Sarra.m", "votes": 24, "text": "L'abstention est un symptôme : mieux vaut traiter ses causes (défiance, offre politique, accès au vote) que masquer le problème par une amende." }
+      ],
+      "summary": "Débat clos, majorité Contre. Le Pour défend la représentativité et la culture civique, avec un vote blanc reconnu. Le Contre invoque la liberté, la qualité du vote et préfère traiter les causes de l'abstention.",
+      "sources": [
+        { "title": "International IDEA : vote obligatoire", "url": "https://www.idea.int/" },
+        { "title": "Vie-publique.fr : participation électorale", "url": "https://www.vie-publique.fr/" }
+      ]
+    }
+  ]
+}

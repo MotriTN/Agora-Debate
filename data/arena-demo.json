@@ -1,0 +1,26 @@
+{
+  "motion": "smartphones-lycee",
+  "userSide": "con",
+  "note": "Match de démonstration écrit à la main pour montrer le déroulé d'une partie quand l'IA locale n'est pas disponible.",
+  "rounds": [
+    {
+      "user": "Le smartphone est un outil d'apprentissage : dictionnaire, calculatrice, quiz. L'interdire, c'est priver la classe d'un ordinateur que presque chaque élève possède déjà.",
+      "ai": "C'est vrai qu'il peut servir en cours, mais l'outil n'est pas neutre : chaque notification interrompt l'attention. Les établissements peuvent prêter des tablettes configurées pour l'école, sans réseaux sociaux. Pourquoi faudrait-il que l'outil personnel, conçu pour capter l'attention, soit l'outil pédagogique ?"
+    },
+    {
+      "user": "Parce que l'école doit préparer à la vie réelle. Les élèves utiliseront leur téléphone toute leur vie : mieux vaut leur apprendre à le maîtriser que de le cacher dans un casier.",
+      "ai": "Apprendre l'usage raisonné est important, mais cela peut se faire dans des séances encadrées, pas en laissant le téléphone disponible toute la journée. On n'apprend pas à conduire en laissant les clés de voiture à disposition pendant les cours. Une règle claire libère aussi les élèves de la pression sociale d'être joignables en permanence."
+    },
+    {
+      "user": "La comparaison avec la voiture est exagérée : un téléphone ne met la vie de personne en danger. Et les parents ont besoin de joindre leurs enfants en cas d'urgence.",
+      "ai": "Bien vu, l'analogie avait ses limites. Pour les urgences, l'établissement reste joignable et le téléphone peut rester éteint dans le sac plutôt que confisqué. Une interdiction d'usage, et non de possession, répond donc à la fois au besoin de sécurité et à l'objectif de concentration."
+    }
+  ],
+  "verdict": {
+    "logique": 7,
+    "preuves": 5,
+    "clarte": 8,
+    "respect": 9,
+    "feedback": "Arguments clairs et respectueux, avec une bonne réfutation de l'analogie de la voiture. Pour progresser : appuyer chaque affirmation sur une source ou un exemple chiffré, et anticiper le compromis « interdiction d'usage, pas de possession »."
+  }
+}
