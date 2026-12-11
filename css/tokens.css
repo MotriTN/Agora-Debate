@@ -31,6 +31,7 @@
   --ink-light: oklch(93% 0.013 75.4);         /* #EDE7DF */
   --night: oklch(18.9% 0.009 75.1);           /* #16130F */
   --night-raised: oklch(23.8% 0.011 73.4);    /* #221E19 */
+  --night-deep: oklch(15% 0.008 75);
 
   --stone-50: oklch(98% 0.005 78.3);
   --stone-100: oklch(94.5% 0.009 78.3);
@@ -117,7 +118,7 @@
     color-scheme: dark;
     --color-bg: var(--night);
     --color-surface: var(--night-raised);
-    --color-surface-sunken: oklch(15% 0.008 75);
+    --color-surface-sunken: var(--night-deep);
     --color-text: var(--ink-light);
     --color-text-muted: var(--stone-400);
     --color-border: var(--stone-700);
@@ -148,7 +149,7 @@
   color-scheme: dark;
   --color-bg: var(--night);
   --color-surface: var(--night-raised);
-  --color-surface-sunken: oklch(15% 0.008 75);
+  --color-surface-sunken: var(--night-deep);
   --color-text: var(--ink-light);
   --color-text-muted: var(--stone-400);
   --color-border: var(--stone-700);

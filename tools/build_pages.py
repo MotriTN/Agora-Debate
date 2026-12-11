@@ -83,7 +83,7 @@ def card(m, heading="h3"):
 
 
 def head(title, desc, page):
-    return f"""<!doctype html>
+    return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -477,7 +477,7 @@ def build_arene():
 <h2 class="c-scoreboard__title" id="score-title">Tableau de score</h2>
 <div class="c-stat"><span class="c-stat__label">Manche</span><span class="c-stat__value" data-arena-round>3/3</span></div>
 <div class="c-stat"><span class="c-stat__label">Votre camp</span><span class="c-stat__value" data-arena-side>Contre</span></div>
-<ol class="c-rounds" aria-label="Progression des manches" data-arena-rounds>
+<ol class="c-rounds" role="list" aria-label="Progression des manches" data-arena-rounds>
 <li class="c-rounds__item" data-state="done">1</li><li class="c-rounds__item" data-state="done">2</li><li class="c-rounds__item" data-state="done">3</li>
 </ol>
 <button class="c-button c-button--ai u-js-only" type="button" data-arena-verdict>{icon('scale')} Voir la fiche du juge</button>
@@ -500,11 +500,11 @@ def build_arene():
 <dialog class="c-dialog" aria-labelledby="juge-title" data-judge-dialog>
 <div class="c-dialog__inner">
 <div class="c-dialog__head"><h2 id="juge-title" class="h3">{icon('scale')} Fiche du juge</h2>
-<form method="dialog"><button class="c-button c-button--ghost c-button--icon" aria-label="Fermer la fiche">{icon('close')}</button></form></div>
+<form method="dialog"><button type="submit" class="c-button c-button--ghost c-button--icon" aria-label="Fermer la fiche">{icon('close')}</button></form></div>
 <ul class="c-scorecard" role="list" data-judge-scores></ul>
 <p data-judge-feedback></p>
 <p class="c-ai-label" data-judge-label>{icon('ai')} Généré par IA locale — peut contenir des erreurs</p>
-<form method="dialog" class="c-dialog__actions"><button class="c-button c-button--primary">Fermer</button></form>
+<form method="dialog" class="c-dialog__actions"><button type="submit" class="c-button c-button--primary">Fermer</button></form>
 </div>
 </dialog>
 </main>
@@ -625,7 +625,7 @@ def build_proposer():
 <div class="c-dialog__inner">
 <h2 id="merci-title" class="h3">{icon('check')} Merci, argument enregistré</h2>
 <p data-confirm-text>Votre argument est enregistré sur cet appareil.</p>
-<form method="dialog" class="c-dialog__actions"><a class="c-button" href="debats.html">Voir les motions</a><button class="c-button c-button--primary">Fermer</button></form>
+<form method="dialog" class="c-dialog__actions"><a class="c-button" href="debats.html">Voir les motions</a><button type="submit" class="c-button c-button--primary">Fermer</button></form>
 </div>
 </dialog>
 </main>
