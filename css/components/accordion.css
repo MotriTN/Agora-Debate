@@ -1,0 +1,62 @@
+/* Accordion built on <details>/<summary>: works without JS, keyboard-native. */
+.c-accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  overflow: hidden;
+
+  & + & {
+    margin-block-start: var(--space-3);
+  }
+
+  &[open] {
+    border-color: var(--color-accent);
+  }
+
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size var(--duration-base) var(--ease-out), content-visibility var(--duration-base) allow-discrete;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.c-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 3rem;
+  padding: var(--space-3) var(--space-5);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.4em;
+    line-height: 1;
+    color: var(--color-accent);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  [open] > &::after {
+    transform: rotate(45deg);
+  }
+}
+
+.c-accordion__body {
+  padding: 0 var(--space-5) var(--space-5);
+}

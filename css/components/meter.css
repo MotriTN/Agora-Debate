@@ -1,0 +1,60 @@
+/* Pour/Contre meter. Value via --pro (percentage). Labels carry icon + text, so colour is never alone. */
+.c-meter {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.c-meter__bar {
+  display: flex;
+  block-size: 0.6rem;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background-color: var(--color-con);
+}
+
+.c-meter__fill {
+  inline-size: var(--pro, 50%);
+  background-color: var(--color-pro);
+  border-inline-end: 2px solid var(--color-surface);
+  transition: inline-size var(--duration-slow) var(--ease-out);
+}
+
+.c-meter__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-0);
+  font-weight: 600;
+}
+
+.c-meter__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  & .u-icon {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+}
+
+.c-meter__label--pro {
+  color: var(--color-pro);
+}
+
+.c-meter__label--con {
+  color: var(--color-con);
+}
+
+/* Meter fill animation on load (and on scroll in extras.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .c-meter__fill {
+    animation: meter-fill var(--duration-slow) var(--ease-out) both;
+  }
+}
+
+@keyframes meter-fill {
+  from {
+    inline-size: 0;
+  }
+}

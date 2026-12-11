@@ -1,0 +1,78 @@
+/* Motion card. Container query: horizontal layout when the card itself is ≥ 28rem wide. */
+.c-motion-card-wrap {
+  container: motion-card / inline-size;
+}
+
+.c-motion-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  block-size: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-accent);
+  }
+
+  & img {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  @container motion-card (width >= 28rem) {
+    grid-template-columns: 11rem 1fr;
+    grid-template-rows: auto;
+
+    & img {
+      block-size: 100%;
+      aspect-ratio: auto;
+    }
+  }
+}
+
+.c-motion-card__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.c-motion-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.c-motion-card__title {
+  font-size: var(--font-size-3);
+
+  & a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    /* Whole card clickable, one link in the tab order. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
+
+.c-motion-card__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-0);
+}
