@@ -93,3 +93,17 @@
     scroll-behavior: auto;
   }
 }
+
+/* Heading-size helpers for visually smaller headings that keep the right outline level. */
+.h3 {
+  font-size: var(--font-size-3);
+}
+
+.h4 {
+  font-size: var(--font-size-2);
+}
+
+/* `hidden` must win over component display values (layer order, no !important needed). */
+[hidden] {
+  display: none;
+}
