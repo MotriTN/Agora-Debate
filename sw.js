@@ -1,0 +1,94 @@
+/*
+ * Comment ça marche : le service worker est un script qui se place entre le site et le
+ * réseau. À l'installation, il met en cache la « coquille » (pages, CSS, JS, polices,
+ * icônes). Ensuite : fichiers statiques = cache d'abord (rapide, marche hors ligne) ;
+ * données JSON = réseau d'abord (toujours à jour), cache en secours ; page inconnue
+ * hors ligne = offline.html. Tous les chemins sont relatifs au dossier du site.
+ */
+const VERSION = 'agora-v1';
+const SHELL = [
+  './', 'index.html', 'debats.html', 'debat.html', 'arene.html', 'proposer.html', 'a-propos.html', 'offline.html',
+  'manifest.webmanifest', 'assets/icons/favicon.svg', 'assets/icons/icon-192.png',
+  'assets/fonts/fraunces-var.woff2', 'assets/fonts/inter-var.woff2',
+  'assets/img/hero-800.avif', 'assets/img/hero-800.webp', 'assets/img/hero-800.jpg',
+  "css/base.css",
+  "css/components/accordion.css",
+  "css/components/ai-panel.css",
+  "css/components/arena.css",
+  "css/components/argument.css",
+  "css/components/badge.css",
+  "css/components/button.css",
+  "css/components/dialog.css",
+  "css/components/extras.css",
+  "css/components/field.css",
+  "css/components/footer.css",
+  "css/components/header.css",
+  "css/components/meter.css",
+  "css/components/motion-card.css",
+  "css/components/sections.css",
+  "css/layout.css",
+  "css/main.css",
+  "css/reset.css",
+  "css/tokens.css",
+  "css/utilities.css",
+  "js/a11y.js",
+  "js/ai/ai-core.js",
+  "js/ai/arena.js",
+  "js/ai/coach.js",
+  "js/ai/judge.js",
+  "js/ai/prompts.js",
+  "js/ai/steelman.js",
+  "js/ai/summarize.js",
+  "js/ai/translate.js",
+  "js/filters.js",
+  "js/form.js",
+  "js/main.js",
+  "js/menu.js",
+  "js/pwa.js",
+  "js/render.js",
+  "js/storage.js",
+  "js/theme.js",
+  "js/vote.js",
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+async function networkFirst(request) {
+  const cache = await caches.open(VERSION);
+  try {
+    const response = await fetch(request);
+    if (response.ok) cache.put(request, response.clone());
+    return response;
+  } catch {
+    return (await cache.match(request)) ?? Response.error();
+  }
+}
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request, { ignoreSearch: request.mode === 'navigate' });
+  if (cached) return cached;
+  try {
+    const response = await fetch(request);
+    if (response.ok) (await caches.open(VERSION)).put(request, response.clone());
+    return response;
+  } catch {
+    if (request.mode === 'navigate') return caches.match('offline.html');
+    return Response.error();
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  event.respondWith(request.url.endsWith('.json') ? networkFirst(request) : cacheFirst(request));
+});

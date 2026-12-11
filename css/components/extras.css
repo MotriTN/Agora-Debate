@@ -1,0 +1,55 @@
+/* Progressive extras: cross-document View Transitions and scroll-driven animations.
+   Everything is gated by @supports and prefers-reduced-motion, so older browsers just skip it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-base);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Section reveal as it enters the viewport. */
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+
+    /* Meter fills when scrolled into view. */
+    .c-meter__fill {
+      animation: meter-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* Reading progress bar on the debate detail page. */
+    .c-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      block-size: 4px;
+      background-color: var(--color-ai-decor);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
