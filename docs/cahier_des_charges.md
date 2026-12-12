@@ -3,7 +3,7 @@
 > **Debate, don't fight.** نتناقشو، ما نتخاصموش
 
 Projet d'intégration web réalisé seul par **Mohamed Trigui** (ESC Sfax, 2026–2027).
-Contraintes du cours : HTML5, CSS3 et JavaScript (modules ES) uniquement, sans framework ni bibliothèque. Le contenu de départ est dans `data/*.json` et recopié dans le HTML ; chaque page reste utilisable sans JavaScript.
+Contraintes du cours : HTML5, CSS3 et JavaScript (modules ES) uniquement, sans framework ni bibliothèque. **Aucun backend** : le contenu est dans `data/*.json` et dans le HTML, les contributions sont enregistrées dans le navigateur ; chaque page reste utilisable sans JavaScript.
 
 ## 1. Idée
 
@@ -89,15 +89,15 @@ Comptes et mots de passe, messagerie privée, publicité, IA dans le cloud, appl
 ```
 *.html (10 pages générées par tools/build_pages.py)   manifest.webmanifest   sw.js
 css/main.css → @layer reset, tokens, base, layout, components, utilities
-js/main.js (initialisation par page)   js/api.js (REST Supabase OU démo)   js/identity.js   js/config.js
+js/main.js (initialisation par page)   js/api.js (données locales)   js/identity.js
 js/thread.js filters.js home.js form.js profile.js observatory.js moderation.js magnetic.js
 js/ai/ ai-core prompts summarize steelman translate coach arena judge
-supabase/ schema.sql seed.sql      data/ motions.json arena-demo.json
+data/ motions.json arena-demo.json
 assets/ img (avif/webp/jpg × 480/800/1200) icons fonts
-tools/ build_pages.py build_seed.py generate_images.py generate_maquettes.py contrast-check.mjs check_site.py capture.py
+tools/ build_pages.py generate_images.py generate_maquettes.py contrast-check.mjs check_site.py capture.py
 ```
 
-- **Données** : PostgreSQL (Supabase) interrogé par `fetch()` sur l'API REST, sans SDK. Le public ne lit que des **vues** et n'écrit que via des **fonctions** qui vérifient identité, longueur, mots interdits (dont Derja), limites de publication et état du débat. Sans configuration : **mode démo** dans `localStorage`, même interface.
+- **Données (sans backend)** : le contenu de départ est dans `data/motions.json` et recopié dans le HTML. Avec JavaScript, il est chargé par `fetch()` puis enregistré dans `localStorage` ; toutes les actions (débat, argument, vote, signalement, modération) modifient cette copie locale avec les règles qu'appliquerait un serveur : identité d'appareil, longueur, mots interdits (dont Derja), limites de publication, débats clos. Le prototype montre l'expérience complète sur un appareil ; le partage entre utilisateurs demanderait un serveur, exclu par le cours.
 - **Modération** : masquage automatique à 3 signalements ; rôle modérateur par code d'invitation ; journal public.
 - **CSS** : jetons sur deux niveaux (primitives OKLCH → rôles sémantiques), thème sombre par remappage, BEM `c-` / `l-` / `u-`, imbrication native, sans `!important`, container queries (carte, tableau de score).
 - **Extras** : View Transitions, animations au défilement, Popover API, `<dialog>`, PWA, effet magnétique (pointeur fin uniquement, coupé sous `prefers-reduced-motion`).
@@ -137,4 +137,4 @@ Générées par `tools/generate_maquettes.py`.
 
 ## 11. Évolution du projet
 
-V1 « Agora » (plateforme d'entraînement au débat avec IA, PR #1–#9) → V2 réseau social en ligne (Supabase, modération, observatoire) → V3 **Hiwar**, adaptation tunisienne (PR #10–#13). Détails dans `journal_developpement.md`.
+V1 « Agora » (plateforme d'entraînement au débat avec IA, PR #1–#9) → V2 réseau social (modération, observatoire) → V3 **Hiwar**, adaptation tunisienne (PR #10–#13) → mise en conformité « aucun backend » (PR #14). Détails dans `journal_developpement.md`.

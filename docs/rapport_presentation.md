@@ -1,6 +1,6 @@
 # Rapport de présentation : Hiwar · حوار
 
-Captures réalisées avec Playwright (Chromium headless) via `tools/capture.py` : mobile 390 px et desktop 1440 px, thèmes clair et sombre, mode démo, animations réduites.
+Captures réalisées avec Playwright (Chromium headless) via `tools/capture.py` : mobile 390 px et desktop 1440 px, thèmes clair et sombre, données locales, animations réduites.
 
 ## Accueil (index.html)
 
@@ -13,7 +13,7 @@ Hero avec la porte de Sidi Bou Saïd et le slogan « Debate, don't fight · نت
 
 ## Débats (debats.html)
 
-Onglets Trending / New / Divided / Active, filtres thème + recherche (formulaire GET sans JS, filtrage serveur avec JS, URL synchronisée), popover de filtres sur mobile, grille de cartes avec container query, badges « Featured » et « Sensitive ».
+Onglets Trending / New / Divided / Active, filtres thème + recherche (formulaire GET sans JS, filtrage par la couche de données avec JS, URL synchronisée), popover de filtres sur mobile, grille de cartes avec container query, badges « Featured » et « Sensitive ».
 
 | | Clair | Sombre |
 |---|---|---|
@@ -22,7 +22,7 @@ Onglets Trending / New / Divided / Active, filtres thème + recherche (formulair
 
 ## Débat (debat.html?id=)
 
-Position Pour/Contre anonyme avec jauge et courbe sur 14 jours, note « sujet sensible », contexte + synthèse des modérateurs, répartition par génération, colonnes Pour/Contre triées par force (votes + 3 × changements d'avis), réfutations imbriquées, actions Convincing / Changed my mind / Rebut / Report / Delete, composer, aides IA repliées, outils modérateur, dialogs de signalement et de synthèse, pastille « N nouveaux arguments » en ligne.
+Position Pour/Contre anonyme avec jauge et courbe sur 14 jours, note « sujet sensible », contexte + synthèse des modérateurs, répartition par génération, colonnes Pour/Contre triées par force (votes + 3 × changements d'avis), réfutations imbriquées, actions Convincing / Changed my mind / Rebut / Report / Delete, composer, aides IA repliées, outils modérateur, dialogs de signalement et de synthèse.
 
 | | Clair | Sombre |
 |---|---|---|

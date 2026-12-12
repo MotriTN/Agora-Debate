@@ -2,10 +2,9 @@
  * How it works: the service worker sits between the site and the network. On
  * install it caches the shell (pages, CSS, JS, fonts, icons). Then: static files =
  * cache first (fast, works offline); JSON data = network first, cache as backup;
- * an unknown page while offline = offline.html. Cross-origin calls (the Supabase
- * API) are never cached. All paths are relative to the site folder.
+ * an unknown page while offline = offline.html. All paths are relative to the site folder.
  */
-const VERSION = 'hiwar-v1';
+const VERSION = 'hiwar-v2';
 const SHELL = [
   './', 'index.html', 'debats.html', 'debat.html', 'arene.html', 'proposer.html', 'profil.html', 'observatoire.html', 'moderation.html', 'a-propos.html', 'offline.html',
   'manifest.webmanifest', 'assets/icons/favicon.svg', 'assets/icons/icon-192.png', 'data/motions.json', 'data/arena-demo.json',
@@ -42,11 +41,11 @@ const SHELL = [
   'js/ai/summarize.js',
   'js/ai/translate.js',
   'js/api.js',
-  'js/config.js',
   'js/filters.js',
   'js/form.js',
   'js/home.js',
   'js/identity.js',
+  'js/magnetic.js',
   'js/main.js',
   'js/menu.js',
   'js/moderation.js',

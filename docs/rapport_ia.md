@@ -13,7 +13,7 @@
 |---|---|
 | Claude (chat) | Planification initiale |
 | Claude Code | Code, données, scripts, docs, commits et PR |
-| PostgreSQL 16 local | Test du schéma Supabase (droits, RPC, modération) |
+| PostgreSQL 16 local | Test du prototype de backend (retiré du rendu) |
 | Python (cairo, Pillow) | Illustrations, maquettes, génération des pages et du seed |
 | html-validate, Node | Validation HTML, contrôle des contrastes |
 | Playwright (Chromium) | Tests avec / sans JS, parcours utilisateur, captures |
@@ -32,31 +32,27 @@
 10. `now let's close everything up, I don't have so much tokens, if you'll do anything, do it fast, we can get to the project that we made from the beggining` · `shouldn't it be in arabic with better UI/UX ?`
 11. `fix the github gradually, and make a read me, let's close up the project it's late`
 12. `change this : Nqéchou, ma n'tkhasmouch , this is not understandable at all. make the read me perfect and complete all the deliverables,`
+13. `@Description_Projet_Intégration_Web.md recheck that the project respects the requirements:` · `fix the project and fix the readme and prepare the deliverables and put them in place`
 
 ## 4. Cas d'usage, extraits et validation
 
-### Cas 1 : base de données sans compte (Supabase)
+### Cas 1 : prototype de backend, puis retrait (esprit critique)
 
-```sql
-create function public._auth(p_id uuid, p_secret text) returns void ...
-  if not exists (select 1 from profiles where id = p_id
-     and secret_hash = encode(sha256(convert_to(p_secret, 'UTF8')), 'hex')) then
-    raise exception 'Unknown identity: please reload the page.';
-```
+À la demande « it works online not local », Claude Code a écrit un schéma Supabase (PostgreSQL, RLS, fonctions) et l'a testé sur un PostgreSQL 16 local : accès direct aux tables refusé, usurpation refusée, insultes refusées, limites de publication, masquage à 3 signalements, actions réservées aux modérateurs. Un bug a été trouvé et corrigé (valeur NULL dans l'historique des positions).
 
-Testé par Claude Code sur PostgreSQL 16 avec le rôle `anon` : accès direct aux tables refusé, usurpation refusée, insulte refusée, vote pour soi refusé, débat clos figé, limite de publication, masquage à 3 signalements, actions réservées aux modérateurs, appareil bloqué en lecture seule. Un bug a été trouvé et corrigé (changement de position depuis « aucune position » écrivait NULL).
+**Proposition rejetée** : à la relecture de l'énoncé (« Aucun backend »), ce backend a été **retiré du rendu** (PR #14). La plateforme fonctionne avec `data/motions.json` et `localStorage`. Le prototype reste dans l'historique Git comme piste d'évolution.
 
 #### Validation par l'auteur
-- [ ] Projet Supabase créé, `schema.sql` et `seed.sql` exécutés
-- [ ] Deux navigateurs (membre / modérateur) testés en ligne
+- [ ] Vérifier qu'aucun fichier ne dépend d'un serveur (`grep -ri supabase .`)
 - [ ] Décision : …
 
-### Cas 2 : couche de données et mode démo
+### Cas 2 : couche de données locale
 
-`js/api.js` expose la même interface en ligne (fetch REST) et en démo (localStorage). Parcours vérifié par Playwright en démo : créer un débat, publier, réfuter, voter, « Changed my mind », signaler, devenir modérateur, restaurer, épingler, profil, observatoire ; zéro erreur console.
+`js/api.js` charge `data/motions.json` par `fetch()`, l'enregistre dans `localStorage` et applique les règles (longueurs, mots interdits, limites, débats clos, signalements, rôle modérateur). Parcours vérifié par Playwright : créer un débat (sujet sensible), déclarer génération et gouvernorat, prendre position, signaler, devenir modérateur, voir la file, consulter l'observatoire ; zéro erreur console.
 
 #### Validation par l'auteur
 - [ ] Parcours refait à la main sur mobile et ordinateur
+- [ ] Bouton « Reset data » testé
 - [ ] Décision : …
 
 ### Cas 3 : adaptation tunisienne
@@ -91,6 +87,7 @@ Les fonctions IA n'ont pas été exécutées avec un vrai modèle pendant la ses
 
 ## 5. Limites connues
 
-- Mode démo : un seul signalement suffit à masquer un contenu (trois en ligne) ; la pastille « nouveaux arguments » n'existe qu'en ligne.
+- Sans serveur, les contributions restent dans le navigateur de chaque utilisateur ; un seul signalement suffit à masquer un contenu (la communauté est simulée par un seul appareil).
+- Le projet a été réalisé seul alors que l'énoncé prévoit des groupes de 3 à 4 ; les commits ont été créés par Claude Code (co-signature dans chaque message).
 - L'interface est en anglais ; une version arabe (RTL) avec navigation mobile par onglets est la prochaine étape proposée.
 - Les sources des débats pointent vers les pages d'accueil d'institutions réelles ; les pseudonymes et votes sont fictifs.
