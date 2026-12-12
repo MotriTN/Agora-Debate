@@ -167,6 +167,30 @@ PAGES = {
             FOOTER_D,
         ],
     },
+    "profil": {
+        "title": "Profil (profil.html)",
+        "mobile": [HEADER_M, (240, [("En-tête profil : avatar · pseudo · badges · 4 statistiques", 1)]),
+                   (280, [("Modifier : pseudo · bio · génération · gouvernorat (facultatifs)", 1)]),
+                   (220, [("Mes arguments", 1)]), (220, [("Classement", 1)]), FOOTER_M],
+        "desktop": [HEADER_D, (200, [("En-tête profil : avatar · pseudo · badges · statistiques", 1)]),
+                    (420, [([("Modifier le profil", 220), ("Mes arguments", 180)], 0.66), ("Classement (aside)", 0.34)]), FOOTER_D],
+    },
+    "observatoire": {
+        "title": "Observatoire (observatoire.html)",
+        "mobile": [HEADER_M, (120, [("Bannière + h1 « How Tunisia thinks »", 1)]), (150, [("Chiffres clés (grille)", 1)]),
+                   (200, [("Opinion par thème", 1)]), (200, [("Où l'on change d'avis", 1)]), (240, [("Fossé générationnel", 1)]),
+                   (200, [("Arguments les plus convaincants", 1)]), (100, [("Données ouvertes : CSV / JSON", 1)]), FOOTER_M],
+        "desktop": [HEADER_D, (140, [("Bannière + h1", 1)]), (100, [("Chiffres clés", 1)]),
+                    (220, [("Opinion par thème", 0.5), ("Où l'on change d'avis", 0.5)]), (220, [("Fossé générationnel (cartes)", 1)]),
+                    (200, [("Arguments les plus convaincants", 1)]), (90, [("Données ouvertes", 1)]), FOOTER_D],
+    },
+    "moderation": {
+        "title": "Modération (moderation.html)",
+        "mobile": [HEADER_M, (120, [("Bannière + h1", 1)]), (160, [("Code modérateur (si membre)", 1)]),
+                   (260, [("File de signalements (si modérateur)", 1)]), (220, [("Journal public", 1)]), (160, [("Règles", 1)]), FOOTER_M],
+        "desktop": [HEADER_D, (140, [("Bannière + h1", 1)]),
+                    (480, [([("Code / file de signalements", 260), ("Journal public", 200)], 0.66), ("Règles des modérateurs (aside)", 0.34)]), FOOTER_D],
+    },
     "offline": {
         "title": "Hors ligne (offline.html)",
         "mobile": [
