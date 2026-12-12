@@ -155,7 +155,7 @@ FOOTER = f"""<footer class="c-footer">
 <div class="c-footer__grid">
 <div>
 <p class="c-logo">{icon('logo')}<span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></p>
-<p class="u-muted" lang="aeb">Nqéchou, ma n'tkhasmouch.</p><p class="u-muted">Tunisia's open debate square: argue with sources, in Derja, Arabic, French or English, without an account and without insults.</p>
+<p class="u-muted"><strong>Debate, don't fight.</strong> <span lang="ar" dir="rtl">نتناقشو، ما نتخاصموش</span></p><p class="u-muted">Tunisia's open debate square: argue with sources, in Derja, Arabic, French or English, without an account and without insults.</p>
 <p><button class="c-button c-button--small c-button--ghost u-js-only" type="button" aria-pressed="false" data-saver>{icon('offline')} Data saver</button></p>
 </div>
 <div>
@@ -263,8 +263,8 @@ def build_index():
 <section class="c-hero l-hero" aria-labelledby="hero-title">
 <div>
 <p class="u-eyebrow">Tunisia's debate square · <span lang="ar">ساحة الحوار</span></p>
-<h1 id="hero-title"><span lang="aeb">Nqéchou,</span> <em lang="aeb">ma n'tkhasmouch.</em></h1>
-<p class="c-hero__translation">We debate, we don't fight.</p>
+<h1 id="hero-title">Debate, <em>don't fight.</em></h1>
+<p class="c-hero__translation" lang="ar" dir="rtl">نتناقشو، ما نتخاصموش</p>
 <p class="u-lead">From the bac to the price of water, from Sfax to Tataouine: open a debate, defend your side with sources, rebut, and say so when someone changed your mind. Every generation, every region, no account.</p>
 <div class="c-hero__actions">
 <a class="c-button c-button--primary" href="debats.html">See the debates {icon('arrow')}</a>
