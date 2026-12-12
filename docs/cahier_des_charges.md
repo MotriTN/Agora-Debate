@@ -78,6 +78,7 @@ flowchart TD
 - **Lignes rouges** : pas de personnes nommées, pas de régionalisme (jihawiya), pas d'attaque contre une religion, pas de diffamation ; la loi tunisienne sanctionne la diffamation et les fausses informations en ligne (dont le décret-loi 2022-54).
 - **Langues** : Derja (lettres arabes ou latines), arabe standard, français, anglais ; `dir="auto"` sur les textes des utilisateurs.
 - **Générations et régions** : facultatives, uniquement dans des totaux anonymes.
+- **Navigation mobile** : barre d'onglets en bas d'écran, menu « Plus » accessible.
 - **Débit** : mobile d'abord, mode « Data saver » qui masque les images décoratives.
 
 ### Hors périmètre

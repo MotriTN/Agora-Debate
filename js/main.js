@@ -18,13 +18,18 @@ function initShell() {
   const link = document.querySelector('[data-me-link]');
   if (link) link.innerHTML = `${avatar(me.pseudo, me.hue, 'sm')}<span class="c-me-link__name">${me.pseudo.replace(/[<>&]/g, '')}</span>`;
   const banner = document.querySelector('[data-mode-banner]');
-  if (banner) {
+  if (banner && !load('banner-closed', false)) {
     banner.hidden = false;
-    banner.innerHTML = `<div class="l-container"><span><strong>Prototype:</strong> no server, your debates and votes are saved in this browser only.</span>
-<button class="c-button c-button--small c-button--ghost" type="button" data-reset-demo>Reset data</button></div>`;
+    banner.innerHTML = `<div class="l-container"><span>Prototype: your posts are saved in this browser only.</span>
+<button class="c-mode-banner__btn" type="button" data-reset-demo>Reset data</button>
+<button class="c-mode-banner__btn" type="button" aria-label="Close this message" data-close-banner>✕</button></div>`;
     banner.querySelector('[data-reset-demo]').addEventListener('click', () => {
       resetDemo();
       location.reload();
+    });
+    banner.querySelector('[data-close-banner]').addEventListener('click', () => {
+      save('banner-closed', true);
+      banner.hidden = true;
     });
   }
 }

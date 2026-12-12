@@ -1,8 +1,9 @@
 /*
- * How it works: without JS the navigation is a plain visible list of links. With
- * JS, on small screens the list collapses behind a "Menu" button that updates
- * aria-expanded; Escape closes it and returns focus to the button, and a click
- * outside closes it too.
+ * How it works: on small screens the navigation is a tab bar at the bottom of the
+ * screen. Without JS every link is visible. With JS, the secondary links (Practice,
+ * Profile, Moderation, About) fold behind a "More" button that updates
+ * aria-expanded; Escape closes the panel and returns focus to the button, and a
+ * click outside closes it too.
  */
 export function initMenu() {
   const nav = document.querySelector('[data-nav]');
@@ -13,7 +14,7 @@ export function initMenu() {
   const setOpen = (open, { focusToggle = false } = {}) => {
     nav.toggleAttribute('data-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    if (label) label.textContent = open ? 'Close' : 'Menu';
+    if (label) label.textContent = open ? 'Close' : 'More';
     toggle.querySelector('use')?.setAttribute('href', open ? '#i-close' : '#i-menu');
     if (!open && focusToggle) toggle.focus();
   };
@@ -21,7 +22,7 @@ export function initMenu() {
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     setOpen(open);
-    if (open) nav.querySelector('a')?.focus();
+    if (open) nav.querySelector('.c-nav__more a')?.focus();
   });
 
   document.addEventListener('keydown', (event) => {
