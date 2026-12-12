@@ -1,12 +1,11 @@
 /*
- * Comment ça marche : l'Arène oppose l'utilisateur à un adversaire IA en 3 manches.
- * - Au clic sur « Commencer », on crée une session LanguageModel avec initialPrompts :
- *   un prompt système qui fixe la motion, le camp de l'IA (l'opposé de l'utilisateur)
- *   et les règles (court, respectueux, réfuter puis argumenter).
- * - À chaque envoi, la réponse arrive en flux (promptStreaming) dans une bulle ;
- *   le bouton Stop l'interrompt (AbortController). La session garde le fil du débat.
- * - Après la 3e manche, judge.js note la transcription et l'historique est sauvegardé.
- * Sans IA locale, la page garde le match de démonstration écrit à la main.
+ * How it works: the Arena pits the user against an AI opponent over 3 rounds.
+ * - On "Start", we create a LanguageModel session with initialPrompts: a system
+ *   prompt fixing the motion, the AI's side (opposite to the user's) and the rules.
+ * - Each reply streams (promptStreaming) into a bubble; Stop interrupts it
+ *   (AbortController). The session keeps the debate's memory.
+ * - After round 3, judge.js scores the transcript and the history is saved.
+ * Without on-device AI, the page keeps the hand-written demo match.
  */
 import { languageModelOptions, create, stream, withStop, isAbort } from './ai-core.js';
 import { OPPONENT_SYSTEM } from './prompts.js';
@@ -15,7 +14,7 @@ import { load, push } from '../storage.js';
 import { announce } from '../a11y.js';
 
 const ROUNDS = 3;
-const SIDE_LABEL = { pro: 'Pour', con: 'Contre' };
+const SIDE_LABEL = { pro: 'For', con: 'Against' };
 
 const $ = (sel) => document.querySelector(sel);
 const escapeHTML = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -24,7 +23,7 @@ function bubble(who, text = '') {
   const li = document.createElement('li');
   li.className = `c-bubble c-bubble--${who}`;
   const icon = who === 'user' ? 'users' : 'ai';
-  const name = who === 'user' ? 'Vous' : 'Adversaire IA';
+  const name = who === 'user' ? 'You' : 'AI opponent';
   li.innerHTML = `<span class="c-bubble__who"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-${icon}"></use></svg> ${name}</span><span></span>`;
   li.lastElementChild.textContent = text;
   $('[data-arena-thread]').append(li);
@@ -48,7 +47,7 @@ function renderHistory() {
     .slice(0, 5)
     .map(
       (h) =>
-        `<li class="c-history__item"><strong>${escapeHTML(h.title)}</strong><br>${SIDE_LABEL[h.side]} · ${h.score}/40 · ${new Date(h.date).toLocaleDateString('fr-FR')}</li>`,
+        `<li class="c-history__item"><strong>${escapeHTML(h.title)}</strong><br>${SIDE_LABEL[h.side]} · ${h.score}/40 · ${new Date(h.date).toLocaleDateString('en-GB')}</li>`,
     )
     .join('');
 }
@@ -67,7 +66,7 @@ export async function initArena() {
     try {
       showVerdict(lastVerdict ?? (await loadDemoVerdict()), { generated });
     } catch {
-      announce('Fiche indisponible');
+      announce('Scorecard unavailable');
     }
   });
 
@@ -102,7 +101,7 @@ export async function initArena() {
     state = { motionId, title, side, round: 1, transcript: [] };
     thread.replaceChildren();
     $('[data-arena-heading]').textContent = title;
-    $('[data-arena-sub]').textContent = `Vous défendez le camp ${SIDE_LABEL[side]}. L'IA défend le camp ${SIDE_LABEL[aiSide]}. Ouvrez la manche 1.`;
+    $('[data-arena-sub]').textContent = `You defend ${SIDE_LABEL[side]}. The AI defends ${SIDE_LABEL[aiSide]}. Open round 1.`;
     $('[data-arena-side]').textContent = SIDE_LABEL[side];
     setRound(1);
     lastVerdict = null;
@@ -115,9 +114,9 @@ export async function initArena() {
       );
       composer.hidden = false;
       input.focus();
-      announce('Match lancé, manche 1');
+      announce('Match started, round 1');
     } catch {
-      $('[data-arena-sub]').textContent = "Impossible de démarrer le modèle sur cet appareil.";
+      $('[data-arena-sub]').textContent = 'Cannot start the model on this device.';
     } finally {
       startButton.disabled = false;
     }
@@ -135,17 +134,17 @@ export async function initArena() {
     const message = input.value.trim();
     input.value = '';
     bubble('user', message);
-    state.transcript.push(`Étudiant (manche ${state.round}) : ${message}`);
+    state.transcript.push(`Student (round ${state.round}): ${message}`);
     const target = bubble('ai');
     composer.querySelector('[type="submit"]').disabled = true;
     try {
       const reply = await withStop(stop, (signal) =>
         stream(session.promptStreaming(message, { signal }), target, { onChunk: () => target.scrollIntoView({ block: 'nearest' }) }),
       );
-      state.transcript.push(`IA : ${reply}`);
+      state.transcript.push(`AI: ${reply}`);
     } catch (error) {
-      target.textContent += isAbort(error) ? ' (interrompu)' : 'Réponse impossible.';
-      state.transcript.push(`IA : ${target.textContent}`);
+      target.textContent += isAbort(error) ? ' (stopped)' : 'No answer.';
+      state.transcript.push(`AI: ${target.textContent}`);
     } finally {
       composer.querySelector('[type="submit"]').disabled = false;
     }
@@ -153,7 +152,7 @@ export async function initArena() {
     if (state.round < ROUNDS) {
       state.round += 1;
       setRound(state.round);
-      announce(`Manche ${state.round}`);
+      announce(`Round ${state.round}`);
       input.focus();
       return;
     }
@@ -162,7 +161,7 @@ export async function initArena() {
     composer.hidden = true;
     session.destroy();
     session = null;
-    $('[data-arena-sub]').textContent = 'Match terminé. Le juge IA délibère…';
+    $('[data-arena-sub]').textContent = 'Match over. The AI judge is deliberating…';
     try {
       lastVerdict = await judge({
         title: state.title,
@@ -174,10 +173,10 @@ export async function initArena() {
       generated = true;
       push('arena-history', { title: state.title, side: state.side, score: total(lastVerdict), date: new Date().toISOString() }, 10);
       renderHistory();
-      $('[data-arena-sub]').textContent = `Match terminé : ${total(lastVerdict)}/40.`;
+      $('[data-arena-sub]').textContent = `Match over: ${total(lastVerdict)}/40.`;
       showVerdict(lastVerdict, { generated: true });
     } catch {
-      $('[data-arena-sub]').textContent = 'Le juge IA n’a pas pu rendre sa fiche.';
+      $('[data-arena-sub]').textContent = 'The AI judge could not return a scorecard.';
     }
   });
 }

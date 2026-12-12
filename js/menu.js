@@ -1,8 +1,8 @@
 /*
- * Comment ça marche : sans JS, la navigation est une simple liste de liens visible.
- * Avec JS, sur petit écran, la liste est repliée derrière un bouton « Menu ».
- * Le bouton met à jour aria-expanded, la touche Échap referme le menu et rend le
- * focus au bouton, et un clic en dehors le referme aussi.
+ * How it works: without JS the navigation is a plain visible list of links. With
+ * JS, on small screens the list collapses behind a "Menu" button that updates
+ * aria-expanded; Escape closes it and returns focus to the button, and a click
+ * outside closes it too.
  */
 export function initMenu() {
   const nav = document.querySelector('[data-nav]');
@@ -13,7 +13,7 @@ export function initMenu() {
   const setOpen = (open, { focusToggle = false } = {}) => {
     nav.toggleAttribute('data-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    if (label) label.textContent = open ? 'Fermer' : 'Menu';
+    if (label) label.textContent = open ? 'Close' : 'Menu';
     toggle.querySelector('use')?.setAttribute('href', open ? '#i-close' : '#i-menu');
     if (!open && focusToggle) toggle.focus();
   };

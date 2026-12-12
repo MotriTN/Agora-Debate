@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile · Hiwar</title>
+<meta name="description" content="Pseudonymous profiles and the leaderboard of Hiwar debaters.">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { const t = JSON.parse(localStorage.getItem('hiwar:theme')); if (t) document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem('hiwar:data-saver'))) document.documentElement.classList.add('is-data-saver'); } catch (e) {}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="l-page" data-page="profile">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="u-visually-hidden">
+  <!-- Hand-written 24×24 stroke icons. Used with <svg class="u-icon"><use href="#i-name"/></svg>. -->
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M8 28V14a8 8 0 0 1 16 0v14M5 28h22"/><path d="M12 28V16a4 4 0 0 1 8 0v12"/><circle cx="13.5" cy="21" r=".6"/><circle cx="18.5" cy="21" r=".6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-pro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-con" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0ZM19 7l-3 7a3 3 0 0 0 6 0Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 5h10M8 3v2M5 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8"/><path d="m13 21 4-10 4 10M14.5 17.5h5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5Z"/><path d="m11.5 13.5 3-3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 11v9H4v-9ZM7 11l4-8a2.5 2.5 0 0 1 2.5 3L13 9h5.5a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.1 20H7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 5-2.8M22 8.5A15 15 0 0 0 11 5M5 12a10 10 0 0 1 4-2M19 12a10 10 0 0 0-3-1.8M8.5 15.5a5 5 0 0 1 7 0M12 19v.5M3 3l18 18"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9Z"/></symbol>
+</svg>
+<a class="c-skip-link" href="#contenu">Skip to content</a>
+<header class="c-header">
+<div class="l-container c-header__inner">
+<a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></a>
+<nav class="c-nav" aria-label="Main navigation" data-nav>
+<button class="c-button c-button--ghost c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>Menu</span></button>
+<ul class="c-nav__list" id="nav-list" role="list">
+<li><a class="c-nav__link" href="index.html">Home</a></li>
+<li><a class="c-nav__link" href="debats.html">Debates</a></li>
+<li><a class="c-nav__link" href="proposer.html">Start a debate</a></li>
+<li><a class="c-nav__link" href="observatoire.html">Observatory</a></li>
+<li><a class="c-nav__link" href="arene.html">Practice</a></li>
+<li><a class="c-nav__link" href="a-propos.html">About</a></li>
+</ul>
+</nav>
+<a class="c-me-link u-js-only" href="profil.html" data-me-link><span class="c-avatar c-avatar--sm" aria-hidden="true">?</span><span class="c-me-link__name">My profile</span></a>
+<button class="c-button c-button--ghost c-button--icon c-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" data-theme-toggle>
+<svg class="u-icon c-theme-toggle__sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
+<svg class="u-icon c-theme-toggle__moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+</button>
+</div>
+</header>
+<div class="c-mode-banner" data-mode-banner hidden></div>
+<main id="contenu" class="l-main">
+<div class="l-container">
+<div data-profile-head>
+<header class="c-page-head">
+<picture><source type="image/avif" srcset="assets/img/banner-profile-480.avif 480w, assets/img/banner-profile-800.avif 800w, assets/img/banner-profile-1200.avif 1200w" sizes="(width >= 75rem) 75rem, 100vw"><source type="image/webp" srcset="assets/img/banner-profile-480.webp 480w, assets/img/banner-profile-800.webp 800w, assets/img/banner-profile-1200.webp 1200w" sizes="(width >= 75rem) 75rem, 100vw"><img class="c-page-banner" src="assets/img/banner-profile-800.jpg" srcset="assets/img/banner-profile-480.jpg 480w, assets/img/banner-profile-800.jpg 800w, assets/img/banner-profile-1200.jpg 1200w" sizes="(width >= 75rem) 75rem, 100vw" width="1200" height="480" alt="" loading="lazy" decoding="async"></picture>
+<p class="u-eyebrow">Profile</p>
+<h1>Profiles and leaderboard</h1>
+<p class="u-lead">No account on Hiwar: your profile is a username created on this device. It counts your arguments, the “Convincing” votes and the minds you changed.</p>
+</header>
+</div>
+<noscript><p class="c-noscript">Your personal profile requires JavaScript. Here is the leaderboard of the starting debates.</p></noscript>
+<div class="l-sidebar l-sidebar--end">
+<div class="l-stack" style="--stack-gap: var(--space-6)">
+<section class="c-guidelines u-js-only" data-profile-edit hidden aria-labelledby="edit-title">
+<h2 class="h4" id="edit-title">Edit my profile</h2>
+<form class="c-form" novalidate data-profile-form>
+<div class="c-field"><label class="c-field__label" for="pseudo">Username</label>
+<input class="c-field__control" id="pseudo" name="pseudo" type="text" required minlength="2" maxlength="32" autocomplete="nickname" aria-describedby="pseudo-hint"><p class="c-field__hint" id="pseudo-hint">2 to 32 characters. Avoid your real name.</p></div>
+<div class="c-field"><label class="c-field__label" for="bio">Bio</label>
+<textarea class="c-field__control" id="bio" name="bio" rows="3" maxlength="280"></textarea></div>
+<div class="c-field"><label class="c-field__label" for="generation">Generation (optional)</label>
+<select class="c-field__control" id="generation" name="generation" aria-describedby="demo-hint"><option value="">Prefer not to say</option></select></div>
+<div class="c-field"><label class="c-field__label" for="region">Governorate (optional)</label>
+<select class="c-field__control" id="region" name="region" aria-describedby="demo-hint"><option value="">Prefer not to say</option></select>
+<p class="c-field__hint" id="demo-hint">Only used in anonymous totals (“How generations stand”, Observatory). Never shown next to your stances.</p></div>
+<p><button class="c-button c-button--primary" type="submit"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Save</button></p>
+</form>
+</section>
+<section aria-labelledby="args-title" data-profile-args-section hidden>
+<h2 class="h3" id="args-title">Arguments</h2>
+<ul class="c-activity" role="list" data-profile-args></ul>
+</section>
+</div>
+<aside class="l-stack" aria-labelledby="board-title">
+<section class="c-guidelines">
+<h2 class="h4" id="board-title"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg> Leaderboard</h2>
+<p class="u-muted">By minds changed, then “Convincing” votes.</p>
+<ol class="c-leaderboard" data-leaderboard>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 0" aria-hidden="true">YS</span><strong>Yasmine_Sfax</strong><span class="u-muted">179 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 47" aria-hidden="true">PM</span><strong>Prof_Mounira</strong><span class="u-muted">151 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 94" aria-hidden="true">AK</span><strong>Aziz.Kef</strong><span class="u-muted">151 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 141" aria-hidden="true">ST</span><strong>Skander_TN</strong><span class="u-muted">144 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 188" aria-hidden="true">IB</span><strong>Ines_Bizerte</strong><span class="u-muted">144 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 235" aria-hidden="true">DS</span><strong>Dr_Slim</strong><span class="u-muted">143 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 282" aria-hidden="true">NS</span><strong>Nour_Sousse</strong><span class="u-muted">140 convinced</span></li>
+<li class="c-leaderboard__item"><span class="c-avatar c-avatar--sm" style="--hue: 329" aria-hidden="true">HG</span><strong>Hamza.Gafsa</strong><span class="u-muted">128 convinced</span></li>
+</ol>
+</section>
+</aside>
+</div>
+</div>
+</main>
+<footer class="c-footer">
+<div class="l-container">
+<div class="c-footer__grid">
+<div>
+<p class="c-logo"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></p>
+<p class="u-muted" lang="aeb">Nqéchou, ma n'tkhasmouch.</p><p class="u-muted">Tunisia's open debate square: argue with sources, in Derja, Arabic, French or English, without an account and without insults.</p>
+<p><button class="c-button c-button--small c-button--ghost u-js-only" type="button" aria-pressed="false" data-saver><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-offline"></use></svg> Data saver</button></p>
+</div>
+<div>
+<h2 class="c-footer__title">Explore</h2>
+<ul class="c-footer__list" role="list">
+<li><a href="debats.html">All debates</a></li>
+<li><a href="proposer.html">Start a debate</a></li>
+<li><a href="observatoire.html">Observatory</a></li>
+<li><a href="arene.html">Practice room</a></li>
+</ul>
+</div>
+<div>
+<h2 class="c-footer__title">Community</h2>
+<ul class="c-footer__list" role="list">
+<li><a href="profil.html">Profiles and leaderboard</a></li>
+<li><a href="moderation.html">Moderation and public log</a></li>
+<li><a href="a-propos.html#charter">Debate charter</a></li>
+<li><a href="a-propos.html#privacy">Privacy</a></li>
+</ul>
+</div>
+</div>
+<p class="c-footer__legal">Made in Sfax · Web integration project: Mohamed Trigui, ESC Sfax, 2026–2027. Starting debates and usernames are fictional.</p>
+</div>
+</footer>
+<div class="u-visually-hidden" aria-live="polite" data-announcer></div>
+<div class="c-toasts" role="status" aria-live="polite" data-toasts></div>
+</body>
+</html>

@@ -18,5 +18,6 @@
 @import url("components/ai-panel.css") layer(components);
 @import url("components/arena.css") layer(components);
 @import url("components/sections.css") layer(components);
+@import url("components/social.css") layer(components);
 @import url("components/extras.css") layer(components);
 @import url("utilities.css") layer(utilities);

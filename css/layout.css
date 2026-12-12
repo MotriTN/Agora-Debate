@@ -154,3 +154,17 @@
     grid-template-columns: 1.4fr 1fr;
   }
 }
+
+/* Grid children may shrink below their content width (prevents horizontal overflow). */
+.l-sidebar > *,
+.l-split > *,
+.l-debate > *,
+.l-arena > * {
+  min-inline-size: 0;
+}
+
+.l-debate--two {
+  @media (width >= 80rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

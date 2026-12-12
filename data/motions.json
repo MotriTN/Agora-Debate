@@ -1,205 +1,210 @@
 {
   "themes": {
-    "education": "Éducation",
-    "technologie": "Technologie",
-    "travail": "Travail",
-    "societe": "Société",
-    "environnement": "Environnement"
+    "education": "Education",
+    "society": "Society",
+    "economy": "Economy",
+    "environment": "Environment",
+    "culture": "Culture"
   },
   "motions": [
     {
-      "id": "smartphones-lycee",
-      "title": "Faut-il interdire les smartphones au lycée ?",
+      "id": "bac-25-percent",
+      "title": "Should the 25% year-grade rule in the bac be abolished?",
       "theme": "education",
-      "status": "ouvert",
+      "status": "open",
       "trending": true,
-      "votes": { "pro": 128, "con": 94 },
-      "context": "Plusieurs pays ont restreint l'usage du téléphone à l'école. Les partisans y voient un remède à la distraction et au harcèlement ; les opposants rappellent que le smartphone est aussi un outil d'apprentissage et de sécurité.",
+      "votes": { "pro": 141, "con": 118 },
+      "breakdown": { "genz": [62, 31], "millennial": [41, 37], "genx": [26, 33], "senior": [12, 17] },
+      "context": "Since 2000, the yearly average counts for 25% of the baccalaureate grade. Supporters say it rewards steady work; critics say inflated school grades make the bac unfair between schools.",
       "pro": [
-        { "id": "sl-p1", "author": "Lina_K", "votes": 41, "text": "Les notifications coupent la concentration : il faut plusieurs minutes pour revenir pleinement à une tâche après chaque interruption. Sans téléphone, les cours redeviennent un temps d'attention continue." },
-        { "id": "sl-p2", "author": "Yassine.d", "votes": 33, "text": "L'interdiction réduit les occasions de harcèlement en ligne pendant la journée : moins de photos prises à l'insu des élèves, moins de messages humiliants partagés en direct dans la cour." },
-        { "id": "sl-p3", "author": "Prof_Hela", "votes": 27, "text": "Les récréations sans écran favorisent les échanges en face à face. Le lycée est l'un des derniers lieux où les jeunes peuvent apprendre à se parler sans intermédiaire." },
-        { "id": "sl-p4", "author": "Mehdi_B", "votes": 15, "text": "Une règle commune est plus simple à faire respecter qu'une tolérance au cas par cas, qui crée des inégalités entre les classes et épuise les enseignants." }
+        { "id": "bac-p1", "author": "Yasmine_Sfax", "votes": 44, "text": "Year grades are not comparable: some private schools inflate averages, so two students with the same exam result end up with very different final grades." },
+        { "id": "bac-p2", "author": "Hamza.Gafsa", "votes": 31, "text": "Students in under-equipped interior schools get stricter grading than in rich coastal schools. A national exam alone treats everyone the same." },
+        { "id": "bac-p3", "author": "Skander_TN", "votes": 22, "text": "The rule pushes families to pay for private tutoring all year just to protect the 25%, which adds pressure and cost." }
       ],
       "con": [
-        { "id": "sl-c1", "author": "Sarra.m", "votes": 38, "text": "Le smartphone est un outil pédagogique : dictionnaire, calculatrice, quiz interactifs, accès aux ressources. L'interdire revient à se priver d'un ordinateur que presque tous les élèves possèdent déjà." },
-        { "id": "sl-c2", "author": "Karim_92", "votes": 29, "text": "Les familles veulent pouvoir joindre leurs enfants en cas d'urgence ou de changement d'emploi du temps. Une interdiction totale ignore ce besoin de sécurité." },
-        { "id": "sl-c3", "author": "Nour_debat", "votes": 21, "text": "Interdire n'apprend rien : mieux vaut former les élèves à un usage raisonné, qu'ils devront de toute façon maîtriser une fois adultes." }
+        { "id": "bac-c1", "author": "Prof_Mounira", "votes": 39, "text": "One exam day can be ruined by illness or stress. The 25% rewards regular work and protects students who have a bad day." },
+        { "id": "bac-c2", "author": "Rania_B", "votes": 27, "text": "Abolishing the rule would make the whole school year useless in students' eyes and increase absenteeism in the final year." },
+        { "id": "bac-c3", "author": "Aziz.Kef", "votes": 18, "text": "Better to harmonise grading with shared exams per region than to throw away continuous assessment entirely." }
       ],
-      "summary": "Le camp Pour met en avant la concentration, la lutte contre le harcèlement et la qualité des relations en présence. Le camp Contre défend l'usage pédagogique, la sécurité des familles et l'éducation à un usage responsable plutôt que la prohibition.",
+      "summary": "For: fairness between schools and regions, less tutoring pressure. Against: protection against a bad exam day, value of regular work, and harmonising grading instead of abolishing it.",
       "sources": [
-        { "title": "UNESCO : Rapport mondial de suivi sur l'éducation (technologie dans l'éducation)", "url": "https://www.unesco.org/gem-report/fr" },
-        { "title": "Ministère de l'Éducation nationale (France)", "url": "https://www.education.gouv.fr/" }
+        { "title": "Ministry of Education (Tunisia)", "url": "http://www.education.gov.tn/" },
+        { "title": "UNESCO: education in Tunisia", "url": "https://www.unesco.org/en/countries/tn" }
       ]
     },
     {
-      "id": "ia-examens",
-      "title": "L'IA doit-elle corriger les examens ?",
-      "theme": "technologie",
-      "status": "ouvert",
-      "trending": true,
-      "votes": { "pro": 76, "con": 131 },
-      "context": "Les outils d'IA savent déjà noter des QCM et proposer une évaluation de copies rédigées. Faut-il leur confier la correction des examens, en partie ou en totalité ?",
-      "pro": [
-        { "id": "ia-p1", "author": "Adam.tech", "votes": 30, "text": "Une IA applique le même barème à toutes les copies, sans fatigue ni effet d'ordre : la quarantième copie est notée comme la première." },
-        { "id": "ia-p2", "author": "Rim_S", "votes": 22, "text": "Les enseignants gagneraient des heures de correction qu'ils pourraient consacrer à l'accompagnement individuel des élèves en difficulté." },
-        { "id": "ia-p3", "author": "Oussama", "votes": 14, "text": "Un retour détaillé et immédiat sur chaque erreur aide davantage à progresser qu'une note seule rendue trois semaines plus tard." }
-      ],
-      "con": [
-        { "id": "ia-c1", "author": "Prof_Hela", "votes": 47, "text": "Un modèle peut reproduire des biais présents dans ses données d'entraînement et pénaliser des styles d'écriture moins courants, sans que personne ne s'en aperçoive." },
-        { "id": "ia-c2", "author": "Sarra.m", "votes": 39, "text": "Une note d'examen engage l'avenir d'un élève : il doit pouvoir demander des comptes à une personne responsable, pas à un système opaque." },
-        { "id": "ia-c3", "author": "Yassine.d", "votes": 28, "text": "L'originalité et le raisonnement personnel sont difficiles à évaluer automatiquement ; on risque de récompenser les copies conformes plutôt que les copies brillantes." },
-        { "id": "ia-c4", "author": "Lina_K", "votes": 17, "text": "Les élèves apprendraient vite à écrire « pour la machine », ce qui appauvrirait l'écriture au lieu de la développer." }
-      ],
-      "summary": "Le Pour souligne l'équité du barème, le temps libéré pour les enseignants et la rapidité du retour. Le Contre insiste sur les biais, la responsabilité humaine d'une décision à fort enjeu et le risque d'uniformiser l'écriture.",
-      "sources": [
-        { "title": "UNESCO : Orientations pour l'IA générative dans l'éducation et la recherche", "url": "https://www.unesco.org/fr/digital-education/artificial-intelligence" },
-        { "title": "CNIL : Intelligence artificielle", "url": "https://www.cnil.fr/fr/intelligence-artificielle" }
-      ]
-    },
-    {
-      "id": "teletravail-droit",
-      "title": "Le télétravail doit-il devenir un droit ?",
-      "theme": "travail",
-      "status": "ouvert",
-      "trending": true,
-      "votes": { "pro": 152, "con": 88 },
-      "context": "Le télétravail s'est généralisé dans de nombreux métiers de bureau. La question est de savoir s'il doit rester une faveur négociée ou devenir un droit que le salarié peut demander dès que son poste le permet.",
-      "pro": [
-        { "id": "tt-p1", "author": "Mehdi_B", "votes": 44, "text": "Moins de trajets, c'est du temps rendu aux salariés, moins de fatigue et moins d'émissions liées aux déplacements quotidiens." },
-        { "id": "tt-p2", "author": "Rim_S", "votes": 36, "text": "Un droit clair protège les salariés contre l'arbitraire : aujourd'hui, deux collègues au même poste peuvent être traités différemment selon leur manager." },
-        { "id": "tt-p3", "author": "Karim_92", "votes": 25, "text": "Le télétravail ouvre l'emploi aux personnes en situation de handicap et à celles qui vivent loin des grandes villes." }
-      ],
-      "con": [
-        { "id": "tt-c1", "author": "Nour_debat", "votes": 31, "text": "Le travail en équipe, la formation des nouveaux et la créativité reposent en partie sur les échanges informels, difficiles à recréer à distance." },
-        { "id": "tt-c2", "author": "Adam.tech", "votes": 24, "text": "Un droit général crée une inégalité entre les métiers qui peuvent être exercés à distance et ceux qui ne le peuvent pas, comme la santé ou le commerce." },
-        { "id": "tt-c3", "author": "Lina_K", "votes": 19, "text": "Les petites entreprises n'ont pas toujours les moyens d'équiper et de sécuriser des postes à domicile pour chaque salarié." }
-      ],
-      "summary": "Le Pour défend le temps gagné, l'égalité de traitement et l'inclusion. Le Contre met en garde contre l'isolement des équipes, la fracture entre métiers et le coût pour les petites structures.",
-      "sources": [
-        { "title": "Organisation internationale du Travail : télétravail", "url": "https://www.ilo.org/fr" },
-        { "title": "Service-Public.fr : le télétravail dans le secteur privé", "url": "https://www.service-public.fr/" }
-      ]
-    },
-    {
-      "id": "transports-gratuits",
-      "title": "Faut-il rendre les transports publics gratuits ?",
-      "theme": "societe",
-      "status": "ouvert",
-      "trending": false,
-      "votes": { "pro": 97, "con": 85 },
-      "context": "Quelques villes ont supprimé le ticket de bus ou de tramway. Est-ce une mesure sociale et écologique à généraliser, ou une fausse bonne idée qui prive les réseaux de ressources ?",
-      "pro": [
-        { "id": "tg-p1", "author": "Yassine.d", "votes": 34, "text": "La gratuité rend la ville accessible aux ménages modestes, aux étudiants et aux personnes âgées, pour qui le prix du transport limite les déplacements." },
-        { "id": "tg-p2", "author": "Sarra.m", "votes": 27, "text": "Inciter à laisser la voiture au garage réduit les embouteillages, la pollution de l'air et les émissions de gaz à effet de serre." },
-        { "id": "tg-p3", "author": "Mehdi_B", "votes": 18, "text": "La vente et le contrôle des titres coûtent cher : une partie des recettes de billetterie sert seulement à financer ce système." }
-      ],
-      "con": [
-        { "id": "tg-c1", "author": "Adam.tech", "votes": 32, "text": "Sans recettes de billetterie, il faut financer le réseau par l'impôt, au risque de réduire les investissements dans les nouvelles lignes et la fréquence." },
-        { "id": "tg-c2", "author": "Prof_Hela", "votes": 26, "text": "Les nouveaux usagers sont souvent d'anciens piétons ou cyclistes plutôt que des automobilistes : le gain écologique est alors faible." },
-        { "id": "tg-c3", "author": "Nour_debat", "votes": 15, "text": "Des tarifs sociaux ciblés aident les personnes qui en ont besoin sans faire payer aux contribuables les trajets de ceux qui peuvent payer." }
-      ],
-      "summary": "Le Pour avance l'accès à la ville pour tous, l'effet sur la pollution et l'économie du système de billetterie. Le Contre questionne le financement, le report modal réel et préfère une tarification sociale ciblée.",
-      "sources": [
-        { "title": "UITP : Union internationale des transports publics", "url": "https://www.uitp.org/" },
-        { "title": "ADEME : mobilité et transports", "url": "https://www.ademe.fr/" }
-      ]
-    },
-    {
-      "id": "reseaux-age",
-      "title": "Les réseaux sociaux doivent-ils vérifier l'âge ?",
-      "theme": "technologie",
-      "status": "ouvert",
-      "trending": false,
-      "votes": { "pro": 143, "con": 61 },
-      "context": "La plupart des réseaux sociaux fixent un âge minimum, mais se contentent d'une simple déclaration. Faut-il imposer une vraie vérification de l'âge à l'inscription ?",
-      "pro": [
-        { "id": "ra-p1", "author": "Prof_Hela", "votes": 49, "text": "Une règle d'âge que personne ne contrôle n'existe pas vraiment : des enfants très jeunes sont exposés à des contenus et à des contacts qui ne leur sont pas destinés." },
-        { "id": "ra-p2", "author": "Rim_S", "votes": 31, "text": "On vérifie l'âge pour acheter de l'alcool ou jouer en ligne ; il est cohérent de le faire pour des services qui influencent fortement les adolescents." },
-        { "id": "ra-p3", "author": "Karim_92", "votes": 22, "text": "Une vérification obligatoire soulage les parents, qui ne peuvent pas surveiller seuls chaque application installée sur le téléphone de leur enfant." }
-      ],
-      "con": [
-        { "id": "ra-c1", "author": "Adam.tech", "votes": 27, "text": "Vérifier l'âge suppose souvent de transmettre une pièce d'identité ou un visage : on crée de nouvelles bases de données sensibles, exposées aux fuites." },
-        { "id": "ra-c2", "author": "Lina_K", "votes": 19, "text": "Les adolescents contourneront le contrôle avec des comptes empruntés ou des outils de contournement, et iront vers des espaces encore moins modérés." },
-        { "id": "ra-c3", "author": "Oussama", "votes": 11, "text": "L'anonymat protège aussi des jeunes isolés qui cherchent de l'aide ou une communauté sans pouvoir en parler autour d'eux." }
-      ],
-      "summary": "Le Pour défend la protection effective des mineurs, la cohérence avec d'autres contrôles d'âge et l'aide aux parents. Le Contre souligne les risques pour la vie privée, l'efficacité limitée et la valeur de l'anonymat.",
-      "sources": [
-        { "title": "CNIL : contrôle de l'âge en ligne", "url": "https://www.cnil.fr/fr" },
-        { "title": "UNICEF : les enfants et le numérique", "url": "https://www.unicef.org/fr" }
-      ]
-    },
-    {
-      "id": "nucleaire-avenir",
-      "title": "Le nucléaire est-il une énergie d'avenir ?",
-      "theme": "environnement",
-      "status": "clos",
-      "trending": false,
-      "votes": { "pro": 118, "con": 112 },
-      "context": "Face à l'urgence climatique, certains pays relancent le nucléaire tandis que d'autres en sortent. Faut-il en faire un pilier de la production d'électricité des prochaines décennies ?",
-      "pro": [
-        { "id": "nu-p1", "author": "Oussama", "votes": 42, "text": "Le nucléaire produit une électricité très peu émettrice de CO₂ sur l'ensemble de son cycle de vie, comparable à l'éolien." },
-        { "id": "nu-p2", "author": "Mehdi_B", "votes": 35, "text": "Il fournit une production stable, jour et nuit, qui complète les énergies renouvelables dont la production varie avec la météo." },
-        { "id": "nu-p3", "author": "Adam.tech", "votes": 21, "text": "Une centrale occupe peu de surface au sol pour la quantité d'énergie qu'elle produit." },
-        { "id": "nu-p4", "author": "Karim_92", "votes": 12, "text": "Les pays qui maîtrisent cette filière gagnent en indépendance énergétique vis-à-vis des importations de gaz et de pétrole." }
-      ],
-      "con": [
-        { "id": "nu-c1", "author": "Sarra.m", "votes": 44, "text": "Les déchets à vie longue restent dangereux pendant des milliers d'années et aucune solution de stockage n'est pleinement opérationnelle partout." },
-        { "id": "nu-c2", "author": "Nour_debat", "votes": 33, "text": "Les nouveaux réacteurs prennent souvent plus de dix ans à construire et dépassent leur budget, alors que l'urgence climatique impose d'agir vite." },
-        { "id": "nu-c3", "author": "Lina_K", "votes": 25, "text": "Un accident, même rare, a des conséquences humaines et territoriales considérables et durables." }
-      ],
-      "summary": "Débat clos, presque à égalité. Le Pour retient la faible empreinte carbone, la stabilité de production et l'indépendance. Le Contre retient les déchets, les délais et coûts de construction et le risque d'accident.",
-      "sources": [
-        { "title": "GIEC (IPCC) : rapports d'évaluation", "url": "https://www.ipcc.ch/" },
-        { "title": "Agence internationale de l'énergie atomique", "url": "https://www.iaea.org/" }
-      ]
-    },
-    {
-      "id": "notes-ecole",
-      "title": "Faut-il supprimer les notes à l'école ?",
+      "id": "private-tutoring",
+      "title": "Should teachers be banned from tutoring their own students?",
       "theme": "education",
-      "status": "ouvert",
-      "trending": false,
-      "votes": { "pro": 89, "con": 104 },
-      "context": "Certaines écoles remplacent les notes chiffrées par des évaluations par compétences ou des appréciations écrites. Faut-il généraliser cette approche ?",
+      "status": "open",
+      "trending": true,
+      "votes": { "pro": 176, "con": 64 },
+      "breakdown": { "genz": [58, 22], "millennial": [55, 19], "genx": [41, 15], "senior": [22, 8] },
+      "context": "Private lessons (« cours particuliers ») weigh heavily on family budgets. Rules already limit them, but many students still take paid lessons with the teacher who grades them.",
       "pro": [
-        { "id": "ne-p1", "author": "Nour_debat", "votes": 35, "text": "La note chiffrée résume tout en un nombre et génère du stress ; une évaluation par compétences dit précisément ce qui est acquis et ce qui reste à travailler." },
-        { "id": "ne-p2", "author": "Lina_K", "votes": 26, "text": "Les élèves qui accumulent les mauvaises notes finissent par se décourager et décrocher, alors qu'ils progressent parfois réellement." },
-        { "id": "ne-p3", "author": "Rim_S", "votes": 16, "text": "Sans classement, la coopération entre élèves remplace la compétition." }
+        { "id": "pt-p1", "author": "Ines_Bizerte", "votes": 52, "text": "When the teacher who grades you also sells you lessons, there is a conflict of interest: students feel forced to pay to get a fair grade." },
+        { "id": "pt-p2", "author": "Hamza.Gafsa", "votes": 34, "text": "Families in poor regions cannot afford private lessons; the ban protects equal opportunity inside the same classroom." },
+        { "id": "pt-p3", "author": "Prof_Mounira", "votes": 21, "text": "Teachers would put their full energy into the public class instead of keeping the best explanations for paid sessions." }
       ],
       "con": [
-        { "id": "ne-c1", "author": "Karim_92", "votes": 37, "text": "Une note est simple à comprendre pour les élèves comme pour les familles ; les grilles de compétences sont souvent jugées floues." },
-        { "id": "ne-c2", "author": "Oussama", "votes": 30, "text": "L'orientation et les admissions dans le supérieur s'appuient sur des résultats comparables : supprimer les notes déplace la sélection vers d'autres critères moins transparents." },
-        { "id": "ne-c3", "author": "Yassine.d", "votes": 18, "text": "Pour beaucoup d'élèves, une bonne note est une motivation concrète et une reconnaissance de l'effort fourni." }
+        { "id": "pt-c1", "author": "Skander_TN", "votes": 25, "text": "Teachers' salaries are low; tutoring is often the only way to live decently. Ban it without a raise and good teachers will leave." },
+        { "id": "pt-c2", "author": "Mariem_K", "votes": 17, "text": "A ban will just push lessons underground, where nothing is controlled and prices rise." },
+        { "id": "pt-c3", "author": "Aziz.Kef", "votes": 12, "text": "Free public support classes at school would solve the problem better than a ban that is hard to enforce." }
       ],
-      "summary": "Le Pour vise une évaluation plus précise, moins anxiogène et plus coopérative. Le Contre défend la lisibilité de la note, la comparabilité pour l'orientation et sa valeur de motivation.",
+      "summary": "For: conflict of interest, equal opportunity, better public classes. Against: low salaries, underground lessons, and free school support as an alternative.",
       "sources": [
-        { "title": "OCDE : Regards sur l'éducation", "url": "https://www.oecd.org/fr/education/" },
-        { "title": "Réseau Canopé : évaluation des apprentissages", "url": "https://www.reseau-canope.fr/" }
+        { "title": "Ministry of Education (Tunisia)", "url": "http://www.education.gov.tn/" },
+        { "title": "World Bank: Tunisia overview", "url": "https://www.worldbank.org/en/country/tunisia" }
       ]
     },
     {
-      "id": "vote-obligatoire",
-      "title": "Le vote doit-il être obligatoire ?",
-      "theme": "societe",
-      "status": "clos",
-      "trending": false,
-      "votes": { "pro": 66, "con": 121 },
-      "context": "Dans quelques pays, voter est une obligation légale assortie d'une petite amende. Faut-il adopter ce système pour lutter contre l'abstention ?",
+      "id": "brain-drain",
+      "title": "Should publicly-trained doctors and engineers work in Tunisia before emigrating?",
+      "theme": "economy",
+      "status": "open",
+      "trending": true,
+      "votes": { "pro": 97, "con": 133 },
+      "breakdown": { "genz": [18, 61], "millennial": [27, 42], "genx": [31, 20], "senior": [21, 10] },
+      "context": "Thousands of doctors and engineers trained in free public universities leave every year for Europe and the Gulf. Should they owe the country a few years of service first?",
       "pro": [
-        { "id": "vo-p1", "author": "Rim_S", "votes": 29, "text": "Quand tout le monde vote, les élus représentent l'ensemble de la population et pas seulement les groupes qui se déplacent le plus." },
-        { "id": "vo-p2", "author": "Mehdi_B", "votes": 20, "text": "L'obligation pousse chacun à s'informer un minimum et fait du vote une habitude civique dès la majorité." },
-        { "id": "vo-p3", "author": "Prof_Hela", "votes": 12, "text": "Avec un vote blanc reconnu, l'obligation n'impose aucun choix de candidat, seulement une participation." }
+        { "id": "bd-p1", "author": "Dr_Slim", "votes": 36, "text": "Public universities are paid by every taxpayer; a few years of service in Tunisian hospitals is a fair return, especially in the interior." },
+        { "id": "bd-p2", "author": "Aziz.Kef", "votes": 30, "text": "Regional hospitals lack specialists while graduates leave; mandatory service would bring doctors where people need them." },
+        { "id": "bd-p3", "author": "Prof_Mounira", "votes": 15, "text": "Many countries ask scholarship students for service in return; it is a contract, not a punishment." }
       ],
       "con": [
-        { "id": "vo-c1", "author": "Yassine.d", "votes": 45, "text": "Ne pas voter est aussi une manière de s'exprimer ; contraindre au vote porte atteinte à la liberté de chacun." },
-        { "id": "vo-c2", "author": "Adam.tech", "votes": 33, "text": "Un électeur forcé et mal informé peut voter au hasard, ce qui n'améliore pas la qualité de la décision collective." },
-        { "id": "vo-c3", "author": "Sarra.m", "votes": 24, "text": "L'abstention est un symptôme : mieux vaut traiter ses causes (défiance, offre politique, accès au vote) que masquer le problème par une amende." }
+        { "id": "bd-c1", "author": "Yasmine_Sfax", "votes": 49, "text": "Forcing people to stay treats the symptom: low salaries and poor working conditions are why they leave. Fix those and many will stay freely." },
+        { "id": "bd-c2", "author": "Nour_Sousse", "votes": 41, "text": "Free movement is a right. Those who emigrate also send money home and can come back with experience and networks." },
+        { "id": "bd-c3", "author": "Skander_TN", "votes": 23, "text": "A service obligation would push the best students to study abroad from the start, which deepens the brain drain." }
       ],
-      "summary": "Débat clos, majorité Contre. Le Pour défend la représentativité et la culture civique, avec un vote blanc reconnu. Le Contre invoque la liberté, la qualité du vote et préfère traiter les causes de l'abstention.",
+      "summary": "A strong generation gap: younger voices oppose the obligation, older ones support it. For: fair return, regional hospitals. Against: fix pay and conditions, freedom of movement, remittances.",
       "sources": [
-        { "title": "International IDEA : vote obligatoire", "url": "https://www.idea.int/" },
-        { "title": "Vie-publique.fr : participation électorale", "url": "https://www.vie-publique.fr/" }
+        { "title": "OECD: international migration", "url": "https://www.oecd.org/en/topics/international-migration.html" },
+        { "title": "WHO: health workforce", "url": "https://www.who.int/health-topics/health-workforce" }
+      ]
+    },
+    {
+      "id": "derja-at-school",
+      "title": "Should Tunisian Derja be taught as a written language at school?",
+      "theme": "culture",
+      "status": "open",
+      "trending": false,
+      "votes": { "pro": 88, "con": 109 },
+      "breakdown": { "genz": [44, 30], "millennial": [27, 34], "genx": [12, 28], "senior": [5, 17] },
+      "context": "Derja is the language of daily life, songs and social media, yet school teaches in Standard Arabic and French. Should Derja get a place in the curriculum?",
+      "pro": [
+        { "id": "dj-p1", "author": "Nour_Sousse", "votes": 33, "text": "Children think and speak in Derja; recognising it at school helps them express ideas before switching to Standard Arabic and French." },
+        { "id": "dj-p2", "author": "Mariem_K", "votes": 25, "text": "Derja carries Amazigh, Arabic, Turkish, Italian and French words: teaching it is teaching Tunisian history and identity." },
+        { "id": "dj-p3", "author": "Rania_B", "votes": 14, "text": "Young people already write Derja every day online, in Arabic or Latin letters; school could give it shared rules." }
+      ],
+      "con": [
+        { "id": "dj-c1", "author": "Prof_Mounira", "votes": 42, "text": "Standard Arabic connects Tunisians to the whole Arab world; school time is limited and should go to languages that open doors." },
+        { "id": "dj-c2", "author": "Dr_Slim", "votes": 29, "text": "Derja varies from Sfax to Bizerte to Gafsa: choosing one written standard would favour one region's way of speaking." },
+        { "id": "dj-c3", "author": "Aziz.Kef", "votes": 17, "text": "Students already struggle with Arabic, French and English; a fourth written language would overload them." }
+      ],
+      "summary": "For: easier expression, identity and history, existing online use. Against: link to the Arab world, regional variation, curriculum overload.",
+      "sources": [
+        { "title": "UNESCO: languages in education", "url": "https://www.unesco.org/en/languages-education" },
+        { "title": "Ethnologue: Tunisian Arabic", "url": "https://www.ethnologue.com/" }
+      ]
+    },
+    {
+      "id": "wedding-costs",
+      "title": "Should couples be encouraged to cap wedding spending?",
+      "theme": "society",
+      "status": "open",
+      "trending": false,
+      "votes": { "pro": 154, "con": 71 },
+      "breakdown": { "genz": [61, 14], "millennial": [53, 20], "genx": [27, 22], "senior": [13, 15] },
+      "context": "Halls, outfits, gold and several days of celebration: weddings can cost years of salary and push couples into debt. Should families and municipalities promote a modest standard?",
+      "pro": [
+        { "id": "wd-p1", "author": "Ines_Bizerte", "votes": 47, "text": "Many young people delay marriage for years because they cannot afford the expected celebration; a modest norm would free them." },
+        { "id": "wd-p2", "author": "Skander_TN", "votes": 33, "text": "Couples start married life in debt to banks and relatives; that money would be better spent on housing." },
+        { "id": "wd-p3", "author": "Nour_Sousse", "votes": 20, "text": "Social media competition makes every wedding bigger than the last; a shared standard removes the pressure on families." }
+      ],
+      "con": [
+        { "id": "wd-c1", "author": "Dr_Slim", "votes": 28, "text": "A wedding is a family and cultural choice; nobody should tell families how to celebrate the biggest day of their lives." },
+        { "id": "wd-c2", "author": "Mariem_K", "votes": 22, "text": "Weddings support many local jobs: musicians, caterers, tailors, jewellers. Capping spending hurts these workers." },
+        { "id": "wd-c3", "author": "Rania_B", "votes": 13, "text": "Encouragement already exists informally; what is needed is cheaper public halls, not rules about private spending." }
+      ],
+      "summary": "For: earlier marriage, less debt, less social pressure. Against: family freedom, local jobs, and cheaper public halls as an alternative.",
+      "sources": [
+        { "title": "National Institute of Statistics (INS)", "url": "http://www.ins.tn/" },
+        { "title": "UNFPA Tunisia", "url": "https://tunisia.unfpa.org/" }
+      ]
+    },
+    {
+      "id": "water-pricing",
+      "title": "Should water be priced higher to fight the drought?",
+      "theme": "environment",
+      "status": "open",
+      "trending": false,
+      "votes": { "pro": 79, "con": 126 },
+      "breakdown": { "genz": [24, 33], "millennial": [27, 39], "genx": [18, 34], "senior": [10, 20] },
+      "context": "Dams are at historic lows and night-time cuts have become common. Should higher prices for heavy users push everyone to save water?",
+      "pro": [
+        { "id": "wp-p1", "author": "Mariem_K", "votes": 31, "text": "Cheap water encourages waste: pools, car washing, leaky pipes. Progressive pricing makes heavy users pay while protecting basic needs." },
+        { "id": "wp-p2", "author": "Dr_Slim", "votes": 22, "text": "Higher revenue would fund repairs of the network, which loses a large share of water through leaks." },
+        { "id": "wp-p3", "author": "Hamza.Gafsa", "votes": 12, "text": "Agriculture and tourism use most of the water; pricing must target them first, not households." }
+      ],
+      "con": [
+        { "id": "wp-c1", "author": "Ines_Bizerte", "votes": 45, "text": "Poor families already struggle; any price rise hits them first while hotels and big farms keep their privileges." },
+        { "id": "wp-c2", "author": "Aziz.Kef", "votes": 36, "text": "Interior regions have frequent cuts and old pipes; asking them to pay more for worse service is unfair." },
+        { "id": "wp-c3", "author": "Yasmine_Sfax", "votes": 20, "text": "Better to invest in desalination, reuse of treated water and fixing leaks before asking citizens to pay more." }
+      ],
+      "summary": "For: less waste, money for repairs, target big users. Against: hits poor households and interior regions, invest in infrastructure first.",
+      "sources": [
+        { "title": "SONEDE (national water company)", "url": "https://www.sonede.com.tn/" },
+        { "title": "World Bank: water in Tunisia", "url": "https://www.worldbank.org/en/country/tunisia" }
+      ]
+    },
+    {
+      "id": "interior-investment",
+      "title": "Should interior regions get priority in public investment?",
+      "theme": "economy",
+      "status": "closed",
+      "trending": false,
+      "votes": { "pro": 168, "con": 77 },
+      "breakdown": { "genz": [52, 21], "millennial": [55, 24], "genx": [40, 20], "senior": [21, 12] },
+      "context": "The coast concentrates industry, universities and hospitals, while the interior has higher unemployment. Should the state invest there first?",
+      "pro": [
+        { "id": "ii-p1", "author": "Hamza.Gafsa", "votes": 51, "text": "Unemployment in the interior is often double the coast's; without roads, hospitals and industry zones, young people have no choice but to leave." },
+        { "id": "ii-p2", "author": "Aziz.Kef", "votes": 38, "text": "Phosphate, agriculture and water come from the interior, but the value is created elsewhere. Investment there is simple fairness." },
+        { "id": "ii-p3", "author": "Nour_Sousse", "votes": 18, "text": "Balanced development reduces pressure on coastal cities: housing prices, traffic and overcrowded schools." }
+      ],
+      "con": [
+        { "id": "ii-c1", "author": "Yasmine_Sfax", "votes": 29, "text": "Money spent where projects fail to attract companies is wasted; invest where it creates the most jobs, then redistribute." },
+        { "id": "ii-c2", "author": "Skander_TN", "votes": 24, "text": "Priority by region can become a political tool; criteria should be needs and project quality, wherever they are." },
+        { "id": "ii-c3", "author": "Dr_Slim", "votes": 14, "text": "Poverty exists in coastal neighbourhoods too; targeting families is fairer than targeting maps." }
+      ],
+      "summary": "Closed debate, clear majority For. For: unemployment, fairness, balanced growth. Against: efficiency, objective criteria, poverty exists everywhere.",
+      "sources": [
+        { "title": "National Institute of Statistics (INS)", "url": "http://www.ins.tn/" },
+        { "title": "UNDP Tunisia", "url": "https://www.undp.org/tunisia" }
+      ]
+    },
+    {
+      "id": "military-service",
+      "title": "Should national service become a civic service open to all young people?",
+      "theme": "society",
+      "status": "closed",
+      "trending": false,
+      "votes": { "pro": 102, "con": 98 },
+      "breakdown": { "genz": [26, 41], "millennial": [30, 31], "genx": [28, 17], "senior": [18, 9] },
+      "context": "Military service is compulsory for young men in principle, but few actually serve. Should it become a civic service (health, environment, education) open to young women and men?",
+      "pro": [
+        { "id": "ms-p1", "author": "Prof_Mounira", "votes": 34, "text": "A civic service mixes young people from every region and background, which builds national cohesion better than any speech." },
+        { "id": "ms-p2", "author": "Rania_B", "votes": 26, "text": "Opening it to women and to civilian missions makes it fairer and more useful: reforestation, literacy, help in rural clinics." },
+        { "id": "ms-p3", "author": "Dr_Slim", "votes": 14, "text": "It gives unemployed graduates a first experience, a small income and skills to show employers." }
+      ],
+      "con": [
+        { "id": "ms-c1", "author": "Yasmine_Sfax", "votes": 37, "text": "A year of mandatory service delays studies and first jobs at an age when young people already struggle to start." },
+        { "id": "ms-c2", "author": "Nour_Sousse", "votes": 28, "text": "Without real funding it becomes cheap labour replacing paid jobs in public services." },
+        { "id": "ms-c3", "author": "Skander_TN", "votes": 17, "text": "Voluntary programmes with good incentives attract motivated people; obligation produces resentment." }
+      ],
+      "summary": "Closed debate, almost tied with a clear generation gap. For: cohesion, fairness, first experience. Against: delays careers, cheap labour, prefer volunteering.",
+      "sources": [
+        { "title": "Ministry of National Defence (Tunisia)", "url": "http://www.defense.tn/" },
+        { "title": "UNICEF Tunisia: youth", "url": "https://www.unicef.org/tunisia/" }
       ]
     }
   ]

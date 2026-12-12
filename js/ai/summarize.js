@@ -1,17 +1,16 @@
 /*
- * Comment ça marche : sur la page Détail, le bouton « Résumer les deux camps »
- * crée un Summarizer (type key-points, format markdown, longueur short) et
- * résume séparément la colonne Pour puis la colonne Contre, en flux continu.
- * Si l'API n'existe pas, le bouton reste caché et la synthèse écrite à la main
- * (déjà dans la page) sert de repli.
+ * How it works: on the debate page, "Summarise both sides" creates a Summarizer
+ * (key-points, markdown, short) and summarises the For column, then the Against
+ * column, streaming. If the API is missing, the button stays hidden and the
+ * official summary already on the page is the fallback.
  */
 import { availability, isUsable, create, stream, label, withStop, isAbort, miniMarkdown } from './ai-core.js';
 import { SUMMARY_CONTEXT } from './prompts.js';
 
-export async function initSummarize(motion) {
+export async function initSummarize(getMotion) {
   const panel = document.querySelector('[data-ai-panel]');
   const button = panel?.querySelector('[data-ai-summarize]');
-  const options = { type: 'key-points', format: 'markdown', length: 'short', outputLanguage: 'fr', expectedInputLanguages: ['fr'] };
+  const options = { type: 'key-points', format: 'markdown', length: 'short', outputLanguage: 'en', expectedInputLanguages: ['en'] };
   if (!button || !isUsable(await availability('Summarizer', options))) return;
 
   panel.querySelector('[data-ai-unsupported]').hidden = true;
@@ -22,6 +21,7 @@ export async function initSummarize(motion) {
   const stop = panel.querySelector('[data-ai-stop]');
 
   button.addEventListener('click', async () => {
+    const motion = getMotion();
     button.disabled = true;
     output.replaceChildren();
     let summarizer;
@@ -31,9 +31,10 @@ export async function initSummarize(motion) {
         for (const side of ['pro', 'con']) {
           const block = document.createElement('div');
           block.className = 'c-ai-block';
-          block.innerHTML = `<h3>${side === 'pro' ? 'Pour' : 'Contre'} : points clés</h3><div></div>`;
+          block.innerHTML = `<h3>${side === 'pro' ? 'For' : 'Against'}: key points</h3><div></div>`;
           output.append(block);
           const target = block.lastElementChild;
+          if (!motion[side].length) { target.textContent = 'No argument yet.'; continue; }
           const text = motion[side].map((a) => `- ${a.text}`).join('\n');
           const result = await stream(
             summarizer.summarizeStreaming(text, { context: SUMMARY_CONTEXT(side, motion.title), signal }),
@@ -43,7 +44,7 @@ export async function initSummarize(motion) {
         }
       });
     } catch (error) {
-      output.append(isAbort(error) ? 'Résumé interrompu.' : 'Le résumé a échoué. La synthèse rédigée ci-dessous reste disponible.');
+      output.append(isAbort(error) ? 'Summary stopped.' : 'The summary failed. The official summary below is still available.');
     } finally {
       label(output);
       summarizer?.destroy();

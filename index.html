@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agora : débattre mieux, pas plus fort</title>
-<meta name="description" content="Agora, plateforme d&#x27;entraînement au débat avec une IA qui tourne sur votre appareil.">
-<meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+<title>Hiwar حوار: Tunisia&#x27;s debate square</title>
+<meta name="description" content="Hiwar, the open Tunisian platform for debating ideas across generations and regions: no account, sourced arguments, transparent moderation.">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1520" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,14 +15,14 @@
 <link rel="stylesheet" href="css/main.css">
 <script>
   document.documentElement.classList.add('js');
-  try { const t = JSON.parse(localStorage.getItem('agora:theme')); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  try { const t = JSON.parse(localStorage.getItem('hiwar:theme')); if (t) document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem('hiwar:data-saver'))) document.documentElement.classList.add('is-data-saver'); } catch (e) {}
 </script>
 <script type="module" src="js/main.js"></script>
 </head>
-<body class="l-page" data-page="accueil">
+<body class="l-page" data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="u-visually-hidden">
   <!-- Hand-written 24×24 stroke icons. Used with <svg class="u-icon"><use href="#i-name"/></svg>. -->
-  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M4 12 16 5l12 7M6 12h20M8 14v10M13 14v10M19 14v10M24 14v10M5 27h22"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M8 28V14a8 8 0 0 1 16 0v14M5 28h22"/><path d="M12 28V16a4 4 0 0 1 8 0v12"/><circle cx="13.5" cy="21" r=".6"/><circle cx="18.5" cy="21" r=".6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -53,112 +53,153 @@
   <symbol id="i-offline" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 5-2.8M22 8.5A15 15 0 0 0 11 5M5 12a10 10 0 0 1 4-2M19 12a10 10 0 0 0-3-1.8M8.5 15.5a5 5 0 0 1 7 0M12 19v.5M3 3l18 18"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9Z"/></symbol>
 </svg>
-<a class="c-skip-link" href="#contenu">Aller au contenu</a>
+<a class="c-skip-link" href="#contenu">Skip to content</a>
 <header class="c-header">
 <div class="l-container c-header__inner">
-<a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Agora</span></a>
-<nav class="c-nav" aria-label="Navigation principale" data-nav>
+<a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></a>
+<nav class="c-nav" aria-label="Main navigation" data-nav>
 <button class="c-button c-button--ghost c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>Menu</span></button>
 <ul class="c-nav__list" id="nav-list" role="list">
-<li><a class="c-nav__link" href="index.html" aria-current="page">Accueil</a></li>
-<li><a class="c-nav__link" href="debats.html">Motions</a></li>
-<li><a class="c-nav__link" href="arene.html">Arène</a></li>
-<li><a class="c-nav__link" href="proposer.html">Proposer</a></li>
-<li><a class="c-nav__link" href="a-propos.html">À propos</a></li>
+<li><a class="c-nav__link" href="index.html" aria-current="page">Home</a></li>
+<li><a class="c-nav__link" href="debats.html">Debates</a></li>
+<li><a class="c-nav__link" href="proposer.html">Start a debate</a></li>
+<li><a class="c-nav__link" href="observatoire.html">Observatory</a></li>
+<li><a class="c-nav__link" href="arene.html">Practice</a></li>
+<li><a class="c-nav__link" href="a-propos.html">About</a></li>
 </ul>
 </nav>
-<button class="c-button c-button--ghost c-button--icon c-theme-toggle" type="button" aria-pressed="false" aria-label="Activer le thème sombre" data-theme-toggle>
+<a class="c-me-link u-js-only" href="profil.html" data-me-link><span class="c-avatar c-avatar--sm" aria-hidden="true">?</span><span class="c-me-link__name">My profile</span></a>
+<button class="c-button c-button--ghost c-button--icon c-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" data-theme-toggle>
 <svg class="u-icon c-theme-toggle__sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
 <svg class="u-icon c-theme-toggle__moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
 </button>
 </div>
 </header>
+<div class="c-mode-banner" data-mode-banner hidden></div>
 <main id="contenu" class="l-main">
 <div class="l-container">
 <section class="c-hero l-hero" aria-labelledby="hero-title">
 <div>
-<p class="u-eyebrow">Plateforme de débat · IA sur l'appareil</p>
-<h1 id="hero-title">Débattre <em>mieux</em>, pas plus fort.</h1>
-<p class="u-lead">Lisez les deux camps, construisez un argument sourcé et entraînez-vous contre une IA qui tourne dans votre navigateur. Aucune donnée ne quitte votre appareil.</p>
+<p class="u-eyebrow">Tunisia's debate square · <span lang="ar">ساحة الحوار</span></p>
+<h1 id="hero-title"><span lang="aeb">Nqéchou,</span> <em lang="aeb">ma n'tkhasmouch.</em></h1>
+<p class="c-hero__translation">We debate, we don't fight.</p>
+<p class="u-lead">From the bac to the price of water, from Sfax to Tataouine: open a debate, defend your side with sources, rebut, and say so when someone changed your mind. Every generation, every region, no account.</p>
 <div class="c-hero__actions">
-<a class="c-button c-button--primary" href="debats.html">Explorer les motions <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
-<a class="c-button" href="arene.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Entrer dans l'Arène</a>
+<a class="c-button c-button--primary" href="debats.html">See the debates <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+<a class="c-button" href="proposer.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg> Start a debate</a>
 </div>
 </div>
-<picture><source type="image/avif" srcset="assets/img/hero-480.avif 480w, assets/img/hero-800.avif 800w, assets/img/hero-1200.avif 1200w" sizes="(width >= 64rem) 34rem, 100vw"><source type="image/webp" srcset="assets/img/hero-480.webp 480w, assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w" sizes="(width >= 64rem) 34rem, 100vw"><img src="assets/img/hero-800.jpg" srcset="assets/img/hero-480.jpg 480w, assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w" sizes="(width >= 64rem) 34rem, 100vw" width="1200" height="750" alt="Arches et colonnes stylisées en terracotta, olive et or sur fond de marbre, évoquant l&#x27;agora antique" fetchpriority="high"></picture>
+<picture><source type="image/avif" srcset="assets/img/hero-480.avif 480w, assets/img/hero-800.avif 800w, assets/img/hero-1200.avif 1200w" sizes="(width >= 64rem) 34rem, 100vw"><source type="image/webp" srcset="assets/img/hero-480.webp 480w, assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w" sizes="(width >= 64rem) 34rem, 100vw"><img src="assets/img/hero-800.jpg" srcset="assets/img/hero-480.jpg 480w, assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w" sizes="(width >= 64rem) 34rem, 100vw" width="1200" height="750" alt="A blue studded Sidi Bou Said door in a whitewashed wall under pink bougainvillea" fetchpriority="high"></picture>
 </section>
-
-<section class="l-section" aria-labelledby="tendance-title" data-reveal>
-<div class="l-section__head">
-<h2 id="tendance-title">Débats tendance</h2>
-<a href="debats.html">Voir les 8 motions <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
-</div>
-<ul class="l-grid l-grid--3" role="list">
-<li class="c-motion-card-wrap" data-theme-key="education" data-status="ouvert" data-title="faut-il interdire les smartphones au lycée ?">
+<section class="c-voices l-section" aria-label="Voices" style="margin-block-start: var(--space-6)">
+<span class="c-voices__stack"><span class="c-avatar c-avatar--sm" style="--hue: 0" aria-hidden="true">AK</span><span class="c-avatar c-avatar--sm" style="--hue: 47" aria-hidden="true">DS</span><span class="c-avatar c-avatar--sm" style="--hue: 94" aria-hidden="true">HG</span><span class="c-avatar c-avatar--sm" style="--hue: 141" aria-hidden="true">IB</span><span class="c-avatar c-avatar--sm" style="--hue: 188" aria-hidden="true">MK</span><span class="c-avatar c-avatar--sm" style="--hue: 235" aria-hidden="true">NS</span><span class="c-avatar c-avatar--sm" style="--hue: 282" aria-hidden="true">PM</span><span class="c-avatar c-avatar--sm" style="--hue: 329" aria-hidden="true">RB</span><span class="c-avatar c-avatar--sm" style="--hue: 16" aria-hidden="true">ST</span><span class="c-avatar c-avatar--sm" style="--hue: 63" aria-hidden="true">YS</span></span>
+<p><strong>10 voices</strong> from every generation are debating right now. <a href="debats.html">Join them</a>.</p>
+</section>
+<section class="l-section" aria-labelledby="trending-title" data-reveal>
+<div class="l-section__head"><h2 id="trending-title">What Tunisia is debating</h2><a href="debats.html">All debates <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></div>
+<ul class="l-grid l-grid--3" role="list" data-home-trending>
+<li class="c-motion-card-wrap">
 <article class="c-motion-card">
-<picture><source type="image/avif" srcset="assets/img/motion-smartphones-lycee-480.avif 480w, assets/img/motion-smartphones-lycee-800.avif 800w, assets/img/motion-smartphones-lycee-1200.avif 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/motion-smartphones-lycee-480.webp 480w, assets/img/motion-smartphones-lycee-800.webp 800w, assets/img/motion-smartphones-lycee-1200.webp 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><img src="assets/img/motion-smartphones-lycee-800.jpg" srcset="assets/img/motion-smartphones-lycee-480.jpg 480w, assets/img/motion-smartphones-lycee-800.jpg 800w, assets/img/motion-smartphones-lycee-1200.jpg 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" srcset="assets/img/motion-bac-25-percent-480.avif 480w, assets/img/motion-bac-25-percent-800.avif 800w, assets/img/motion-bac-25-percent-1200.avif 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/motion-bac-25-percent-480.webp 480w, assets/img/motion-bac-25-percent-800.webp 800w, assets/img/motion-bac-25-percent-1200.webp 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><img src="assets/img/motion-bac-25-percent-800.jpg" srcset="assets/img/motion-bac-25-percent-480.jpg 480w, assets/img/motion-bac-25-percent-800.jpg 800w, assets/img/motion-bac-25-percent-1200.jpg 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
 <div class="c-motion-card__body">
-<div class="c-motion-card__meta"><span class="c-badge">Éducation</span><span class="c-badge c-badge--open"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Ouvert</span></div>
-<h3 class="c-motion-card__title"><a href="debat.html?id=smartphones-lycee" style="view-transition-name: motion-smartphones-lycee">Faut-il interdire les smartphones au lycée ?</a></h3>
-<div class="c-meter" data-meter><div class="c-meter__bar" role="img" aria-label="Pour 58 %, Contre 42 %"><span class="c-meter__fill" style="--pro: 58%"></span></div><div class="c-meter__labels" aria-hidden="true"><span class="c-meter__label c-meter__label--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> Pour 58 %</span><span class="c-meter__label c-meter__label--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Contre 42 %</span></div></div>
-<p class="c-motion-card__count"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 7 arguments · 222 votes</p>
-</div>
-</article>
-</li>
-<li class="c-motion-card-wrap" data-theme-key="technologie" data-status="ouvert" data-title="l&#x27;ia doit-elle corriger les examens ?">
-<article class="c-motion-card">
-<picture><source type="image/avif" srcset="assets/img/motion-ia-examens-480.avif 480w, assets/img/motion-ia-examens-800.avif 800w, assets/img/motion-ia-examens-1200.avif 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/motion-ia-examens-480.webp 480w, assets/img/motion-ia-examens-800.webp 800w, assets/img/motion-ia-examens-1200.webp 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><img src="assets/img/motion-ia-examens-800.jpg" srcset="assets/img/motion-ia-examens-480.jpg 480w, assets/img/motion-ia-examens-800.jpg 800w, assets/img/motion-ia-examens-1200.jpg 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
-<div class="c-motion-card__body">
-<div class="c-motion-card__meta"><span class="c-badge">Technologie</span><span class="c-badge c-badge--open"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Ouvert</span></div>
-<h3 class="c-motion-card__title"><a href="debat.html?id=ia-examens" style="view-transition-name: motion-ia-examens">L&#x27;IA doit-elle corriger les examens ?</a></h3>
-<div class="c-meter" data-meter><div class="c-meter__bar" role="img" aria-label="Pour 37 %, Contre 63 %"><span class="c-meter__fill" style="--pro: 37%"></span></div><div class="c-meter__labels" aria-hidden="true"><span class="c-meter__label c-meter__label--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> Pour 37 %</span><span class="c-meter__label c-meter__label--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Contre 63 %</span></div></div>
-<p class="c-motion-card__count"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 7 arguments · 207 votes</p>
+<div class="c-motion-card__meta"><span class="c-badge">Education</span><span class="c-badge c-badge--open"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Open</span></div>
+<h3 class="c-motion-card__title"><a href="debat.html?id=bac-25-percent" style="view-transition-name: motion-bac-25-percent">Should the 25% year-grade rule in the bac be abolished?</a></h3>
+<div class="c-meter" data-meter><div class="c-meter__bar" role="img" aria-label="For 54%, Against 46%"><span class="c-meter__fill" style="--pro: 54%"></span></div><div class="c-meter__labels" aria-hidden="true"><span class="c-meter__label c-meter__label--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> For 54%</span><span class="c-meter__label c-meter__label--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Against 46%</span></div></div>
+<p class="c-motion-card__count"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 6 arguments · 259 stances</p>
 </div>
 </article>
 </li>
-<li class="c-motion-card-wrap" data-theme-key="travail" data-status="ouvert" data-title="le télétravail doit-il devenir un droit ?">
+<li class="c-motion-card-wrap">
 <article class="c-motion-card">
-<picture><source type="image/avif" srcset="assets/img/motion-teletravail-droit-480.avif 480w, assets/img/motion-teletravail-droit-800.avif 800w, assets/img/motion-teletravail-droit-1200.avif 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/motion-teletravail-droit-480.webp 480w, assets/img/motion-teletravail-droit-800.webp 800w, assets/img/motion-teletravail-droit-1200.webp 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><img src="assets/img/motion-teletravail-droit-800.jpg" srcset="assets/img/motion-teletravail-droit-480.jpg 480w, assets/img/motion-teletravail-droit-800.jpg 800w, assets/img/motion-teletravail-droit-1200.jpg 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" srcset="assets/img/motion-private-tutoring-480.avif 480w, assets/img/motion-private-tutoring-800.avif 800w, assets/img/motion-private-tutoring-1200.avif 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/motion-private-tutoring-480.webp 480w, assets/img/motion-private-tutoring-800.webp 800w, assets/img/motion-private-tutoring-1200.webp 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><img src="assets/img/motion-private-tutoring-800.jpg" srcset="assets/img/motion-private-tutoring-480.jpg 480w, assets/img/motion-private-tutoring-800.jpg 800w, assets/img/motion-private-tutoring-1200.jpg 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
 <div class="c-motion-card__body">
-<div class="c-motion-card__meta"><span class="c-badge">Travail</span><span class="c-badge c-badge--open"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Ouvert</span></div>
-<h3 class="c-motion-card__title"><a href="debat.html?id=teletravail-droit" style="view-transition-name: motion-teletravail-droit">Le télétravail doit-il devenir un droit ?</a></h3>
-<div class="c-meter" data-meter><div class="c-meter__bar" role="img" aria-label="Pour 63 %, Contre 37 %"><span class="c-meter__fill" style="--pro: 63%"></span></div><div class="c-meter__labels" aria-hidden="true"><span class="c-meter__label c-meter__label--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> Pour 63 %</span><span class="c-meter__label c-meter__label--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Contre 37 %</span></div></div>
-<p class="c-motion-card__count"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 6 arguments · 240 votes</p>
+<div class="c-motion-card__meta"><span class="c-badge">Education</span><span class="c-badge c-badge--open"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Open</span></div>
+<h3 class="c-motion-card__title"><a href="debat.html?id=private-tutoring" style="view-transition-name: motion-private-tutoring">Should teachers be banned from tutoring their own students?</a></h3>
+<div class="c-meter" data-meter><div class="c-meter__bar" role="img" aria-label="For 73%, Against 27%"><span class="c-meter__fill" style="--pro: 73%"></span></div><div class="c-meter__labels" aria-hidden="true"><span class="c-meter__label c-meter__label--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> For 73%</span><span class="c-meter__label c-meter__label--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Against 27%</span></div></div>
+<p class="c-motion-card__count"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 6 arguments · 240 stances</p>
+</div>
+</article>
+</li>
+<li class="c-motion-card-wrap">
+<article class="c-motion-card">
+<picture><source type="image/avif" srcset="assets/img/motion-brain-drain-480.avif 480w, assets/img/motion-brain-drain-800.avif 800w, assets/img/motion-brain-drain-1200.avif 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><source type="image/webp" srcset="assets/img/motion-brain-drain-480.webp 480w, assets/img/motion-brain-drain-800.webp 800w, assets/img/motion-brain-drain-1200.webp 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw"><img src="assets/img/motion-brain-drain-800.jpg" srcset="assets/img/motion-brain-drain-480.jpg 480w, assets/img/motion-brain-drain-800.jpg 800w, assets/img/motion-brain-drain-1200.jpg 1200w" sizes="(width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
+<div class="c-motion-card__body">
+<div class="c-motion-card__meta"><span class="c-badge">Economy</span><span class="c-badge c-badge--open"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg> Open</span></div>
+<h3 class="c-motion-card__title"><a href="debat.html?id=brain-drain" style="view-transition-name: motion-brain-drain">Should publicly-trained doctors and engineers work in Tunisia before emigrating?</a></h3>
+<div class="c-meter" data-meter><div class="c-meter__bar" role="img" aria-label="For 42%, Against 58%"><span class="c-meter__fill" style="--pro: 42%"></span></div><div class="c-meter__labels" aria-hidden="true"><span class="c-meter__label c-meter__label--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> For 42%</span><span class="c-meter__label c-meter__label--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Against 58%</span></div></div>
+<p class="c-motion-card__count"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 6 arguments · 230 stances</p>
 </div>
 </article>
 </li>
 </ul>
 </section>
-
-<section class="l-section" aria-labelledby="comment-title" data-reveal>
-<div class="l-section__head"><h2 id="comment-title">Comment ça marche</h2></div>
+<div class="l-section l-sidebar l-sidebar--end">
+<section aria-labelledby="live-title" data-reveal>
+<div class="l-section__head"><h2 id="live-title">Happening now</h2></div>
+<ul class="c-activity" role="list" data-home-activity aria-live="polite">
+<li class="c-activity__item"><span class="c-avatar c-avatar--sm" style="--hue: 0" aria-hidden="true">IB</span><div class="u-flow" style="--flow-space: var(--space-1)"><p class="c-activity__meta"><strong>Ines_Bizerte</strong> <span class="c-badge c-badge--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> For</span> <a href="debat.html?id=private-tutoring">Should teachers be banned from tutoring their own students?</a></p><p>When the teacher who grades you also sells you lessons, there is a conflict of interest: students feel forced to pay to get a fair grade.…</p></div></li>
+<li class="c-activity__item"><span class="c-avatar c-avatar--sm" style="--hue: 47" aria-hidden="true">HG</span><div class="u-flow" style="--flow-space: var(--space-1)"><p class="c-activity__meta"><strong>Hamza.Gafsa</strong> <span class="c-badge c-badge--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> For</span> <a href="debat.html?id=interior-investment">Should interior regions get priority in public investment?</a></p><p>Unemployment in the interior is often double the coast&#x27;s; without roads, hospitals and industry zones, young people have no choice but to leave.…</p></div></li>
+<li class="c-activity__item"><span class="c-avatar c-avatar--sm" style="--hue: 94" aria-hidden="true">YS</span><div class="u-flow" style="--flow-space: var(--space-1)"><p class="c-activity__meta"><strong>Yasmine_Sfax</strong> <span class="c-badge c-badge--con"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-con"></use></svg> Against</span> <a href="debat.html?id=brain-drain">Should publicly-trained doctors and engineers work in Tunisia before emigrating?</a></p><p>Forcing people to stay treats the symptom: low salaries and poor working conditions are why they leave. Fix those and many will stay freely.…</p></div></li>
+<li class="c-activity__item"><span class="c-avatar c-avatar--sm" style="--hue: 141" aria-hidden="true">IB</span><div class="u-flow" style="--flow-space: var(--space-1)"><p class="c-activity__meta"><strong>Ines_Bizerte</strong> <span class="c-badge c-badge--pro"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pro"></use></svg> For</span> <a href="debat.html?id=wedding-costs">Should couples be encouraged to cap wedding spending?</a></p><p>Many young people delay marriage for years because they cannot afford the expected celebration; a modest norm would free them.…</p></div></li>
+</ul>
+</section>
+<aside class="l-stack" aria-labelledby="divided-title" data-reveal>
+<section class="c-guidelines">
+<h2 class="h4" id="divided-title"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-scale"></use></svg> Most divided</h2>
+<p class="u-muted">100% means a perfect tie between For and Against.</p>
+<ul class="c-bars" role="list" data-home-divided>
+<li class="c-bars__row"><span class="c-bars__label"><a href="debat.html?id=military-service">Should national service become a civic service open to all young people?</a><span>98%</span></span><span class="c-bars__track" aria-hidden="true"><span class="c-bars__fill" style="--value: 98%"></span></span></li>
+<li class="c-bars__row"><span class="c-bars__label"><a href="debat.html?id=bac-25-percent">Should the 25% year-grade rule in the bac be abolished?</a><span>91%</span></span><span class="c-bars__track" aria-hidden="true"><span class="c-bars__fill" style="--value: 91%"></span></span></li>
+<li class="c-bars__row"><span class="c-bars__label"><a href="debat.html?id=derja-at-school">Should Tunisian Derja be taught as a written language at school?</a><span>89%</span></span><span class="c-bars__track" aria-hidden="true"><span class="c-bars__fill" style="--value: 89%"></span></span></li>
+</ul>
+</section>
+<section class="c-guidelines">
+<picture><source type="image/avif" srcset="assets/img/banner-observatory-480.avif 480w, assets/img/banner-observatory-800.avif 800w, assets/img/banner-observatory-1200.avif 1200w" sizes="20rem"><source type="image/webp" srcset="assets/img/banner-observatory-480.webp 480w, assets/img/banner-observatory-800.webp 800w, assets/img/banner-observatory-1200.webp 1200w" sizes="20rem"><img class="c-aside-art" src="assets/img/banner-observatory-800.jpg" srcset="assets/img/banner-observatory-480.jpg 480w, assets/img/banner-observatory-800.jpg 800w, assets/img/banner-observatory-1200.jpg 1200w" sizes="20rem" width="1200" height="480" alt="" loading="lazy" decoding="async"></picture>
+<h2 class="h4"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg> The Observatory</h2>
+<p>How Gen Z and their parents disagree, coast versus interior, and which arguments really change minds.</p>
+<p><a class="c-button c-button--small" href="observatoire.html">Explore the data <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></p>
+</section>
+</aside>
+</div>
+<section class="l-section" aria-labelledby="themes-title" data-reveal>
+<div class="l-section__head"><h2 id="themes-title">Browse by theme</h2></div>
+<ul class="c-theme-grid" role="list">
+<li><a class="c-theme-tile" href="debats.html?theme=education"><picture><source type="image/avif" srcset="assets/img/theme-education-480.avif 480w, assets/img/theme-education-800.avif 800w, assets/img/theme-education-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-education-480.webp 480w, assets/img/theme-education-800.webp 800w, assets/img/theme-education-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-education-800.jpg" srcset="assets/img/theme-education-480.jpg 480w, assets/img/theme-education-800.jpg 800w, assets/img/theme-education-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Education</span></a></li>
+<li><a class="c-theme-tile" href="debats.html?theme=society"><picture><source type="image/avif" srcset="assets/img/theme-society-480.avif 480w, assets/img/theme-society-800.avif 800w, assets/img/theme-society-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-society-480.webp 480w, assets/img/theme-society-800.webp 800w, assets/img/theme-society-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-society-800.jpg" srcset="assets/img/theme-society-480.jpg 480w, assets/img/theme-society-800.jpg 800w, assets/img/theme-society-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Society</span></a></li>
+<li><a class="c-theme-tile" href="debats.html?theme=economy"><picture><source type="image/avif" srcset="assets/img/theme-economy-480.avif 480w, assets/img/theme-economy-800.avif 800w, assets/img/theme-economy-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-economy-480.webp 480w, assets/img/theme-economy-800.webp 800w, assets/img/theme-economy-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-economy-800.jpg" srcset="assets/img/theme-economy-480.jpg 480w, assets/img/theme-economy-800.jpg 800w, assets/img/theme-economy-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Economy</span></a></li>
+<li><a class="c-theme-tile" href="debats.html?theme=environment"><picture><source type="image/avif" srcset="assets/img/theme-environment-480.avif 480w, assets/img/theme-environment-800.avif 800w, assets/img/theme-environment-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-environment-480.webp 480w, assets/img/theme-environment-800.webp 800w, assets/img/theme-environment-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-environment-800.jpg" srcset="assets/img/theme-environment-480.jpg 480w, assets/img/theme-environment-800.jpg 800w, assets/img/theme-environment-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Environment</span></a></li>
+<li><a class="c-theme-tile" href="debats.html?theme=culture"><picture><source type="image/avif" srcset="assets/img/theme-culture-480.avif 480w, assets/img/theme-culture-800.avif 800w, assets/img/theme-culture-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-culture-480.webp 480w, assets/img/theme-culture-800.webp 800w, assets/img/theme-culture-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-culture-800.jpg" srcset="assets/img/theme-culture-480.jpg 480w, assets/img/theme-culture-800.jpg 800w, assets/img/theme-culture-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Culture</span></a></li>
+<li><a class="c-theme-tile" href="debats.html?theme=sport"><picture><source type="image/avif" srcset="assets/img/theme-sport-480.avif 480w, assets/img/theme-sport-800.avif 800w, assets/img/theme-sport-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-sport-480.webp 480w, assets/img/theme-sport-800.webp 800w, assets/img/theme-sport-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-sport-800.jpg" srcset="assets/img/theme-sport-480.jpg 480w, assets/img/theme-sport-800.jpg 800w, assets/img/theme-sport-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Sport</span></a></li>
+<li><a class="c-theme-tile" href="debats.html?theme=health"><picture><source type="image/avif" srcset="assets/img/theme-health-480.avif 480w, assets/img/theme-health-800.avif 800w, assets/img/theme-health-1200.avif 1200w" sizes="(width >= 64rem) 12rem, 45vw"><source type="image/webp" srcset="assets/img/theme-health-480.webp 480w, assets/img/theme-health-800.webp 800w, assets/img/theme-health-1200.webp 1200w" sizes="(width >= 64rem) 12rem, 45vw"><img src="assets/img/theme-health-800.jpg" srcset="assets/img/theme-health-480.jpg 480w, assets/img/theme-health-800.jpg 800w, assets/img/theme-health-1200.jpg 1200w" sizes="(width >= 64rem) 12rem, 45vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture><span>Health</span></a></li>
+</ul>
+</section>
+<section class="l-section" aria-labelledby="how-title" data-reveal>
+<div class="l-section__head"><h2 id="how-title">How it works</h2></div>
 <ol class="l-steps" role="list">
-<li class="c-step"><h3>Choisir une motion</h3><p>Parcourez les questions par thème et lisez le contexte, les arguments Pour et Contre et leurs sources.</p></li>
-<li class="c-step"><h3>Argumenter</h3><p>Rédigez un argument d'au moins 80 caractères. Le coach IA repère le ton agressif et les sophismes avant l'envoi.</p></li>
-<li class="c-step"><h3>Progresser</h3><p>Affrontez l'adversaire IA en 3 manches, puis lisez la fiche du juge : logique, preuves, clarté et respect.</p></li>
+<li class="c-step"><h3>Take a stance</h3><p>Pick For or Against. Your stance is anonymous; you may add your generation and governorate to show how Tunisia thinks.</p></li>
+<li class="c-step"><h3>Argue, rebut</h3><p>In Derja, Arabic, French or English. At least 80 characters, a source if you can. Reply to a specific argument to rebut it.</p></li>
+<li class="c-step"><h3>Change your mind</h3><p>Convinced? Say “Changed my mind”. Here, changing your mind is a sign of strength, not weakness.</p></li>
 </ol>
 </section>
-
-<section class="l-section c-band l-split" aria-labelledby="arene-title" data-reveal>
+<section class="l-section c-band l-split" aria-labelledby="arena-title" data-reveal>
 <div class="u-flow">
-<p class="u-eyebrow">Arène</p>
-<h2 id="arene-title">Trois manches contre une IA qui ne lâche rien</h2>
-<p>Choisissez votre camp ; l'adversaire défend l'autre avec des arguments solides et respectueux. À la fin, un juge IA note votre logique, vos preuves, votre clarté et votre respect de 0 à 10.</p>
-<p><a class="c-button c-button--primary" href="arene.html">Lancer un match <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></p>
+<p class="u-eyebrow">Practice room</p>
+<h2 id="arena-title">Shy to post? Rehearse first.</h2>
+<p>Practise privately before facing real people: three rounds against a sparring partner that runs on your device, then tips to sharpen your arguments. Nothing is published.</p>
+<p><a class="c-button" href="arene.html">Open the practice room <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></p>
 </div>
 <picture><source type="image/avif" srcset="assets/img/arena-480.avif 480w, assets/img/arena-800.avif 800w, assets/img/arena-1200.avif 1200w" sizes="(width >= 64rem) 26rem, 100vw"><source type="image/webp" srcset="assets/img/arena-480.webp 480w, assets/img/arena-800.webp 800w, assets/img/arena-1200.webp 1200w" sizes="(width >= 64rem) 26rem, 100vw"><img src="assets/img/arena-800.jpg" srcset="assets/img/arena-480.jpg 480w, assets/img/arena-800.jpg 800w, assets/img/arena-1200.jpg 1200w" sizes="(width >= 64rem) 26rem, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
 </section>
-
-<section class="l-section c-promise" aria-labelledby="promesse-title" data-reveal>
+<section class="l-section c-promise" aria-labelledby="promise-title" data-reveal>
 <svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg>
 <div>
-<h2 id="promesse-title">Notre promesse : vos idées restent chez vous</h2>
-<p>Toute l'IA d'Agora utilise les modèles intégrés à Chrome et s'exécute sur votre appareil.</p>
+<h2 id="promise-title">Speak freely, respect everyone</h2>
+<p>No account, no email, no phone number, no ads: a username created on your device is enough. Debate ideas and policies, never named individuals.</p>
 <ul role="list">
-<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Aucun serveur</li>
-<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Aucune clé d'API</li>
-<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Aucune donnée envoyée</li>
-<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Fonctionne hors ligne</li>
+<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> No sign-up</li>
+<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Public moderation log</li>
+<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Open, anonymous data</li>
+<li><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Light on mobile data</li>
 </ul>
 </div>
 </section>
@@ -168,29 +209,33 @@
 <div class="l-container">
 <div class="c-footer__grid">
 <div>
-<p class="c-logo"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Agora</span></p>
-<p class="u-muted">Débattre mieux, pas plus fort. Une plateforme d'entraînement à l'argumentation dont l'IA tourne sur votre appareil.</p>
+<p class="c-logo"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></p>
+<p class="u-muted" lang="aeb">Nqéchou, ma n'tkhasmouch.</p><p class="u-muted">Tunisia's open debate square: argue with sources, in Derja, Arabic, French or English, without an account and without insults.</p>
+<p><button class="c-button c-button--small c-button--ghost u-js-only" type="button" aria-pressed="false" data-saver><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-offline"></use></svg> Data saver</button></p>
 </div>
 <div>
-<h2 class="c-footer__title">Explorer</h2>
+<h2 class="c-footer__title">Explore</h2>
 <ul class="c-footer__list" role="list">
-<li><a href="debats.html">Toutes les motions</a></li>
-<li><a href="arene.html">Arène</a></li>
-<li><a href="proposer.html">Proposer un argument</a></li>
+<li><a href="debats.html">All debates</a></li>
+<li><a href="proposer.html">Start a debate</a></li>
+<li><a href="observatoire.html">Observatory</a></li>
+<li><a href="arene.html">Practice room</a></li>
 </ul>
 </div>
 <div>
-<h2 class="c-footer__title">Le projet</h2>
+<h2 class="c-footer__title">Community</h2>
 <ul class="c-footer__list" role="list">
-<li><a href="a-propos.html#ia">Comment marche l'IA locale</a></li>
-<li><a href="a-propos.html#confidentialite">Confidentialité</a></li>
-<li><a href="a-propos.html#accessibilite">Accessibilité</a></li>
+<li><a href="profil.html">Profiles and leaderboard</a></li>
+<li><a href="moderation.html">Moderation and public log</a></li>
+<li><a href="a-propos.html#charter">Debate charter</a></li>
+<li><a href="a-propos.html#privacy">Privacy</a></li>
 </ul>
 </div>
 </div>
-<p class="c-footer__legal">Projet d'intégration web : Mohamed Trigui, ESC Sfax, 2026–2027. Motions et pseudonymes fictifs.</p>
+<p class="c-footer__legal">Made in Sfax · Web integration project: Mohamed Trigui, ESC Sfax, 2026–2027. Starting debates and usernames are fictional.</p>
 </div>
 </footer>
 <div class="u-visually-hidden" aria-live="polite" data-announcer></div>
+<div class="c-toasts" role="status" aria-live="polite" data-toasts></div>
 </body>
 </html>
