@@ -964,11 +964,11 @@ def build_moderation():
 def build_apropos():
     faq = [
         ("Do I need an account?", "No. On your first visit, your device creates a username and a secret key kept in the browser. Clearing the site's data starts you over with a new username."),
-        ("Who can read my contributions?", "Everyone: debates are public. Only your username and your texts are shown. Your For/Against stances stay anonymous and only count in totals."),
+        ("Who can read my contributions?", "In this prototype, only people using the same browser: there is no server. Your username and texts are shown; your For/Against stances stay anonymous and only count in totals."),
         ("How does moderation work?", "Three reports hide a post. Volunteer moderators (clubs, teachers) review and decide; every decision is published in the moderation log."),
         ("What does “Changed my mind” mean?", "It is Hiwar's strongest signal: you declare that an argument made you switch sides. Your stance flips and the author is credited on the leaderboard."),
         ("Does the AI read my texts?", "The AI assistants (summary, steelman, tone coach, Arena) run in Chrome, on your device. No text is sent to an AI service."),
-        ("Does the site work offline?", "Reading pages you already visited, yes. Posting and seeing new arguments needs a connection."),
+        ("Does the site work offline?", "Yes, after a first visit: pages, data and your contributions are stored on your device."),
     ]
     items = "\n".join(f'<details class="c-accordion"><summary class="c-accordion__summary">{escape(q)}</summary><div class="c-accordion__body"><p>{escape(a)}</p></div></details>' for q, a in faq)
     main = f"""<main id="contenu" class="l-main">
@@ -992,14 +992,13 @@ def build_apropos():
 <li><strong>Every language we speak:</strong> write in Derja (Arabic or Latin letters, 3 7 9 included), Standard Arabic, French or English. Right-to-left text is handled automatically.</li>
 <li><strong>Every generation:</strong> Gen Z, Millennials, Gen X and elders can declare their generation anonymously, so each debate shows where generations agree and where they part.</li>
 <li><strong>Every region:</strong> the optional governorate field shows how the coast and the interior see things, without ever exposing anyone.</li>
-<li><strong>Safety first:</strong> no account, no phone number, no email. Tunisian law punishes defamation and false information online (including Decree-Law 2022-54), so the charter asks you to debate ideas and policies, not people, and to cite sources.</li>
+<li><strong>Safety first:</strong> no account, no phone number, no email, no server. Tunisian law punishes defamation and false information online (including Decree-Law 2022-54), so the charter asks you to debate ideas and policies, not people, and to cite sources.</li>
 <li><strong>Light on data:</strong> mobile-first pages and a <em>Data saver</em> switch (footer) that hides decorative images.</li>
 </ul>
 </section>
 <section class="l-section u-flow" id="how" aria-labelledby="how-title">
 <h2 id="how-title">How it works</h2>
-<p>Pages are static and readable without JavaScript. With JavaScript, they connect to a PostgreSQL database hosted by Supabase, queried directly with <code>fetch()</code> through its REST API, with no library. The database only allows reading public views and calling functions that check every write: device identity, length, banned words, posting limits, debate status.</p>
-<p>When no database is configured, the site switches to demo mode: everything works the same way, with data kept on your device.</p>
+<p>Hiwar has no server. Pages are static HTML, readable without JavaScript. With JavaScript, the starting debates are loaded from a JSON file with <code>fetch()</code> and saved in your browser (<code>localStorage</code>); every new debate, argument, vote, report and moderation action updates that local copy, with the same rules a server would enforce: length, banned words, posting limits, closed debates. This prototype shows the full experience on one device; sharing debates between users would need a server, which the course excludes.</p>
 </section>
 <section class="l-section u-flow" id="ai" aria-labelledby="ai-title">
 <h2 id="ai-title">People first, AI in the background</h2>
@@ -1007,7 +1006,7 @@ def build_apropos():
 </section>
 <section class="l-section u-flow" id="privacy" aria-labelledby="privacy-title">
 <h2 id="privacy-title">Privacy</h2>
-<p>No email, no password, no advertising cookie, no analytics. The database stores your username, your public texts, your votes (to prevent duplicates) and the hash of your secret key, never the key itself. The Observatory only publishes totals.</p>
+<p>No email, no password, no cookie, no analytics, no server: everything you write stays in your browser until you clear the site's data or press <em>Reset data</em>. The Observatory only shows totals.</p>
 </section>
 <section class="l-section u-flow" aria-labelledby="compat-title">
 <h2 id="compat-title">Compatibility</h2>

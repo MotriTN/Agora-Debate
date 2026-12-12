@@ -1,19 +1,16 @@
 /*
  * How it works: the site's single data layer. Pages call api.listDebates(),
- * api.postArgument()… without knowing where data comes from.
- * - Online mode (config.js filled in): fetch() calls to Supabase's REST API
- *   (PostgREST). Reads = GET on views (debate_feed, argument_feed…), writes =
- *   POST to /rpc/<function>. Every write sends the device's anonymous identity
- *   (id + secret); the database checks everything (see supabase/schema.sql).
- * - Demo mode (config.js empty): the same interface simulated in localStorage,
- *   seeded from data/motions.json, with the same rules (lengths, insults filter,
- *   reports, moderator role with the code HIWAR-MOD-2026).
+ * api.postArgument()… without knowing how data is stored. There is no server
+ * (course constraint): on first visit the content of data/motions.json is loaded
+ * with fetch() and copied into localStorage; every action (new debate, argument,
+ * vote, report, moderation) then updates that local copy with the same rules a
+ * server would apply: lengths, insult filter, rate limits, closed debates,
+ * auto-hide on report, moderator role with the code HIWAR-MOD-2026.
  */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 import { getIdentity, updateIdentity } from './identity.js';
 import { load, save } from './storage.js';
 
-export const MODE = SUPABASE_URL && SUPABASE_ANON_KEY ? 'online' : 'demo';
+export const MODE = 'local';
 export const THEMES = {
   education: 'Education', society: 'Society', economy: 'Economy', environment: 'Environment',
   culture: 'Culture', technology: 'Technology', sport: 'Sport', health: 'Health',
@@ -27,134 +24,7 @@ export class ApiError extends Error {}
 
 const clean = (q) => q.replace(/[(),*%]/g, ' ').trim();
 
-/* =========================================================== online (Supabase REST) */
-const online = {
-  async request(path, { method = 'GET', body, signal } = {}) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-      method,
-      signal,
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    const text = await res.text();
-    const data = text ? JSON.parse(text) : null;
-    if (!res.ok) throw new ApiError(data?.message ?? `Network error (${res.status})`);
-    return data;
-  },
-  rpc(name, args) {
-    return this.request(`rpc/${name}`, { method: 'POST', body: args });
-  },
-  async auth() {
-    const me = getIdentity();
-    if (!me.registered) {
-      const profile = await this.rpc('register_profile', { p_id: me.id, p_secret: me.secret, p_pseudo: me.pseudo, p_hue: me.hue });
-      updateIdentity({ registered: true, pseudo: profile.pseudo });
-    }
-    return getIdentity();
-  },
-  async write(name, args) {
-    const me = await this.auth();
-    const [idKey, secretKey] = Object.keys(args).slice(0, 2);
-    return this.rpc(name, { ...args, [idKey]: me.id, [secretKey]: me.secret });
-  },
-
-  listDebates({ sort = 'hot', theme = '', q = '', limit = 30 } = {}) {
-    const order = { hot: 'pinned.desc,hot.desc', new: 'created_at.desc', divided: 'divided.desc', active: 'last_activity.desc' }[sort];
-    const params = new URLSearchParams({ select: '*', order, limit: String(limit) });
-    if (theme) params.set('theme', `eq.${theme}`);
-    if (clean(q)) params.set('or', `(title.ilike.*${clean(q)}*,context.ilike.*${clean(q)}*)`);
-    return this.request(`debate_feed?${params}`);
-  },
-  async getDebate(id) {
-    const rows = await this.request(`debate_feed?id=eq.${encodeURIComponent(id)}`);
-    return rows[0] ?? null;
-  },
-  listArguments(debateId) {
-    return this.request(`argument_feed?debate_id=eq.${encodeURIComponent(debateId)}&order=created_at.asc`);
-  },
-  async countSince(debateId, iso) {
-    const rows = await this.request(`argument_feed?select=id&debate_id=eq.${encodeURIComponent(debateId)}&created_at=gt.${encodeURIComponent(iso)}`);
-    return rows.length;
-  },
-  activity(limit = 12) {
-    return this.request(`activity_feed?limit=${limit}`);
-  },
-  history(debateId) {
-    return this.rpc('stance_history', { p_debate: debateId });
-  },
-  breakdown(debateId) {
-    return this.rpc('debate_breakdown', { p_debate: debateId });
-  },
-  async getProfile(id) {
-    const rows = await this.request(`profile_public?id=eq.${encodeURIComponent(id)}`);
-    return rows[0] ?? null;
-  },
-  leaderboard(limit = 10) {
-    return this.request(`profile_public?order=deltas_received.desc,votes_received.desc&limit=${limit}`);
-  },
-  profileArguments(id) {
-    return this.request(`argument_feed?author=eq.${encodeURIComponent(id)}&order=created_at.desc&limit=30`);
-  },
-  observatory() {
-    return this.rpc('observatory', {});
-  },
-  modLog() {
-    return this.request('mod_log_public?limit=40');
-  },
-  async myState(debateId) {
-    const me = getIdentity();
-    if (!me.registered) return { side: null, votes: [], deltas: [] };
-    return this.rpc('my_state', { p_voter: me.id, p_secret: me.secret, p_debate: debateId });
-  },
-  async me() {
-    const me = getIdentity();
-    if (!me.registered) return { id: me.id, pseudo: me.pseudo, hue: me.hue, bio: '', role: 'member', banned: false, arguments: 0, debates: 0, votes_received: 0, deltas_received: 0 };
-    return (await this.getProfile(me.id)) ?? { id: me.id, pseudo: me.pseudo, hue: me.hue, role: 'member' };
-  },
-
-  createDebate(d) {
-    return this.write('create_debate', { p_author: 0, p_secret: 0, p_title: d.title, p_context: d.context, p_theme: d.theme, p_side: d.side, p_body: d.body, p_source: d.source || null, p_sensitive: Boolean(d.sensitive) });
-  },
-  postArgument(a) {
-    return this.write('post_argument', { p_author: 0, p_secret: 0, p_debate: a.debateId, p_side: a.side, p_body: a.body, p_source: a.source || null, p_parent: a.parentId ?? null });
-  },
-  toggleVote(argumentId) {
-    return this.write('toggle_vote', { p_voter: 0, p_secret: 0, p_argument: argumentId });
-  },
-  setStance(debateId, side) {
-    return this.write('set_stance', { p_voter: 0, p_secret: 0, p_debate: debateId, p_side: side });
-  },
-  giveDelta(argumentId) {
-    return this.write('give_delta', { p_voter: 0, p_secret: 0, p_argument: argumentId });
-  },
-  report(type, id, reason) {
-    return this.write('report_content', { p_reporter: 0, p_secret: 0, p_type: type, p_id: String(id), p_reason: reason });
-  },
-  deleteOwn(type, id) {
-    return this.write('delete_own', { p_author: 0, p_secret: 0, p_type: type, p_id: String(id) });
-  },
-  async updateProfile({ pseudo, bio, generation, region }) {
-    const profile = await this.write('update_profile', { p_id: 0, p_secret: 0, p_pseudo: pseudo, p_bio: bio, p_generation: generation || null, p_region: region || null });
-    updateIdentity({ pseudo: profile.pseudo });
-    return profile;
-  },
-  async becomeModerator(code) {
-    return this.write('become_moderator', { p_id: 0, p_secret: 0, p_code: code });
-  },
-  modQueue() {
-    return this.write('mod_queue', { p_id: 0, p_secret: 0 });
-  },
-  modAction(action, type, target, note = '') {
-    return this.write('mod_action', { p_id: 0, p_secret: 0, p_action: action, p_type: type, p_target: String(target), p_note: note });
-  },
-};
-
-/* =========================================================== demo (localStorage) */
+/* =========================================================== local store (localStorage) */
 const DEMO_KEY = 'demo-db-v3';
 const DEMO_CODE = 'HIWAR-MOD-2026';
 const BAD_WORDS = /\b(idiot|moron|stupid|retard(ed)?|fuck(ing)?|bitch|bastard|asshole|cunt|connard|salope|pute|zebi|nayek|9a7ba|kahba|miboun|ya7chi|hmar|bhim)\b/i;
@@ -550,7 +420,7 @@ const demo = {
   },
 };
 
-export const api = MODE === 'online' ? online : demo;
+export const api = demo;
 
 /** Reset the local demo database (used by the "Reset demo" button). */
 export function resetDemo() {

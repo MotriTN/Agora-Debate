@@ -3,15 +3,15 @@
 | # | Étape | Branche / PR | État |
 |---|---|---|---|
 | 1–9 | V1 Agora : cahier, fondations, composants, pages, JS, IA, extras, qualité, rapports | #1–#9 | Fait |
-| 10 | Backend Supabase + couche de données | `feat/supabase-backend` #10 | Fait |
+| 10 | Prototype backend + couche de données (backend retiré en #14) | `feat/supabase-backend` #10 | Fait |
 | 11 | Hiwar : version tunisienne, fil social, modération, observatoire | `feat/hiwar` #11 | Fait |
 | 12 | README et captures | `docs/readme` #12 | Fait |
 | 13 | Livrables complétés, slogan | `docs/deliverables` #13 | Fait |
+| 14 | Conformité : aucun backend, livrables PDF | `fix/no-backend` #14 | Fait |
 
 ## Reste à faire par l'auteur
 
 - [ ] Activer GitHub Pages : Settings → Pages → `main` / root.
-- [ ] (Facultatif) Mettre la plateforme en ligne : suivre `supabase/README.md`.
 - [ ] Tester les aides IA dans Chrome et remplir `docs/rapport_ia.md` (« Validation par l'auteur »).
 - [ ] Validateur W3C, Axe / Lighthouse, test clavier et lecteur d'écran.
 - [ ] Relire les 8 débats et les documents.

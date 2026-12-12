@@ -9,7 +9,7 @@ Tunisia's open debate square: every generation, every region, no account.</p>
 <img alt="HTML5" src="https://img.shields.io/badge/HTML5-native-1E5AA8">
 <img alt="CSS3" src="https://img.shields.io/badge/CSS3-@layer%20%C2%B7%20OKLCH-6B7F3A">
 <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-C9A227">
-<img alt="Supabase" src="https://img.shields.io/badge/backend-Supabase%20REST-B3122E">
+<img alt="No backend" src="https://img.shields.io/badge/backend-none-B3122E">
 <img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2%20AA-14202E">
 <img alt="No framework" src="https://img.shields.io/badge/framework-none-5B6573">
 </p>
@@ -23,7 +23,7 @@ Web integration project by **Mohamed Trigui**, ESC Sfax, 2026–2027. Built with
 
 ## Contents
 
-[Why Hiwar](#why-hiwar) · [Features](#features) · [Screenshots](#screenshots) · [Run it](#run-it) · [Go live](#go-live-with-supabase) · [Architecture](#architecture) · [Security](#security-model) · [Quality](#quality) · [Requirements → files](#requirements--files) · [Deliverables](#deliverables) · [History](#project-history) · [Credits](#credits)
+[Why Hiwar](#why-hiwar) · [Features](#features) · [Screenshots](#screenshots) · [Run it](#run-it) · [Architecture](#architecture) · [Data & privacy](#data--privacy) · [Quality](#quality) · [Requirements → files](#requirements--files) · [Deliverables](#deliverables) · [History](#project-history) · [Credits](#credits)
 
 ## Why Hiwar
 
@@ -78,16 +78,9 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Without configuration the site runs in **demo mode**: every feature works and data stays in your browser (a yellow banner says so, with a *Reset demo* button).
+There is **no server**: the starting debates come from `data/motions.json` and everything you post is saved in your browser (`localStorage`). A banner says so, with a *Reset data* button.
 
 **Test both roles:** open the site in a normal window (member) and a private window, then go to *Moderation* and enter the demo code **`HIWAR-MOD-2026`**.
-
-## Go live with Supabase
-
-1. Create a free project on [supabase.com](https://supabase.com).
-2. In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql), then [`supabase/seed.sql`](supabase/seed.sql).
-3. In **Project Settings → API**, copy the Project URL and the *anon public* key into [`js/config.js`](js/config.js).
-4. Reload: everyone now shares the same debates. Details in [`supabase/README.md`](supabase/README.md).
 
 ## Architecture
 
@@ -102,25 +95,26 @@ css/
                       dialog ai-panel arena sections social extras
 js/
   main.js             per-page init (body[data-page]), data saver, magnetic effect, shell
-  api.js              data layer: Supabase REST via fetch() OR local demo, same interface
-  identity.js         anonymous device identity (UUID + secret)      config.js  Supabase keys
+  api.js              data layer: loads data/motions.json, stores contributions in localStorage
+  identity.js         anonymous device identity (UUID + random username)
   thread.js filters.js home.js form.js profile.js observatory.js moderation.js magnetic.js
   menu.js theme.js a11y.js storage.js render.js pwa.js
   ai/                 ai-core prompts summarize steelman translate coach arena judge
-supabase/             schema.sql (tables, RLS, views, RPC, moderation, observatory)  seed.sql
 data/                 motions.json  arena-demo.json   (static content + demo seed)
 assets/               img (avif/webp/jpg × 480/800/1200)  icons (SVG sprite, PWA)  fonts (woff2)
-tools/                build_pages.py build_seed.py generate_images.py generate_maquettes.py
+tools/                build_pages.py generate_images.py generate_maquettes.py
                       contrast-check.mjs check_site.py capture.py
-docs/                 deliverables (see below)
+docs/                 course documents (Markdown sources)
+livrables/            the 4 deliverables as PDF, ready to submit
 ```
 
-## Security model
+## Data & privacy
 
-- The Supabase **anon key is public by design**. Row Level Security is on for every table, with no policy: the public role cannot read or write tables directly.
-- The site only **reads views** (`debate_feed`, `argument_feed`, `profile_public`, `activity_feed`, `mod_log_public`…) and **writes through functions** that check the device secret (only its SHA-256 hash is stored), text length, banned words, rate limits and debate status.
-- Moderator actions require the moderator role (obtained with a hashed invite code) and are logged publicly.
-- Tested on PostgreSQL 16 as the `anon` role: direct table access, impersonation, insults, self-votes, closed debates, rate limits, auto-hide, moderator-only actions and blocked devices are all refused.
+- **No backend** (course constraint): static HTML + `data/*.json`; contributions live in the visitor's browser (`localStorage`), so the prototype shows the full experience on one device.
+- **No account, no email, no phone, no cookie, no analytics.** Each device gets a random identity (`js/identity.js`).
+- The data layer (`js/api.js`) applies the rules a server would: text length, insult filter (English, French, Derja), posting limits, closed debates, auto-hide on report, moderator-only actions with a public log.
+- Optional generation and governorate only feed anonymous totals.
+- To share debates between users, only `js/api.js` would need a server behind it; the pages would not change.
 
 ## Quality
 
@@ -148,29 +142,32 @@ python3 tools/capture.py           # regenerate the 40 screenshots
 | Accessible form validation (`aria-invalid`, `aria-describedby`, live status) | `js/form.js`, `css/components/field.css` |
 | Skip link, `:focus-visible`, live announcements, targets ≥ 24 px | `js/a11y.js`, `css/base.css`, `css/components/header.css` |
 | Contrast ≥ 4.5:1 in both themes | `tools/contrast-check.mjs` |
-| Backend without library | `supabase/schema.sql`, `js/api.js` |
+| No framework, no backend (content in JSON + HTML) | `data/motions.json`, `js/api.js`, `*.html` |
 | Extras: View Transitions, scroll-driven animations, Popover, dialog, PWA | `css/components/extras.css`, `css/components/dialog.css`, `sw.js`, `manifest.webmanifest` |
 
 ## Deliverables
 
-| Deliverable | File |
-|---|---|
-| Cahier des charges (idea, audience, goals, site map, scope, architecture, design, zoning) | [`docs/cahier_des_charges.md`](docs/cahier_des_charges.md) |
-| Zoning wireframes, mobile + desktop, 10 pages | [`docs/maquettes/`](docs/maquettes/) |
-| AI report (verbatim prompts, excerpts, author validation checklists) | [`docs/rapport_ia.md`](docs/rapport_ia.md) |
-| Presentation report (40 screenshots + functional descriptions) | [`docs/rapport_presentation.md`](docs/rapport_presentation.md) |
-| Development journal | [`docs/journal_developpement.md`](docs/journal_developpement.md) |
-| 5-minute oral script + likely questions | [`docs/presentation_orale.md`](docs/presentation_orale.md) |
-| Task plan | [`TASKS.md`](TASKS.md) |
-| Supabase setup guide | [`supabase/README.md`](supabase/README.md) |
+| Deliverable | Ready-to-submit PDF | Source |
+|---|---|---|
+| Cahier des charges (idea, audience, goals, site map, scope, architecture, design, zoning) | [`1_Cahier_des_charges.pdf`](livrables/1_Cahier_des_charges.pdf) | [`docs/cahier_des_charges.md`](docs/cahier_des_charges.md) |
+| Zoning wireframes, mobile + desktop, 10 pages | included in the cahier | [`docs/maquettes/`](docs/maquettes/) |
+| AI integration report (tools, verbatim prompts, validation, rejected proposals) | [`3_Rapport_integration_IA.pdf`](livrables/3_Rapport_integration_IA.pdf) | [`docs/rapport_ia.md`](docs/rapport_ia.md) |
+| Presentation report (40 screenshots + functional descriptions) | [`4_Rapport_presentation.pdf`](livrables/4_Rapport_presentation.pdf) | [`docs/rapport_presentation.md`](docs/rapport_presentation.md) |
+| Public GitHub repository link + Git history | [`2_Depot_GitHub.pdf`](livrables/2_Depot_GitHub.pdf) | this repository |
+| Development journal | — | [`docs/journal_developpement.md`](docs/journal_developpement.md) |
+| 5-minute oral script + likely questions | — | [`docs/presentation_orale.md`](docs/presentation_orale.md) |
+| Task plan | — | [`TASKS.md`](TASKS.md) |
 
 The course documents are written in French; the interface and code are in English.
+
+> **Transparency.** This project was built by one student (the brief plans groups of 3–4) with heavy use of Claude Code, as declared in the AI report. The author's own validation (W3C, Axe, keyboard tests, code walkthrough) is tracked in the checklists of `docs/rapport_ia.md`.
 
 ## Project history
 
 1. **Agora (V1, PRs #1–#9):** AI-assisted debate training site in French, built phase by phase from the course brief.
-2. **Social network (V2):** online debates with Supabase, no login, moderator role, Observatory, English interface.
+2. **Social network (V2):** debates without login, moderator role, Observatory, English interface. A Supabase backend was prototyped and tested, then removed (see 4).
 3. **Hiwar (V3, PRs #10–#13):** Tunisian identity and debates, generations and regions, local constraints, people-first design.
+4. **Compliance (PR #14):** re-checked against the brief; backend removed (“Aucun backend”), local data only, PDF deliverables in `livrables/`.
 
 ## Credits
 

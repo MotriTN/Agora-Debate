@@ -7,12 +7,9 @@
  * 3. One click handler (event delegation) serves every action button:
  *    Convincing, Changed my mind, Rebut, Report, Delete.
  * 4. The stance box moves the meter and the 14-day opinion curve (SVG).
- * 5. Online, every POLL_SECONDS we ask how many new arguments exist and show a
- *    "N new arguments" pill instead of jumping the page.
- * 6. Moderators get a small toolbar: pin, close/reopen, official summary.
+ * 5. Moderators get a small toolbar: pin, close/reopen, official summary.
  */
-import { api, MODE } from './api.js';
-import { POLL_SECONDS } from './config.js';
+import { api } from './api.js';
 import { esc, icon, ago, meterHTML, badges, byline, pictureHTML, imageName, percent } from './render.js';
 import { getIdentity } from './identity.js';
 import { announce, toast } from './a11y.js';
@@ -22,7 +19,6 @@ let debate;
 let args = [];
 let mine = { side: null, votes: [], deltas: [] };
 let me;
-let lastLoad = new Date().toISOString();
 let onRendered = () => {};
 
 const strength = (a) => a.votes + 3 * a.deltas;
@@ -158,7 +154,6 @@ function renderModBar() {
 
 async function refresh() {
   [debate, args, mine] = await Promise.all([api.getDebate(debate.id), api.listArguments(debate.id), api.myState(debate.id)]);
-  lastLoad = new Date().toISOString();
   renderHeader();
   renderStance();
   renderArguments();
@@ -259,7 +254,7 @@ function bindActions() {
     const res = await act(() => api.report(dialog.dataset.type, dialog.dataset.id, reason));
     if (!res) return;
     toast(res.hidden
-      ? `Thank you. The content is now hidden pending review${MODE === 'demo' ? ' (in demo mode one report is enough; online it takes 3)' : ''}.`
+      ? `Thank you. The content is now hidden pending review (in this prototype one report stands for the community).`
       : `Thank you. ${res.reports}/3 reports.`);
     if (dialog.dataset.type === 'debate' && res.hidden) location.href = 'debats.html';
     else await refresh();
@@ -298,33 +293,6 @@ function bindActions() {
   });
 }
 
-function startPolling() {
-  if (MODE !== 'online') return;
-  let pill;
-  setInterval(async () => {
-    if (document.hidden) return;
-    try {
-      const n = await api.countSince(debate.id, lastLoad);
-      if (!n) return;
-      if (!pill) {
-        pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = 'c-button c-button--primary c-button--small c-new-pill';
-        pill.addEventListener('click', async () => {
-          pill.remove();
-          pill = null;
-          await refresh();
-          announce('New arguments loaded');
-        });
-        document.querySelector('.l-debate').before(pill);
-      }
-      pill.textContent = `${n} new argument${n > 1 ? 's' : ''} · show`;
-    } catch {
-      /* Try again next tick. */
-    }
-  }, POLL_SECONDS * 1000);
-}
-
 /** Returns the loaded debate so AI modules can use it; `afterRender` runs after each re-render. */
 export async function initThread({ afterRender } = {}) {
   const root = $('[data-detail]');
@@ -346,7 +314,6 @@ export async function initThread({ afterRender } = {}) {
   renderSpark();
   renderBreakdown();
   bindActions();
-  startPolling();
   return {
     debate,
     getSide: () => mine.side,

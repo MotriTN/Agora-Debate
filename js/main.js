@@ -8,7 +8,7 @@ import { initTheme } from './theme.js';
 import { initMenu } from './menu.js';
 import { initA11y, announce } from './a11y.js';
 import { registerServiceWorker } from './pwa.js';
-import { MODE, resetDemo } from './api.js';
+import { resetDemo } from './api.js';
 import { getIdentity, avatar } from './identity.js';
 import { initMagnetic } from './magnetic.js';
 import { load, save } from './storage.js';
@@ -18,10 +18,10 @@ function initShell() {
   const link = document.querySelector('[data-me-link]');
   if (link) link.innerHTML = `${avatar(me.pseudo, me.hue, 'sm')}<span class="c-me-link__name">${me.pseudo.replace(/[<>&]/g, '')}</span>`;
   const banner = document.querySelector('[data-mode-banner]');
-  if (banner && MODE === 'demo') {
+  if (banner) {
     banner.hidden = false;
-    banner.innerHTML = `<div class="l-container"><span><strong>Demo mode:</strong> data is stored on this device only. Connect Supabase in <code>js/config.js</code> to go live.</span>
-<button class="c-button c-button--small c-button--ghost" type="button" data-reset-demo>Reset demo</button></div>`;
+    banner.innerHTML = `<div class="l-container"><span><strong>Prototype:</strong> no server, your debates and votes are saved in this browser only.</span>
+<button class="c-button c-button--small c-button--ghost" type="button" data-reset-demo>Reset data</button></div>`;
     banner.querySelector('[data-reset-demo]').addEventListener('click', () => {
       resetDemo();
       location.reload();
