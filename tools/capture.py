@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "captures"
-PAGES = {"home": "index.html", "debates": "debats.html", "debate": "debat.html?id=phones-in-schools", "arena": "arene.html",
+PAGES = {"home": "index.html", "debates": "debats.html", "debate": "debat.html?id=bac-25-percent", "arena": "arene.html",
          "start": "proposer.html", "profile": "profil.html", "observatory": "observatoire.html", "moderation": "moderation.html",
          "about": "a-propos.html", "offline": "offline.html"}
 
