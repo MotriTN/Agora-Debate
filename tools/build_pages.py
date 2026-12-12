@@ -23,12 +23,16 @@ BY_ID = {m["id"]: m for m in MOTIONS}
 SEED_ARGS = [{**a, "side": s, "debate_id": m["id"], "debate_title": m["title"]} for m in MOTIONS for s in ("pro", "con") for a in m[s]]
 
 NAV = [
-    ("index.html", "Home", "home"),
-    ("debats.html", "Debates", "debates"),
-    ("proposer.html", "Start a debate", "start"),
-    ("observatoire.html", "Observatory", "observatory"),
-    ("arene.html", "Practice", "arena"),
-    ("a-propos.html", "About", "about"),
+    ("index.html", "Home", "home", "logo"),
+    ("debats.html", "Debates", "debates", "chat"),
+    ("proposer.html", "Start a debate", "start", "pen"),
+    ("observatoire.html", "Observatory", "observatory", "scale"),
+]
+NAV_MORE = [
+    ("arene.html", "Practice room", "arena", "trophy"),
+    ("profil.html", "My profile", "profile", "users"),
+    ("moderation.html", "Moderation", "moderation", "lock"),
+    ("a-propos.html", "About", "about", "info"),
 ]
 
 
@@ -115,7 +119,11 @@ def head(title, desc, page):
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/main.css">
 <script>
-  document.documentElement.classList.add('js');
+  if (location.protocol === 'file:') {{
+    document.addEventListener('DOMContentLoaded', () => document.querySelector('[data-file-warning]')?.removeAttribute('hidden'));
+  }} else {{
+    document.documentElement.classList.add('js');
+  }}
   try {{ const t = JSON.parse(localStorage.getItem('hiwar:theme')); if (t) document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem('hiwar:data-saver'))) document.documentElement.classList.add('is-data-saver'); }} catch (e) {{}}
 </script>
 <script type="module" src="js/main.js"></script>
@@ -126,17 +134,21 @@ def head(title, desc, page):
 
 
 def header(page):
-    items = "\n".join(
-        f'<li><a class="c-nav__link" href="{href}"{" aria-current=\"page\"" if key == page else ""}>{label}</a></li>' for href, label, key in NAV
-    )
+    link = lambda href, label, key, ic: (f'<li{" class=\"c-nav__item--mobile\"" if key == "profile" else ""}><a class="c-nav__link" href="{href}"{" aria-current=\"page\"" if key == page else ""}>'
+                                         f'{icon(ic)}<span>{label}</span></a></li>')
+    items = "\n".join(link(*n) for n in NAV)
+    more = "\n".join(link(*n) for n in NAV_MORE)
     return f"""<a class="c-skip-link" href="#contenu">Skip to content</a>
 <header class="c-header">
 <div class="l-container c-header__inner">
 <a class="c-logo" href="index.html">{icon('logo')}<span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></a>
 <nav class="c-nav" aria-label="Main navigation" data-nav>
-<button class="c-button c-button--ghost c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>{icon('menu')}<span data-nav-label>Menu</span></button>
-<ul class="c-nav__list" id="nav-list" role="list">
+<ul class="c-nav__list" role="list">
 {items}
+<li class="c-nav__toggle-item"><button class="c-nav__link c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-more" data-nav-toggle>{icon('menu')}<span data-nav-label>More</span></button></li>
+</ul>
+<ul class="c-nav__more" id="nav-more" role="list">
+{more}
 </ul>
 </nav>
 <a class="c-me-link u-js-only" href="profil.html" data-me-link><span class="c-avatar c-avatar--sm" aria-hidden="true">?</span><span class="c-me-link__name">My profile</span></a>
@@ -147,6 +159,7 @@ def header(page):
 </div>
 </header>
 <div class="c-mode-banner" data-mode-banner hidden></div>
+<div class="c-file-warning" data-file-warning hidden><div class="l-container">{icon('alert')} <span><strong>Opened as a file:</strong> interactive features are off. Run <code>python3 -m http.server 8000</code> in the project folder and open <a href="http://localhost:8000">localhost:8000</a>, or use the online version.</span></div></div>
 """
 
 
@@ -253,7 +266,7 @@ def build_index():
         f'<span class="c-bars__track" aria-hidden="true"><span class="c-bars__fill" style="--value: {round(divided(m) * 100)}%"></span></span></li>'
         for m in sorted(MOTIONS, key=lambda m: -divided(m))[:3]
     )
-    voices = "".join(avatar(n, i) for i, n in enumerate(sorted(set(a['author'] for a in SEED_ARGS))))
+    voices = "".join(avatar(n, i, "md") for i, n in enumerate(sorted(set(a['author'] for a in SEED_ARGS))))
     themes = "\n".join(
         f'<li><a class="c-theme-tile" href="debats.html?theme={k}">{picture("theme-" + k, "", "(width >= 64rem) 12rem, 45vw")}<span>{escape(v)}</span></a></li>'
         for k, v in THEMES_ALL.items()

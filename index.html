@@ -14,7 +14,11 @@
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/main.css">
 <script>
-  document.documentElement.classList.add('js');
+  if (location.protocol === 'file:') {
+    document.addEventListener('DOMContentLoaded', () => document.querySelector('[data-file-warning]')?.removeAttribute('hidden'));
+  } else {
+    document.documentElement.classList.add('js');
+  }
   try { const t = JSON.parse(localStorage.getItem('hiwar:theme')); if (t) document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem('hiwar:data-saver'))) document.documentElement.classList.add('is-data-saver'); } catch (e) {}
 </script>
 <script type="module" src="js/main.js"></script>
@@ -58,14 +62,18 @@
 <div class="l-container c-header__inner">
 <a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></a>
 <nav class="c-nav" aria-label="Main navigation" data-nav>
-<button class="c-button c-button--ghost c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>Menu</span></button>
-<ul class="c-nav__list" id="nav-list" role="list">
-<li><a class="c-nav__link" href="index.html" aria-current="page">Home</a></li>
-<li><a class="c-nav__link" href="debats.html">Debates</a></li>
-<li><a class="c-nav__link" href="proposer.html">Start a debate</a></li>
-<li><a class="c-nav__link" href="observatoire.html">Observatory</a></li>
-<li><a class="c-nav__link" href="arene.html">Practice</a></li>
-<li><a class="c-nav__link" href="a-propos.html">About</a></li>
+<ul class="c-nav__list" role="list">
+<li><a class="c-nav__link" href="index.html" aria-current="page"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Home</span></a></li>
+<li><a class="c-nav__link" href="debats.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span>Debates</span></a></li>
+<li><a class="c-nav__link" href="proposer.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg><span>Start a debate</span></a></li>
+<li><a class="c-nav__link" href="observatoire.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-scale"></use></svg><span>Observatory</span></a></li>
+<li class="c-nav__toggle-item"><button class="c-nav__link c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-more" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>More</span></button></li>
+</ul>
+<ul class="c-nav__more" id="nav-more" role="list">
+<li><a class="c-nav__link" href="arene.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg><span>Practice room</span></a></li>
+<li class="c-nav__item--mobile"><a class="c-nav__link" href="profil.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg><span>My profile</span></a></li>
+<li><a class="c-nav__link" href="moderation.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg><span>Moderation</span></a></li>
+<li><a class="c-nav__link" href="a-propos.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg><span>About</span></a></li>
 </ul>
 </nav>
 <a class="c-me-link u-js-only" href="profil.html" data-me-link><span class="c-avatar c-avatar--sm" aria-hidden="true">?</span><span class="c-me-link__name">My profile</span></a>
@@ -76,6 +84,7 @@
 </div>
 </header>
 <div class="c-mode-banner" data-mode-banner hidden></div>
+<div class="c-file-warning" data-file-warning hidden><div class="l-container"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> <span><strong>Opened as a file:</strong> interactive features are off. Run <code>python3 -m http.server 8000</code> in the project folder and open <a href="http://localhost:8000">localhost:8000</a>, or use the online version.</span></div></div>
 <main id="contenu" class="l-main">
 <div class="l-container">
 <section class="c-hero l-hero" aria-labelledby="hero-title">
@@ -92,7 +101,7 @@
 <picture><source type="image/avif" srcset="assets/img/hero-480.avif 480w, assets/img/hero-800.avif 800w, assets/img/hero-1200.avif 1200w" sizes="(width >= 64rem) 34rem, 100vw"><source type="image/webp" srcset="assets/img/hero-480.webp 480w, assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w" sizes="(width >= 64rem) 34rem, 100vw"><img src="assets/img/hero-800.jpg" srcset="assets/img/hero-480.jpg 480w, assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w" sizes="(width >= 64rem) 34rem, 100vw" width="1200" height="750" alt="A blue studded Sidi Bou Said door in a whitewashed wall under pink bougainvillea" fetchpriority="high"></picture>
 </section>
 <section class="c-voices l-section" aria-label="Voices" style="margin-block-start: var(--space-6)">
-<span class="c-voices__stack"><span class="c-avatar c-avatar--sm" style="--hue: 0" aria-hidden="true">AK</span><span class="c-avatar c-avatar--sm" style="--hue: 47" aria-hidden="true">DS</span><span class="c-avatar c-avatar--sm" style="--hue: 94" aria-hidden="true">HG</span><span class="c-avatar c-avatar--sm" style="--hue: 141" aria-hidden="true">IB</span><span class="c-avatar c-avatar--sm" style="--hue: 188" aria-hidden="true">MK</span><span class="c-avatar c-avatar--sm" style="--hue: 235" aria-hidden="true">NS</span><span class="c-avatar c-avatar--sm" style="--hue: 282" aria-hidden="true">PM</span><span class="c-avatar c-avatar--sm" style="--hue: 329" aria-hidden="true">RB</span><span class="c-avatar c-avatar--sm" style="--hue: 16" aria-hidden="true">ST</span><span class="c-avatar c-avatar--sm" style="--hue: 63" aria-hidden="true">YS</span></span>
+<span class="c-voices__stack"><span class="c-avatar c-avatar--md" style="--hue: 0" aria-hidden="true">AK</span><span class="c-avatar c-avatar--md" style="--hue: 47" aria-hidden="true">DS</span><span class="c-avatar c-avatar--md" style="--hue: 94" aria-hidden="true">HG</span><span class="c-avatar c-avatar--md" style="--hue: 141" aria-hidden="true">IB</span><span class="c-avatar c-avatar--md" style="--hue: 188" aria-hidden="true">MK</span><span class="c-avatar c-avatar--md" style="--hue: 235" aria-hidden="true">NS</span><span class="c-avatar c-avatar--md" style="--hue: 282" aria-hidden="true">PM</span><span class="c-avatar c-avatar--md" style="--hue: 329" aria-hidden="true">RB</span><span class="c-avatar c-avatar--md" style="--hue: 16" aria-hidden="true">ST</span><span class="c-avatar c-avatar--md" style="--hue: 63" aria-hidden="true">YS</span></span>
 <p><strong>10 voices</strong> from every generation are debating right now. <a href="debats.html">Join them</a>.</p>
 </section>
 <section class="l-section" aria-labelledby="trending-title" data-reveal>

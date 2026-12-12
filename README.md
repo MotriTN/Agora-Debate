@@ -55,6 +55,8 @@ Web integration project by **Mohamed Trigui**, ESC Sfax, 2026–2027. Built with
 - They never vote, never post and never judge public debates.
 
 **Native web extras**
+- **App-like mobile navigation**: bottom tab bar with an accessible “More” menu (`aria-expanded`, Esc, focus return).
+- Opening `index.html` directly as a file shows a clear message explaining how to run it.
 - Works **without JavaScript** (static content), **offline reading** (PWA), dark mode, cross-document **View Transitions**, scroll-driven animations, **Popover API**, `<dialog>`, container queries, **magnetic hover effect** (disabled on touch screens and with reduced motion).
 
 ## Screenshots

@@ -4,7 +4,7 @@ Captures réalisées avec Playwright (Chromium headless) via `tools/capture.py` 
 
 ## Accueil (index.html)
 
-Hero avec la porte de Sidi Bou Saïd et le slogan « Debate, don't fight · نتناقشو، ما نتخاصموش », bandeau des voix (avatars), débats en tendance, « Happening now » (derniers arguments), débats les plus divisés, encart Observatoire, thèmes illustrés, 3 étapes, salle d'entraînement, promesse (sans compte, modération publique, données ouvertes, léger en données).
+Sur mobile, la navigation est une barre d'onglets en bas de l'écran (Accueil, Débats, Lancer un débat, Observatoire, Plus) ; le bouton « Plus » ouvre un menu accessible (aria-expanded, Échap, retour du focus). Hero avec la porte de Sidi Bou Saïd et le slogan « Debate, don't fight · نتناقشو، ما نتخاصموش », bandeau des voix (avatars), débats en tendance, « Happening now » (derniers arguments), débats les plus divisés, encart Observatoire, thèmes illustrés, 3 étapes, salle d'entraînement, promesse (sans compte, modération publique, données ouvertes, léger en données).
 
 | | Clair | Sombre |
 |---|---|---|

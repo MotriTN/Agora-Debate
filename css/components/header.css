@@ -23,9 +23,14 @@
   inset-block-start: 0;
   z-index: 50;
   border-block-end: 1px solid var(--color-border);
-  background-color: color-mix(in oklch, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background-color: var(--color-bg);
   view-transition-name: site-header;
+
+  /* backdrop-filter would trap the fixed bottom bar inside the header, so only use it on desktop. */
+  @media (width >= 64rem) {
+    background-color: color-mix(in oklch, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
 }
 
 .c-header__inner {
@@ -58,21 +63,72 @@
   }
 }
 
+/* Navigation: bottom tab bar on small screens (app-like), inline links from 64rem. */
 .c-nav {
-  order: 3;
-  inline-size: 100%;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  border-block-start: 1px solid var(--color-border);
+  background-color: color-mix(in oklch, var(--color-surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  padding-block-end: env(safe-area-inset-bottom);
 
   @media (width >= 64rem) {
-    order: 0;
-    inline-size: auto;
+    position: static;
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    padding: 0;
   }
 }
 
-.c-nav__toggle {
+.c-nav__list,
+.c-nav__more {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (width >= 64rem) {
+    gap: var(--space-1);
+  }
+}
+
+.c-nav__more {
+  border-block-start: 1px solid var(--color-border);
+
+  /* With JS on small screens, the secondary links fold into a panel above the bar. */
+  .js & {
+    @media (width < 64rem) {
+      display: none;
+      position: absolute;
+      inset: auto var(--space-3) calc(100% + var(--space-2));
+      flex-direction: column;
+      padding: var(--space-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+
+  .js .c-nav[data-open] & {
+    display: flex;
+  }
+
+  @media (width >= 64rem) {
+    border: 0;
+  }
+}
+
+.c-nav__toggle-item {
   display: none;
 
   .js & {
-    display: inline-flex;
+    display: block;
 
     @media (width >= 64rem) {
       display: none;
@@ -80,62 +136,114 @@
   }
 }
 
-.c-nav__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  padding-block-end: var(--space-3);
-  list-style: none;
-  padding-inline: 0;
-
-  @media (width >= 64rem) {
-    padding-block-end: 0;
-  }
-
-  /* With JS on small screens the list collapses behind the toggle. */
-  .js & {
-    @media (width < 64rem) {
-      display: none;
-      flex-direction: column;
-    }
-  }
-
-  .js .c-nav[data-open] & {
-    display: flex;
-  }
-}
-
 .c-nav__link {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  min-block-size: 2.75rem;
-  padding-inline: var(--space-3);
+  justify-content: center;
+  gap: 0.15rem;
+  min-block-size: 3.5rem;
+  min-inline-size: 3.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
   border-radius: var(--radius-1);
-  color: var(--color-text);
-  font-weight: 550;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
   position: relative;
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset-inline: var(--space-3);
-    inset-block-end: 0.45rem;
-    block-size: 2px;
-    background-color: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--duration-base) var(--ease-out);
+  & .u-icon {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
   }
 
-  &:hover::after,
-  &[aria-current="page"]::after {
-    transform: scaleX(1);
+  &:hover {
+    color: var(--color-text);
   }
 
   &[aria-current="page"] {
     color: var(--color-accent);
-    font-weight: 700;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 25% auto;
+      block-size: 3px;
+      border-radius: 0 0 3px 3px;
+      background-color: var(--color-accent);
+    }
+  }
+
+  .c-nav__more & {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    font-size: var(--font-size-0);
+  }
+
+  @media (width >= 64rem) {
+    flex-direction: row;
+    gap: var(--space-1);
+    min-block-size: 2.75rem;
+    min-inline-size: 0;
+    padding-inline: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--font-size-0);
+
+    & .u-icon {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: var(--space-3);
+      inset-block-end: 0.45rem;
+      block-size: 2px;
+      background-color: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    &:hover::after,
+    &[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
+
+    &[aria-current="page"] {
+      font-weight: 700;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+
+/* Room for the bottom bar on small screens. */
+.l-page {
+  @media (width < 64rem) {
+    padding-block-end: 4.5rem;
+  }
+}
+
+.c-file-warning {
+  padding: var(--space-3) 0;
+  background-color: var(--color-con-soft);
+  border-block-end: 2px solid var(--color-con);
+  font-size: var(--font-size-0);
+
+  & .l-container {
+    display: flex;
+    gap: var(--space-2);
+    align-items: start;
   }
 }
 
@@ -164,6 +272,13 @@
   }
 
   html:not(.js) & {
+    display: none;
+  }
+}
+
+/* The header already links to "My profile" on desktop. */
+.c-nav__item--mobile {
+  @media (width >= 64rem) {
     display: none;
   }
 }

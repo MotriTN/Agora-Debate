@@ -14,7 +14,11 @@
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/main.css">
 <script>
-  document.documentElement.classList.add('js');
+  if (location.protocol === 'file:') {
+    document.addEventListener('DOMContentLoaded', () => document.querySelector('[data-file-warning]')?.removeAttribute('hidden'));
+  } else {
+    document.documentElement.classList.add('js');
+  }
   try { const t = JSON.parse(localStorage.getItem('hiwar:theme')); if (t) document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem('hiwar:data-saver'))) document.documentElement.classList.add('is-data-saver'); } catch (e) {}
 </script>
 <script type="module" src="js/main.js"></script>
@@ -58,14 +62,18 @@
 <div class="l-container c-header__inner">
 <a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></a>
 <nav class="c-nav" aria-label="Main navigation" data-nav>
-<button class="c-button c-button--ghost c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>Menu</span></button>
-<ul class="c-nav__list" id="nav-list" role="list">
-<li><a class="c-nav__link" href="index.html">Home</a></li>
-<li><a class="c-nav__link" href="debats.html">Debates</a></li>
-<li><a class="c-nav__link" href="proposer.html">Start a debate</a></li>
-<li><a class="c-nav__link" href="observatoire.html">Observatory</a></li>
-<li><a class="c-nav__link" href="arene.html">Practice</a></li>
-<li><a class="c-nav__link" href="a-propos.html">About</a></li>
+<ul class="c-nav__list" role="list">
+<li><a class="c-nav__link" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Home</span></a></li>
+<li><a class="c-nav__link" href="debats.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span>Debates</span></a></li>
+<li><a class="c-nav__link" href="proposer.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg><span>Start a debate</span></a></li>
+<li><a class="c-nav__link" href="observatoire.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-scale"></use></svg><span>Observatory</span></a></li>
+<li class="c-nav__toggle-item"><button class="c-nav__link c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-more" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>More</span></button></li>
+</ul>
+<ul class="c-nav__more" id="nav-more" role="list">
+<li><a class="c-nav__link" href="arene.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg><span>Practice room</span></a></li>
+<li class="c-nav__item--mobile"><a class="c-nav__link" href="profil.html" aria-current="page"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg><span>My profile</span></a></li>
+<li><a class="c-nav__link" href="moderation.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg><span>Moderation</span></a></li>
+<li><a class="c-nav__link" href="a-propos.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg><span>About</span></a></li>
 </ul>
 </nav>
 <a class="c-me-link u-js-only" href="profil.html" data-me-link><span class="c-avatar c-avatar--sm" aria-hidden="true">?</span><span class="c-me-link__name">My profile</span></a>
@@ -76,6 +84,7 @@
 </div>
 </header>
 <div class="c-mode-banner" data-mode-banner hidden></div>
+<div class="c-file-warning" data-file-warning hidden><div class="l-container"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> <span><strong>Opened as a file:</strong> interactive features are off. Run <code>python3 -m http.server 8000</code> in the project folder and open <a href="http://localhost:8000">localhost:8000</a>, or use the online version.</span></div></div>
 <main id="contenu" class="l-main">
 <div class="l-container">
 <div data-profile-head>
