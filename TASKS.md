@@ -1,23 +1,23 @@
 # TASKS : plan solo (Mohamed Trigui)
 
-Projet individuel : une branche et une PR par phase, Conventional Commits.
-
-| # | Phase | Branche | État |
+| # | Étape | Branche / PR | État |
 |---|---|---|---|
-| 1 | Cahier des charges + zoning | `docs/cahier` | Fait (PR #1) |
-| 2 | Fondations (tokens, couches, polices, icônes, images) | `feat/foundations` | Fait (PR #2) |
-| 3 | Coquille et composants | `feat/shell-components` | Fait (PR #3) |
-| 4 | 7 pages sans JS | `feat/pages` | Fait (PR #4) |
-| 5 | JavaScript (rendu, filtres, vote, formulaire, a11y) | `feat/js` | Fait (PR #5) |
-| 6 | IA embarquée avec replis | `feat/ai` | Fait (PR #6) |
-| 7 | Extras natifs + PWA | `feat/extras` | Fait (PR #7) |
-| 8 | Qualité | `chore/quality` | Fait (PR #8) |
-| 9 | Rapports + README | `docs/reports` | Fait (PR #9) |
+| 1–9 | V1 Agora : cahier, fondations, composants, pages, JS, IA, extras, qualité, rapports | #1–#9 | Fait |
+| 10 | Backend Supabase + couche de données | `feat/supabase-backend` #10 | Fait |
+| 11 | Hiwar : version tunisienne, fil social, modération, observatoire | `feat/hiwar` #11 | Fait |
+| 12 | README et captures | `docs/readme` #12 | Fait |
+| 13 | Livrables complétés, slogan | `docs/deliverables` #13 | Fait |
 
 ## Reste à faire par l'auteur
 
-- [ ] Tester les 6 fonctions IA dans un Chrome avec IA intégrée et remplir `docs/rapport_ia.md` (« Validation par l'auteur »).
-- [ ] Passer les 7 pages au validateur W3C et à Axe / Lighthouse.
-- [ ] Test clavier complet et test avec un lecteur d'écran (NVDA ou VoiceOver).
-- [ ] Relire les textes des motions et le cahier des charges.
-- [ ] Répéter la démo de 5 minutes (`docs/presentation_orale.md`).
+- [ ] Activer GitHub Pages : Settings → Pages → `main` / root.
+- [ ] (Facultatif) Mettre la plateforme en ligne : suivre `supabase/README.md`.
+- [ ] Tester les aides IA dans Chrome et remplir `docs/rapport_ia.md` (« Validation par l'auteur »).
+- [ ] Validateur W3C, Axe / Lighthouse, test clavier et lecteur d'écran.
+- [ ] Relire les 8 débats et les documents.
+- [ ] Répéter la démo (`docs/presentation_orale.md`).
+
+## Pistes suivantes
+
+- Interface en arabe (RTL) avec sélecteur عربي / Français.
+- Navigation mobile par onglets en bas d'écran et onboarding en 3 écrans.

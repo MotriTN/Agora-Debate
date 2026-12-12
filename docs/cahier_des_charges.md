@@ -1,218 +1,140 @@
-# Cahier des charges : Agora
+# Cahier des charges : Hiwar · حوار
 
-> « Débattre mieux, pas plus fort. »
+> **Debate, don't fight.** نتناقشو، ما نتخاصموش
 
-Projet d'intégration web, réalisé seul par **Mohamed Trigui** (ESC Sfax, 2026–2027).
-Contraintes du cours : HTML5, CSS3 et JavaScript (modules ES) uniquement, sans framework, sans bibliothèque et sans serveur.
+Projet d'intégration web réalisé seul par **Mohamed Trigui** (ESC Sfax, 2026–2027).
+Contraintes du cours : HTML5, CSS3 et JavaScript (modules ES) uniquement, sans framework ni bibliothèque. Le contenu de départ est dans `data/*.json` et recopié dans le HTML ; chaque page reste utilisable sans JavaScript.
 
 ## 1. Idée
 
-Agora est une plateforme de débat assistée par une IA **qui tourne sur l'appareil**. L'utilisateur parcourt des motions
-(questions de société), lit les arguments Pour et Contre, vote, propose ses propres arguments et s'entraîne dans une
-« Arène » contre un adversaire IA, puis reçoit une fiche d'évaluation d'un juge IA.
+Hiwar (حوار, « dialogue ») est la place publique tunisienne du débat d'idées : un réseau ouvert, **sans compte**, où chacun peut lancer un débat, défendre son camp avec des sources, réfuter un argument précis et déclarer « J'ai changé d'avis » quand un argument l'a convaincu. Les positions sont anonymes ; ceux qui le souhaitent indiquent leur génération et leur gouvernorat pour montrer **comment la Tunisie pense**.
 
-Toute l'IA passe par les API intégrées à Chrome (Summarizer, LanguageModel, Translator, LanguageDetector). Il n'y a donc
-ni serveur, ni clé d'API, ni bibliothèque, et aucune donnée ne quitte l'appareil. Quand ces API sont absentes, le site
-reste complet : chaque fonction IA a un repli statique (résumé rédigé à la main, match de démonstration enregistré).
+L'IA reste discrète : quelques aides facultatives, exécutées sur l'appareil (API intégrées à Chrome), repliées sous les arguments humains.
 
 ## 2. Public cible
 
-- Lycéens et étudiants de **16 à 25 ans** qui veulent apprendre à argumenter.
-- **Clubs de débat** (préparation de tournois, entraînement aux deux camps).
-- **Enseignants d'argumentation** (support de cours, exemples d'arguments et de sophismes).
+- Jeunes de **16 à 30 ans** (Gen Z et Millennials), principalement sur mobile.
+- Leurs parents et aînés (Gen X, 58+), pour confronter les générations.
+- Clubs de débat, enseignants, associations, chercheurs (données ouvertes).
 
-Contexte d'usage : surtout sur mobile, parfois en classe sur ordinateur, parfois avec une connexion faible (d'où la PWA).
+## 3. Objectifs
 
-## 3. Objectif
+1. Offrir un espace de débat **respectueux** où l'on attaque les idées, jamais les personnes.
+2. Rendre visible la diversité d'opinion entre **générations** et **régions** (côte / intérieur).
+3. Valoriser le changement d'avis comme une force.
+4. Respecter les contraintes tunisiennes : anonymat, multilinguisme, débit mobile limité, cadre légal sur la diffamation.
 
-Faire pratiquer une argumentation **structurée et respectueuse** :
-
-1. comprendre les deux camps d'une question (lecture, résumé, steelman) ;
-2. construire un argument sourcé et sans sophisme (formulaire + coach IA) ;
-3. s'entraîner en conditions réelles (Arène en 3 manches + juge).
-
-Indicateurs de réussite : site utilisable sans JavaScript, conforme WCAG 2.2 AA, pages valides W3C, contraste ≥ 4,5:1
-dans les deux thèmes, fonctionnement hors ligne après la première visite.
+Indicateurs : pages valides W3C, WCAG 2.2 AA, contraste ≥ 4,5:1 dans les deux thèmes, fonctionnement sans JS, lecture hors ligne.
 
 ## 4. Arborescence
 
 ```mermaid
 flowchart TD
-    A["Accueil<br/>index.html"] --> B["Motions<br/>debats.html"]
-    A --> D["Arène<br/>arene.html"]
-    A --> E["Proposer<br/>proposer.html"]
+    A["Accueil<br/>index.html"] --> B["Débats<br/>debats.html"]
+    A --> E["Lancer un débat<br/>proposer.html"]
+    A --> O["Observatoire<br/>observatoire.html"]
+    A --> D["Salle d'entraînement<br/>arene.html"]
     A --> F["À propos<br/>a-propos.html"]
-    B --> C["Détail d'une motion<br/>debat.html?id=…"]
-    C --> E
-    C --> D
+    B --> C["Débat<br/>debat.html?id=…"]
+    C --> P["Profil<br/>profil.html?u=…"]
+    A --> P
+    A --> M["Modération<br/>moderation.html"]
     A -. hors connexion .-> G["Hors ligne<br/>offline.html"]
 ```
 
-Navigation principale (identique sur toutes les pages) : Accueil · Motions · Arène · Proposer · À propos.
+## 5. Contenu de départ
 
-## 5. Contenu
-
-8 motions fictives en français, stockées dans `data/motions.json` **et** recopiées dans le HTML (fonctionnement sans JS) :
+8 motions tunisiennes (fictives mais réalistes), avec contexte, 3 arguments par camp, synthèse, sources et répartition par génération :
 
 | id | Motion | Thème |
 |---|---|---|
-| `smartphones-lycee` | Faut-il interdire les smartphones au lycée ? | Éducation |
-| `ia-examens` | L'IA doit-elle corriger les examens ? | Technologie |
-| `teletravail-droit` | Le télétravail doit-il devenir un droit ? | Travail |
-| `transports-gratuits` | Faut-il rendre les transports publics gratuits ? | Société |
-| `reseaux-age` | Les réseaux sociaux doivent-ils vérifier l'âge ? | Technologie |
-| `nucleaire-avenir` | Le nucléaire est-il une énergie d'avenir ? | Environnement |
-| `notes-ecole` | Faut-il supprimer les notes à l'école ? | Éducation |
-| `vote-obligatoire` | Le vote doit-il être obligatoire ? | Société |
-
-Chaque motion contient : thème, statut (ouvert / clos), contexte, 3 à 4 arguments Pour et 3 à 4 arguments Contre (pseudonyme
-de l'auteur, nombre de votes), une synthèse rédigée à la main et des sources.
+| `bac-25-percent` | Supprimer la règle des 25 % au bac ? | Éducation |
+| `private-tutoring` | Interdire aux enseignants de donner des cours particuliers à leurs élèves ? | Éducation |
+| `brain-drain` | Les médecins et ingénieurs formés gratuitement doivent-ils servir en Tunisie avant d'émigrer ? | Économie |
+| `derja-at-school` | Enseigner la Derja comme langue écrite ? | Culture |
+| `wedding-costs` | Encourager un plafond des dépenses de mariage ? | Société |
+| `water-pricing` | Augmenter le prix de l'eau face à la sécheresse ? | Environnement |
+| `interior-investment` | Priorité d'investissement public aux régions intérieures ? | Économie |
+| `military-service` | Un service civique ouvert à toutes et tous ? | Société |
 
 ## 6. Périmètre fonctionnel
 
-| Page | Mise en page | Fonctions retenues | Sans JavaScript |
+| Page | Mise en page | Fonctions | Sans JS |
 |---|---|---|---|
-| `index.html` Accueil | Hero + sections | Hero, 3 motions tendance, « Comment ça marche » en 3 étapes, appel à l'Arène, promesse de confidentialité | Statique |
-| `debats.html` Motions | Grille de cartes + barre latérale de filtres | 8 cartes (titre, badge thème, jauge Pour/Contre, nombre d'arguments), filtres thème / statut / recherche | Cartes en HTML ; formulaire GET `?theme=&q=` lu par JS |
-| `debat.html?id=` Détail | Deux colonnes Pour / Contre + panneau IA | Contexte, arguments, sources, vote local, résumé IA, steelman, traduction EN/AR | `<noscript>` : liens vers les 8 motions + fiche statique de repli |
-| `arene.html` Arène | Fil de discussion + tableau de score | Choix de la motion et du camp, 3 manches contre l'IA, fiche du juge dans un `<dialog>`, historique en localStorage | Match de démonstration pré-enregistré |
-| `proposer.html` Formulaire | Formulaire + aside de règles | Nom, email, motion, camp, argument (≥ 80 caractères), URL de source, consentement ; coach de ton et détection de sophismes | Validation native ; JS affiche la confirmation et enregistre en localStorage |
-| `a-propos.html` | Colonne unique + FAQ `<details>` | Fonctionnement de l'IA locale, confidentialité, compatibilité, accessibilité, crédits | Statique |
-| `offline.html` | Message centré | Page de repli PWA | Statique |
+| Accueil | Hero + sections | Voix, tendances, activité en direct, débats divisés, thèmes, étapes | Contenu statique |
+| Débats | Grille + barre latérale | Tri (tendance, récents, divisés, actifs), filtres, recherche | Cartes statiques, formulaire GET |
+| Débat | Deux colonnes Pour / Contre | Position, courbe, générations, réfutations, votes, changement d'avis, signalement, outils modérateur | Débat d'exemple + liens `<noscript>` |
+| Lancer un débat | Formulaire + aside | Motion, thème, contexte, premier argument, source, sujet sensible, charte | Validation native |
+| Profil | Colonne + aside | Statistiques, édition, génération et gouvernorat facultatifs, classement | Classement statique |
+| Observatoire | Sections de données | Totaux, opinion par thème, changements d'avis, fossé générationnel, export CSV/JSON | Chiffres statiques |
+| Modération | Colonne + aside | Code modérateur, file de signalements, actions, journal public | Texte explicatif |
+| Salle d'entraînement | Fil + tableau de score | Entraînement privé contre l'IA locale, fiche du juge | Match de démonstration |
+| À propos | Colonne unique + FAQ | Charte, lignes rouges, contexte tunisien, confidentialité, accessibilité | Statique |
+| Hors ligne | Message centré | Repli PWA | Statique |
 
-Trois mises en page distinctes au minimum : **hero + sections** (accueil), **grille de cartes** (motions),
-**deux colonnes** (détail, arène, formulaire).
+### Contraintes tunisiennes prises en compte
+
+- **Anonymat** : ni compte, ni email, ni téléphone ; identité d'appareil (UUID + secret dont seule l'empreinte est stockée).
+- **Lignes rouges** : pas de personnes nommées, pas de régionalisme (jihawiya), pas d'attaque contre une religion, pas de diffamation ; la loi tunisienne sanctionne la diffamation et les fausses informations en ligne (dont le décret-loi 2022-54).
+- **Langues** : Derja (lettres arabes ou latines), arabe standard, français, anglais ; `dir="auto"` sur les textes des utilisateurs.
+- **Générations et régions** : facultatives, uniquement dans des totaux anonymes.
+- **Débit** : mobile d'abord, mode « Data saver » qui masque les images décoratives.
 
 ### Hors périmètre
 
-Comptes utilisateurs, serveur, base de données partagée, modération réelle, API d'IA dans le cloud, API IA encore en
-phase d'essai (Writer, Rewriter, Proofreader).
+Comptes et mots de passe, messagerie privée, publicité, IA dans le cloud, application mobile native.
 
-## 7. IA embarquée (`js/ai/`)
+## 7. Architecture technique
 
-| # | Fonction | Page | API | Repli |
-|---|---|---|---|---|
-| 1 | Résumer chaque camp | `debat` | `Summarizer` (key-points, markdown, short) | Synthèse rédigée à la main |
-| 2 | Steelman du camp opposé | `debat` | `LanguageModel` + prompt système | Bouton masqué |
-| 3 | Traduire un argument EN / AR | `debat` | `LanguageDetector` + `Translator` ; arabe en `lang="ar" dir="rtl"` | Bouton masqué |
-| 4 | Adversaire IA | `arene` | `LanguageModel.create({initialPrompts})` + `promptStreaming()` | Match de démonstration |
-| 5 | Juge IA | `arene` | `prompt()` + `responseConstraint` (schéma JSON) | Fiche de la démo |
-| 6 | Coach de ton + sophismes | `proposer` | `LanguageModel` + schéma `{tone, fallacies[], suggestion}` | Validation classique |
+```
+*.html (10 pages générées par tools/build_pages.py)   manifest.webmanifest   sw.js
+css/main.css → @layer reset, tokens, base, layout, components, utilities
+js/main.js (initialisation par page)   js/api.js (REST Supabase OU démo)   js/identity.js   js/config.js
+js/thread.js filters.js home.js form.js profile.js observatory.js moderation.js magnetic.js
+js/ai/ ai-core prompts summarize steelman translate coach arena judge
+supabase/ schema.sql seed.sql      data/ motions.json arena-demo.json
+assets/ img (avif/webp/jpg × 480/800/1200) icons fonts
+tools/ build_pages.py build_seed.py generate_images.py generate_maquettes.py contrast-check.mjs check_site.py capture.py
+```
 
-Règles communes (`ai-core.js`) : détection par `'X' in self` puis `availability()` ; contrôles IA affichés seulement si
-le résultat n'est pas `unavailable` ; session créée au clic ; progression du téléchargement dans un `<progress>` via
-`monitor` ; flux dans une région `aria-live="polite"` avec `aria-busy` ; bouton Stop (`AbortController`) ; mention
-« Généré par IA locale — peut contenir des erreurs » ; session détruite à la fin ; prompts et schémas centralisés dans
-`js/ai/prompts.js`.
+- **Données** : PostgreSQL (Supabase) interrogé par `fetch()` sur l'API REST, sans SDK. Le public ne lit que des **vues** et n'écrit que via des **fonctions** qui vérifient identité, longueur, mots interdits (dont Derja), limites de publication et état du débat. Sans configuration : **mode démo** dans `localStorage`, même interface.
+- **Modération** : masquage automatique à 3 signalements ; rôle modérateur par code d'invitation ; journal public.
+- **CSS** : jetons sur deux niveaux (primitives OKLCH → rôles sémantiques), thème sombre par remappage, BEM `c-` / `l-` / `u-`, imbrication native, sans `!important`, container queries (carte, tableau de score).
+- **Extras** : View Transitions, animations au défilement, Popover API, `<dialog>`, PWA, effet magnétique (pointeur fin uniquement, coupé sous `prefers-reduced-motion`).
 
 ## 8. Charte graphique
 
-Palette reprise de ma précédente application Agora et adaptée (valeurs hex converties en OKLCH dans `css/tokens.css`) :
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Accent (bleu Sidi Bou Saïd) | `#1E5AA8` | `#7FB2F0` |
+| Contre (rouge du drapeau) | `#B3122E` | `#F28B8B` |
+| Pour (olive) | `#5E7032` | `#A3B56B` |
+| IA (sable) | `#8A6512` | `#E3C35A` |
+| Fond (chaux) / texte | `#F8F6F1` / `#14202E` | `#0E1520` / `#E8EDF3` |
 
-| Primitive | Clair | Sombre | Rôle sémantique |
-|---|---|---|---|
-| Terracotta | `#B5543A` | `#E08A6E` | `--color-accent`, `--color-con` |
-| Olive | `#6B7F3A` | `#A3B56B` | `--color-pro` |
-| Or | `#C9A227` | `#E3C35A` | `--color-ai` |
-| Marbre / fond sombre | `#F7F3EE` | `#16130F` | `--color-bg` |
-| Encre | `#1F2328` | `#EDE7DF` | `--color-text` |
+Polices : **Fraunces** (titres) et **Inter** (texte), woff2 auto-hébergées, `font-display: swap`. Illustrations générées par script : portes de Sidi Bou Saïd, arcades de médina, mosaïques, oliveraies, dunes, jasmin, lanternes. Pour et Contre sont toujours accompagnés d'une icône et d'un libellé.
 
-Les teintes sont ajustées si besoin pour atteindre 4,5:1 sur chaque paire de texte (vérifié par `tools/contrast-check.mjs`).
-Pour et Contre ne sont **jamais** signalés par la couleur seule : icône + libellé à chaque fois.
+## 9. Accessibilité
 
-Typographie (2 polices auto-hébergées en woff2, `font-display: swap`) : **Fraunces** pour les titres, **Inter** pour le texte.
-Échelle fluide `--font-size-0..6` en `clamp()`, espacements `--space-1..10`, rayons `--radius-1..3`.
+Repères ARIA, un h1 par page, titres ordonnés, textes alternatifs, libellés, contraste ≥ 4,5:1 (vérifié par script), cibles ≥ 24 px, clavier complet, lien d'évitement, `:focus-visible`, annonces `aria-live`, `lang` et `dir` corrects pour l'arabe.
 
-## 9. Architecture
+## 10. Maquettes (zoning)
 
-```
-index.html debats.html debat.html arene.html proposer.html a-propos.html offline.html
-manifest.webmanifest  sw.js  README.md  TASKS.md  .gitignore
-css/
-  main.css                 # @layer reset, tokens, base, layout, components, utilities; + @import
-  reset.css tokens.css base.css layout.css utilities.css
-  components/              # button, nav, motion-card, badge, meter, argument, field,
-                           # accordion, dialog, ai-panel, chat, scoreboard, popover…
-js/
-  main.js                  # initialisation par page via body[data-page]
-  menu.js theme.js a11y.js storage.js filters.js render.js form.js vote.js pwa.js
-  ai/ ai-core.js prompts.js summarize.js translate.js steelman.js arena.js judge.js coach.js
-data/ motions.json arena-demo.json
-assets/ img/ (avif + webp + jpg en 480/800/1200)  icons/ (sprite SVG)  fonts/ (woff2)
-tools/ generate_maquettes.py generate_images.py contrast-check.mjs capture.py
-docs/ cahier_des_charges.md maquettes/ rapport_ia.md rapport_presentation.md
-      journal_developpement.md presentation_orale.md captures/
-```
+Générées par `tools/generate_maquettes.py`.
 
-### Ordre des couches CSS
+| Page | Mobile | Desktop |
+|---|---|---|
+| Accueil | ![](maquettes/accueil-mobile.svg) | ![](maquettes/accueil-desktop.svg) |
+| Débats | ![](maquettes/debats-mobile.svg) | ![](maquettes/debats-desktop.svg) |
+| Débat | ![](maquettes/debat-mobile.svg) | ![](maquettes/debat-desktop.svg) |
+| Salle d'entraînement | ![](maquettes/arene-mobile.svg) | ![](maquettes/arene-desktop.svg) |
+| Lancer un débat | ![](maquettes/proposer-mobile.svg) | ![](maquettes/proposer-desktop.svg) |
+| Profil | ![](maquettes/profil-mobile.svg) | ![](maquettes/profil-desktop.svg) |
+| Observatoire | ![](maquettes/observatoire-mobile.svg) | ![](maquettes/observatoire-desktop.svg) |
+| Modération | ![](maquettes/moderation-mobile.svg) | ![](maquettes/moderation-desktop.svg) |
+| À propos | ![](maquettes/a-propos-mobile.svg) | ![](maquettes/a-propos-desktop.svg) |
+| Hors ligne | ![](maquettes/offline-mobile.svg) | ![](maquettes/offline-desktop.svg) |
 
-`@layer reset, tokens, base, layout, components, utilities;` : nommage BEM avec préfixe `c-` pour les composants,
-`l-` pour la mise en page, `u-` pour les utilitaires ; imbrication CSS native ; aucun `!important`.
+## 11. Évolution du projet
 
-Jetons sur deux niveaux : **primitives** (`--terracotta-600`, `--space-4`, `--font-size-2`) puis **sémantiques**
-(`--color-bg`, `--color-text`, `--color-accent`, `--color-pro`, `--color-con`, `--color-ai`, `--gap-section`…). Le thème sombre
-ne remappe que les jetons sémantiques, sous `[data-theme="dark"]` et `prefers-color-scheme: dark`, avec `color-scheme`.
-
-### Modules JavaScript
-
-| Module | Rôle |
-|---|---|
-| `main.js` | Lit `body[data-page]` et initialise les modules utiles à la page |
-| `menu.js` | Menu mobile : `aria-expanded`, Échap, retour du focus |
-| `theme.js` | Bascule clair / sombre, mémorisée en localStorage, défaut système |
-| `a11y.js` | Annonceur `aria-live` partagé |
-| `storage.js` | Lecture / écriture localStorage protégées par try/catch |
-| `render.js` | `fetch` de `data/motions.json` et rendu des cartes et du détail |
-| `filters.js` | Filtres thème / statut / recherche, synchronisés avec l'URL |
-| `vote.js` | Vote local Pour / Contre |
-| `form.js` | Validation accessible (`aria-invalid`, `aria-describedby`, statut live) |
-| `pwa.js` | Enregistrement du service worker |
-| `ai/*` | Fonctions IA embarquées (voir § 7) |
-
-### Responsive
-
-Mobile d'abord ; points de rupture vers 40, 64 et 80 rem ; Flexbox + Grid ; grille de cartes
-`repeat(auto-fill, minmax(min(100%, 18rem), 1fr))` ; requêtes de conteneur sur la carte motion (horizontale dès 28 rem)
-et sur le tableau de score de l'Arène.
-
-### Améliorations progressives
-
-View Transitions entre documents (titre de carte → h1 du détail), animations pilotées par le défilement dans
-`@supports` (jauges, apparition des sections, barre de lecture), API Popover (filtres mobiles, info IA, partage),
-`<dialog>` (fiche du juge, confirmation), PWA (manifeste, service worker, page hors ligne, chemins relatifs pour GitHub Pages).
-
-## 10. Accessibilité (WCAG 2.2 AA)
-
-Repères (`header`, `nav`, `main`, `footer`), un seul h1 par page, titres dans l'ordre, textes alternatifs, libellés de
-formulaire, contraste ≥ 4,5:1 dans les deux thèmes, cibles ≥ 24 × 24 px, navigation complète au clavier sans piège,
-lien d'évitement, `:focus-visible` visible, attribut `lang`, animations coupées sous `prefers-reduced-motion`.
-
-## 11. Maquettes (zoning)
-
-Fils de fer générés par `tools/generate_maquettes.py` : boîtes étiquetées, sans style.
-
-### Accueil
-![Accueil mobile](maquettes/accueil-mobile.svg) ![Accueil desktop](maquettes/accueil-desktop.svg)
-
-### Motions
-![Motions mobile](maquettes/debats-mobile.svg) ![Motions desktop](maquettes/debats-desktop.svg)
-
-### Détail d'une motion
-![Détail mobile](maquettes/debat-mobile.svg) ![Détail desktop](maquettes/debat-desktop.svg)
-
-### Arène
-![Arène mobile](maquettes/arene-mobile.svg) ![Arène desktop](maquettes/arene-desktop.svg)
-
-### Proposer
-![Proposer mobile](maquettes/proposer-mobile.svg) ![Proposer desktop](maquettes/proposer-desktop.svg)
-
-### À propos
-![À propos mobile](maquettes/a-propos-mobile.svg) ![À propos desktop](maquettes/a-propos-desktop.svg)
-
-### Hors ligne
-![Hors ligne mobile](maquettes/offline-mobile.svg) ![Hors ligne desktop](maquettes/offline-desktop.svg)
-
-## 12. Planning
-
-Une branche et une Pull Request par phase : cahier des charges → fondations → coquille et composants → pages → JavaScript →
-IA embarquée → extras natifs → qualité → rapports. Détail dans `TASKS.md` et `docs/journal_developpement.md`.
+V1 « Agora » (plateforme d'entraînement au débat avec IA, PR #1–#9) → V2 réseau social en ligne (Supabase, modération, observatoire) → V3 **Hiwar**, adaptation tunisienne (PR #10–#13). Détails dans `journal_developpement.md`.
