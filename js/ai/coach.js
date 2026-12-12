@@ -1,16 +1,16 @@
 /*
- * Comment ça marche : sur le formulaire, le « Coach IA » analyse l'argument avant
- * l'envoi. On envoie le texte au LanguageModel avec responseConstraint = COACH_SCHEMA :
- * la réponse est un JSON { tone, fallacies[], suggestion }. On affiche le ton, les
- * sophismes repérés et une reformulation. L'utilisateur choisit : « Utiliser la
- * suggestion » remplace son texte (il peut encore le modifier), « Ignorer » ferme.
- * Le coach n'empêche jamais l'envoi : la décision reste à l'auteur.
+ * How it works: the AI coach checks an argument before posting. The text goes to
+ * the LanguageModel with responseConstraint = COACH_SCHEMA, so the answer is JSON
+ * { tone, fallacies[], suggestion }. We show the tone, the fallacies found and a
+ * rewording; the user chooses "Use the suggestion" or "Ignore". The coach never
+ * blocks posting: the author decides. initInlineCoach() does the same in the
+ * debate page's composer.
  */
 import { languageModelOptions, create, label, withStop, isAbort } from './ai-core.js';
 import { COACH_SYSTEM, COACH_PROMPT, COACH_SCHEMA } from './prompts.js';
 import { announce } from '../a11y.js';
 
-const TONE = { respectueux: 'Respectueux', neutre: 'Neutre', agressif: 'Agressif' };
+const TONE = { respectful: 'Respectful', neutral: 'Neutral', aggressive: 'Aggressive' };
 
 export async function initCoach() {
   const box = document.querySelector('[data-coach]');
@@ -27,49 +27,49 @@ export async function initCoach() {
   run.addEventListener('click', async () => {
     const text = form.elements.argument.value.trim();
     if (text.length < 20) {
-      output.textContent = 'Écrivez au moins quelques phrases avant de lancer l’analyse.';
+      output.textContent = 'Write a few sentences before running the analysis.';
       return;
     }
     run.disabled = true;
     choice.hidden = true;
     output.replaceChildren();
     output.setAttribute('aria-busy', 'true');
-    output.textContent = 'Analyse en cours…';
+    output.textContent = 'Analysing…';
     let session;
     try {
       const result = await withStop(stop, async (signal) => {
         session = await create('LanguageModel', { ...langs, initialPrompts: [{ role: 'system', content: COACH_SYSTEM }] }, box.querySelector('[data-ai-progress]'), signal);
         const motion = form.elements.motion.selectedOptions[0]?.textContent ?? '';
-        const raw = await session.prompt(COACH_PROMPT(motion, form.elements.camp.value, text), { responseConstraint: COACH_SCHEMA, signal });
+        const raw = await session.prompt(COACH_PROMPT(motion, form.elements.side.value, text), { responseConstraint: COACH_SCHEMA, signal });
         return JSON.parse(raw);
       });
       suggestion = result.suggestion;
       output.innerHTML = '';
       const tone = document.createElement('p');
-      tone.innerHTML = `<strong>Ton :</strong> `;
+      tone.innerHTML = `<strong>Tone:</strong> `;
       tone.append(TONE[result.tone] ?? result.tone);
       const fallacies = document.createElement('div');
       if (result.fallacies.length) {
-        fallacies.innerHTML = '<strong>Sophismes possibles :</strong><ul></ul>';
+        fallacies.innerHTML = '<strong>Possible fallacies:</strong><ul></ul>';
         for (const f of result.fallacies) {
           const li = document.createElement('li');
-          li.innerHTML = '<strong></strong> : ';
+          li.innerHTML = '<strong></strong>: ';
           li.firstChild.textContent = f.name;
           li.append(f.explanation);
           fallacies.querySelector('ul').append(li);
         }
       } else {
-        fallacies.innerHTML = '<p><strong>Sophismes :</strong> aucun repéré.</p>';
+        fallacies.innerHTML = '<p><strong>Fallacies:</strong> none found.</p>';
       }
       const sug = document.createElement('div');
-      sug.innerHTML = '<strong>Suggestion :</strong><p></p>';
+      sug.innerHTML = '<strong>Suggestion:</strong><p></p>';
       sug.lastChild.textContent = suggestion;
       output.append(tone, fallacies, sug);
       label(output);
       choice.hidden = false;
-      announce('Analyse du coach terminée');
+      announce('Coach analysis done');
     } catch (error) {
-      output.textContent = isAbort(error) ? 'Analyse interrompue.' : 'Analyse impossible sur cet appareil.';
+      output.textContent = isAbort(error) ? 'Analysis stopped.' : 'Analysis is not available on this device.';
     } finally {
       output.setAttribute('aria-busy', 'false');
       session?.destroy();
@@ -82,11 +82,41 @@ export async function initCoach() {
     form.elements.argument.dispatchEvent(new Event('input', { bubbles: true }));
     choice.hidden = true;
     form.elements.argument.focus();
-    announce('Suggestion insérée, vous pouvez encore la modifier');
+    announce('Suggestion inserted, you can still edit it');
   });
   box.querySelector('[data-coach-ignore]').addEventListener('click', () => {
     choice.hidden = true;
     output.replaceChildren();
-    announce('Suggestion ignorée');
+    announce('Suggestion ignored');
+  });
+}
+
+/** Tone check inside the debate page composer (same model call, compact output). */
+export async function initInlineCoach(getMotion) {
+  const button = document.querySelector('[data-coach-inline]');
+  const langs = button ? await languageModelOptions() : null;
+  if (!langs) return;
+  button.hidden = false;
+  const form = button.closest('form');
+  const output = form.querySelector('[data-coach-inline-output]');
+  button.addEventListener('click', async () => {
+    const text = form.elements.body.value.trim();
+    if (text.length < 20) return (output.textContent = 'Write a few sentences first.');
+    button.disabled = true;
+    output.setAttribute('aria-busy', 'true');
+    output.textContent = 'Analysing…';
+    let session;
+    try {
+      session = await create('LanguageModel', { ...langs, initialPrompts: [{ role: 'system', content: COACH_SYSTEM }] });
+      const r = JSON.parse(await session.prompt(COACH_PROMPT(getMotion().title, form.elements.side.value, text), { responseConstraint: COACH_SCHEMA }));
+      output.textContent = `Tone: ${TONE[r.tone] ?? r.tone}. ${r.fallacies.length ? `Possible fallacies: ${r.fallacies.map((f) => f.name).join(', ')}.` : 'No fallacy found.'}\nSuggestion: ${r.suggestion}`;
+      label(output);
+    } catch {
+      output.textContent = 'Analysis is not available on this device.';
+    } finally {
+      output.setAttribute('aria-busy', 'false');
+      session?.destroy();
+      button.disabled = false;
+    }
   });
 }

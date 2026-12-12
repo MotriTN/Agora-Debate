@@ -1,20 +1,21 @@
 /*
- * Comment ça marche : chaque argument reçoit deux petits boutons « EN » et « AR ».
- * Au clic, LanguageDetector devine la langue source (ici le français), puis un
- * Translator source → cible est créé (modèle téléchargé si besoin) et traduit le
- * texte. La traduction arabe est affichée avec lang="ar" et dir="rtl" pour que
- * l'ordre de lecture et la police soient corrects. Les boutons n'apparaissent que
- * si les deux API existent.
+ * How it works: every argument gets small "FR" and "AR" buttons. On click,
+ * LanguageDetector guesses the source language (English here), then a Translator
+ * source → target is created (model downloaded if needed) and translates the text.
+ * Arabic output is shown with lang="ar" and dir="rtl" so reading order and font are
+ * right. Buttons only appear when both APIs exist; addTranslateButtons() is called
+ * again after every re-render of the thread.
  */
 import { availability, isUsable, create, label } from './ai-core.js';
 
-const TARGETS = { en: 'EN', ar: 'AR' };
+const TARGETS = { fr: ['FR', 'French'], ar: ['AR', 'Arabic'] };
+let usable = null;
 
 async function detect(text) {
   const detector = await self.LanguageDetector.create();
   try {
     const [best] = await detector.detect(text);
-    return best && best.confidence > 0.5 ? best.detectedLanguage : 'fr';
+    return best && best.confidence > 0.5 ? best.detectedLanguage : 'en';
   } finally {
     detector.destroy();
   }
@@ -22,30 +23,30 @@ async function detect(text) {
 
 export async function initTranslate() {
   if (!isUsable(await availability('LanguageDetector')) || !('Translator' in self)) return;
-  const usable = {};
-  for (const lang of Object.keys(TARGETS)) {
-    usable[lang] = isUsable(await availability('Translator', { sourceLanguage: 'fr', targetLanguage: lang }));
-  }
-  if (!Object.values(usable).some(Boolean)) return;
+  const map = {};
+  for (const lang of Object.keys(TARGETS)) map[lang] = isUsable(await availability('Translator', { sourceLanguage: 'en', targetLanguage: lang }));
+  if (!Object.values(map).some(Boolean)) return;
+  usable = map;
   document.querySelector('[data-ai-unsupported]')?.setAttribute('hidden', '');
   document.querySelector('[data-ai-actions]')?.removeAttribute('hidden');
+  addTranslateButtons();
+}
 
-  for (const item of document.querySelectorAll('[data-argument-id]')) {
-    const footer = item.querySelector('.c-argument__footer');
-    const group = document.createElement('span');
-    group.className = 'l-cluster';
-    group.style.setProperty('--cluster-gap', 'var(--space-1)');
-    for (const [lang, short] of Object.entries(TARGETS)) {
+export function addTranslateButtons() {
+  if (!usable) return;
+  for (const item of document.querySelectorAll('.c-argument[data-argument-id]:not([data-translate-ready])')) {
+    item.dataset.translateReady = '';
+    const actions = item.querySelector('.c-actions');
+    for (const [lang, [short, name]] of Object.entries(TARGETS)) {
       if (!usable[lang]) continue;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'c-button c-button--ai c-button--small';
+      btn.className = 'c-action';
       btn.innerHTML = `<svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-translate"></use></svg> ${short}`;
-      btn.setAttribute('aria-label', `Traduire cet argument en ${lang === 'en' ? 'anglais' : 'arabe'}`);
+      btn.setAttribute('aria-label', `Translate this argument into ${name}`);
       btn.addEventListener('click', () => translateItem(item, lang, btn));
-      group.append(btn);
+      actions?.append(btn);
     }
-    footer.append(group);
   }
 }
 
@@ -59,22 +60,19 @@ async function translateItem(item, lang, button) {
   box.dataset.translation = lang;
   box.setAttribute('aria-live', 'polite');
   box.setAttribute('aria-busy', 'true');
-  box.textContent = 'Traduction en cours…';
-  item.append(box);
+  box.textContent = 'Translating…';
+  item.querySelector('.c-argument__footer').after(box);
   let translator;
   try {
-    const source = await detect(text);
-    translator = await create('Translator', { sourceLanguage: source, targetLanguage: lang });
-    const result = await translator.translate(text);
-    box.replaceChildren();
+    translator = await create('Translator', { sourceLanguage: await detect(text), targetLanguage: lang });
     const p = document.createElement('p');
     p.lang = lang;
     if (lang === 'ar') p.dir = 'rtl';
-    p.textContent = result;
-    box.append(p);
+    p.textContent = await translator.translate(text);
+    box.replaceChildren(p);
     label(box);
   } catch {
-    box.textContent = 'Traduction impossible sur cet appareil.';
+    box.textContent = 'Translation is not available on this device.';
   } finally {
     box.setAttribute('aria-busy', 'false');
     translator?.destroy();

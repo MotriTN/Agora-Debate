@@ -1,18 +1,17 @@
 /*
- * Comment ça marche : à la fin des 3 manches, la transcription du match est envoyée
- * à une NOUVELLE session LanguageModel avec un prompt de juge impartial. On passe
- * responseConstraint = JUDGE_SCHEMA : le modèle doit répondre en JSON avec quatre
- * notes entières de 0 à 10 (logique, preuves, clarté, respect) et un retour écrit.
- * La fiche est ensuite affichée dans un <dialog>. Sans IA, c'est le verdict de la
- * démo (data/arena-demo.json) qui est affiché.
+ * How it works: after 3 rounds, the match transcript goes to a NEW LanguageModel
+ * session with an impartial-judge prompt and responseConstraint = JUDGE_SCHEMA: the
+ * model must answer JSON with four integer scores 0–10 (logic, evidence, clarity,
+ * respect) and written feedback, shown in a <dialog>. Without AI, the demo verdict
+ * (data/arena-demo.json) is shown.
  */
 import { create, label } from './ai-core.js';
 import { JUDGE_SYSTEM, JUDGE_PROMPT, JUDGE_SCHEMA } from './prompts.js';
 
 const CRITERIA = [
-  ['logique', 'Logique'],
-  ['preuves', 'Preuves'],
-  ['clarte', 'Clarté'],
+  ['logic', 'Logic'],
+  ['evidence', 'Evidence'],
+  ['clarity', 'Clarity'],
   ['respect', 'Respect'],
 ];
 
@@ -37,7 +36,7 @@ export function showVerdict(verdict, { generated }) {
   const feedback = dialog.querySelector('[data-judge-feedback]');
   feedback.textContent = verdict.feedback;
   dialog.querySelector('[data-judge-label]').hidden = !generated;
-  if (!generated) feedback.textContent = `Verdict du match de démonstration (écrit à la main). ${verdict.feedback}`;
+  if (!generated) feedback.textContent = `Demo match verdict (written by hand). ${verdict.feedback}`;
   dialog.showModal();
 }
 

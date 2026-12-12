@@ -14,8 +14,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "captures"
-PAGES = {"accueil": "index.html", "debats": "debats.html", "debat": "debat.html?id=smartphones-lycee",
-         "arene": "arene.html", "proposer": "proposer.html", "a-propos": "a-propos.html", "offline": "offline.html"}
+PAGES = {"home": "index.html", "debates": "debats.html", "debate": "debat.html?id=phones-in-schools", "arena": "arene.html",
+         "start": "proposer.html", "profile": "profil.html", "observatory": "observatoire.html", "moderation": "moderation.html",
+         "about": "a-propos.html", "offline": "offline.html"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

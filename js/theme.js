@@ -1,9 +1,8 @@
 /*
- * Comment ça marche : le thème par défaut suit le système (prefers-color-scheme).
- * Quand l'utilisateur clique sur le bouton, on écrit data-theme="dark" ou "light"
- * sur <html> ; tokens.css remappe alors les jetons sémantiques. Le choix est
- * mémorisé dans localStorage. Un petit script dans le <head> de chaque page
- * applique ce choix avant l'affichage pour éviter un flash de mauvais thème.
+ * How it works: the default theme follows the system (prefers-color-scheme). When
+ * the user clicks the button, data-theme="dark" or "light" is written on <html> and
+ * tokens.css remaps the semantic tokens. The choice is saved in localStorage; a
+ * tiny script in each page's <head> applies it before paint to avoid a flash.
  */
 import { load, save } from './storage.js';
 
@@ -16,7 +15,7 @@ function currentTheme() {
 function sync(button) {
   const dark = currentTheme() === 'dark';
   button.setAttribute('aria-pressed', String(dark));
-  button.setAttribute('aria-label', dark ? 'Activer le thème clair' : 'Activer le thème sombre');
+  button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
 }
 
 export function initTheme() {

@@ -1,7 +1,7 @@
 /*
- * Comment ça marche : enregistre le service worker (sw.js) qui met le site en cache
- * pour qu'il fonctionne hors ligne. Le chemin est relatif, donc le site marche aussi
- * dans un sous-dossier comme https://motritn.github.io/Agora-Debate/.
+ * How it works: registers the service worker (sw.js) that caches the site so it
+ * works offline. The path is relative, so the site also works in a sub-folder such
+ * as https://user.github.io/hiwar/.
  */
 export function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;

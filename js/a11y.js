@@ -1,14 +1,13 @@
 /*
- * Comment ça marche : un seul élément caché « annonceur » (aria-live="polite")
- * existe dans chaque page. announce() y écrit un message ; les lecteurs d'écran
- * le lisent sans déplacer le focus. On vide d'abord le texte pour qu'un message
- * identique soit quand même relu.
+ * How it works: one hidden "announcer" (aria-live="polite") lives in every page;
+ * announce() writes a message there and screen readers read it without moving
+ * focus. toast() shows a short visible message (success or error) that disappears
+ * after a few seconds; the toast container is also a live region.
  */
 let region;
 
 export function initA11y() {
   region = document.querySelector('[data-announcer]');
-  // Main landmark is the skip-link target: make it focusable so focus really moves.
   document.querySelector('.c-skip-link')?.addEventListener('click', () => {
     const main = document.getElementById('contenu');
     main?.setAttribute('tabindex', '-1');
@@ -22,4 +21,15 @@ export function announce(message) {
   requestAnimationFrame(() => {
     region.textContent = message;
   });
+}
+
+export function toast(message, tone = 'info') {
+  const box = document.querySelector('[data-toasts]');
+  if (!box) return;
+  const item = document.createElement('p');
+  item.className = 'c-toast';
+  item.dataset.tone = tone;
+  item.textContent = message;
+  box.append(item);
+  setTimeout(() => item.remove(), tone === 'error' ? 6000 : 3500);
 }

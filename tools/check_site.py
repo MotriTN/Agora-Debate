@@ -15,7 +15,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "debats.html", "debat.html", "arene.html", "proposer.html", "a-propos.html", "offline.html"]
+PAGES = ["index.html", "debats.html", "debat.html", "arene.html", "proposer.html", "profil.html", "observatoire.html", "moderation.html", "a-propos.html", "offline.html"]
 problems = []
 
 # 1. Local references in HTML, CSS and sw.js
@@ -60,7 +60,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     for js in (True, False):
         ctx = browser.new_context(java_script_enabled=js, viewport={"width": 390, "height": 844})
-        for name in PAGES + ["debat.html?id=vote-obligatoire", "debats.html?theme=education"]:
+        for name in PAGES + ["debat.html?id=military-service", "debats.html?theme=education"]:
             page = ctx.new_page()
             errors = []
             page.on("console", lambda msg, e=errors: msg.type == "error" and e.append(msg.text))
@@ -75,10 +75,10 @@ with sync_playwright() as p:
                 problems.append(f"{tag}: main looks empty")
             problems.extend(f"{tag}: {e}" for e in errors)
             if js and name.startswith("debat.html?id="):
-                if "vote" not in page.inner_text("h1").lower():
+                if "service" not in page.inner_text("h1").lower():
                     problems.append(f"{tag}: detail not rendered from id")
             if js and name.startswith("debats.html?theme="):
-                visible = page.locator("[data-motion-list] > li:not([hidden])").count()
+                page.wait_for_timeout(600); visible = page.locator("[data-motion-list] > li").count()
                 if visible != 2:
                     problems.append(f"{tag}: filter shows {visible} cards, expected 2")
             page.close()

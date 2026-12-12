@@ -1,18 +1,48 @@
 /*
- * Comment ça marche : point d'entrée unique, chargé en module sur toutes les pages.
- * Il initialise ce qui est commun (thème, menu, accessibilité), puis lit
- * <body data-page="…"> pour lancer seulement les modules utiles à la page.
- * Les modules d'IA sont chargés à la demande (import dynamique) pour ne rien
- * télécharger quand la page n'en a pas besoin.
+ * How it works: single entry point, loaded as a module on every page. It sets up
+ * what every page shares (theme, menu, accessibility, "my profile" link, mode
+ * banner), then reads <body data-page="…"> to start only that page's modules.
+ * AI modules load on demand with dynamic import().
  */
 import { initTheme } from './theme.js';
 import { initMenu } from './menu.js';
 import { initA11y, announce } from './a11y.js';
-import { renderList, renderDetail } from './render.js';
-import { initFilters, reapplyFilters } from './filters.js';
-import { initVote } from './vote.js';
-import { initForm } from './form.js';
 import { registerServiceWorker } from './pwa.js';
+import { MODE, resetDemo } from './api.js';
+import { getIdentity, avatar } from './identity.js';
+import { initMagnetic } from './magnetic.js';
+import { load, save } from './storage.js';
+
+function initShell() {
+  const me = getIdentity();
+  const link = document.querySelector('[data-me-link]');
+  if (link) link.innerHTML = `${avatar(me.pseudo, me.hue, 'sm')}<span class="c-me-link__name">${me.pseudo.replace(/[<>&]/g, '')}</span>`;
+  const banner = document.querySelector('[data-mode-banner]');
+  if (banner && MODE === 'demo') {
+    banner.hidden = false;
+    banner.innerHTML = `<div class="l-container"><span><strong>Demo mode:</strong> data is stored on this device only. Connect Supabase in <code>js/config.js</code> to go live.</span>
+<button class="c-button c-button--small c-button--ghost" type="button" data-reset-demo>Reset demo</button></div>`;
+    banner.querySelector('[data-reset-demo]').addEventListener('click', () => {
+      resetDemo();
+      location.reload();
+    });
+  }
+}
+
+function initDataSaver() {
+  const button = document.querySelector('[data-saver]');
+  const apply = (on) => {
+    document.documentElement.classList.toggle('is-data-saver', on);
+    button?.setAttribute('aria-pressed', String(on));
+  };
+  apply(load('data-saver', false));
+  button?.addEventListener('click', () => {
+    const on = !document.documentElement.classList.contains('is-data-saver');
+    save('data-saver', on);
+    apply(on);
+    announce(on ? 'Data saver on: decorative images hidden' : 'Data saver off');
+  });
+}
 
 function initShare() {
   const copy = document.querySelector('[data-share-copy]');
@@ -20,10 +50,10 @@ function initShare() {
   copy?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(location.href);
-      announce('Lien copié');
-      copy.lastChild.textContent = ' Lien copié';
+      announce('Link copied');
+      copy.lastChild.textContent = ' Link copied';
     } catch {
-      announce('Copie impossible, copiez l’adresse depuis la barre du navigateur');
+      announce('Copy failed: copy the address from the browser bar');
     }
   });
   if (native && navigator.share) {
@@ -33,36 +63,34 @@ function initShare() {
 }
 
 const pages = {
-  async debats() {
-    initFilters();
-    await renderList();
-    reapplyFilters();
-  },
-  async debat() {
-    const motion = await renderDetail();
-    initVote(motion);
+  home: async () => (await import('./home.js')).initHome(),
+  debates: async () => (await import('./filters.js')).initFilters(),
+  async debate() {
     initShare();
-    if (!motion) return;
-    const [summarize, steelman, translate] = await Promise.all([
-      import('./ai/summarize.js'),
-      import('./ai/steelman.js'),
-      import('./ai/translate.js'),
-    ]);
-    summarize.initSummarize(motion);
-    steelman.initSteelman(motion);
+    const translate = await import('./ai/translate.js');
+    const thread = await (await import('./thread.js')).initThread({ afterRender: () => translate.addTranslateButtons() });
+    if (!thread) return;
+    const [summarize, steelman] = await Promise.all([import('./ai/summarize.js'), import('./ai/steelman.js')]);
+    summarize.initSummarize(thread.asMotion);
+    steelman.initSteelman(thread.asMotion, thread.getSide);
     translate.initTranslate();
+    (await import('./ai/coach.js')).initInlineCoach(thread.asMotion);
   },
-  async arene() {
-    (await import('./ai/arena.js')).initArena();
-  },
-  async proposer() {
-    initForm();
+  arena: async () => (await import('./ai/arena.js')).initArena(),
+  async start() {
+    (await import('./form.js')).initForm();
     (await import('./ai/coach.js')).initCoach();
   },
+  profile: async () => (await import('./profile.js')).initProfile(),
+  observatory: async () => (await import('./observatory.js')).initObservatory(),
+  moderation: async () => (await import('./moderation.js')).initModeration(),
 };
 
 initTheme();
 initMenu();
 initA11y();
+initShell();
+initDataSaver();
+initMagnetic();
 registerServiceWorker();
 pages[document.body.dataset.page]?.();

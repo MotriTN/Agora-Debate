@@ -1,26 +1,26 @@
 {
-  "motion": "smartphones-lycee",
+  "motion": "private-tutoring",
   "userSide": "con",
-  "note": "Match de démonstration écrit à la main pour montrer le déroulé d'une partie quand l'IA locale n'est pas disponible.",
+  "note": "Hand-written demo practice match, shown when on-device AI is not available.",
   "rounds": [
     {
-      "user": "Le smartphone est un outil d'apprentissage : dictionnaire, calculatrice, quiz. L'interdire, c'est priver la classe d'un ordinateur que presque chaque élève possède déjà.",
-      "ai": "C'est vrai qu'il peut servir en cours, mais l'outil n'est pas neutre : chaque notification interrompt l'attention. Les établissements peuvent prêter des tablettes configurées pour l'école, sans réseaux sociaux. Pourquoi faudrait-il que l'outil personnel, conçu pour capter l'attention, soit l'outil pédagogique ?"
+      "user": "Teachers' salaries are too low. Banning tutoring without a raise will push the best teachers out of public schools.",
+      "ai": "Salaries are a real problem, but they are a separate fight. The ban targets one specific case: selling lessons to the students you grade. A teacher can still tutor students from other schools. Why should the conflict of interest stay?"
     },
     {
-      "user": "Parce que l'école doit préparer à la vie réelle. Les élèves utiliseront leur téléphone toute leur vie : mieux vaut leur apprendre à le maîtriser que de le cacher dans un casier.",
-      "ai": "Apprendre l'usage raisonné est important, mais cela peut se faire dans des séances encadrées, pas en laissant le téléphone disponible toute la journée. On n'apprend pas à conduire en laissant les clés de voiture à disposition pendant les cours. Une règle claire libère aussi les élèves de la pression sociale d'être joignables en permanence."
+      "user": "Because in small towns there is often only one maths teacher. If he cannot tutor his own students, nobody can help them.",
+      "ai": "Fair point for small towns. Then the solution could be free support classes at school, paid by the ministry, instead of private lessons paid by families. That keeps the help without the pressure on grades."
     },
     {
-      "user": "La comparaison avec la voiture est exagérée : un téléphone ne met la vie de personne en danger. Et les parents ont besoin de joindre leurs enfants en cas d'urgence.",
-      "ai": "Bien vu, l'analogie avait ses limites. Pour les urgences, l'établissement reste joignable et le téléphone peut rester éteint dans le sac plutôt que confisqué. Une interdiction d'usage, et non de possession, répond donc à la fois au besoin de sécurité et à l'objectif de concentration."
+      "user": "Free classes sound good, but the ministry has no budget. Until then, a ban only removes help that families chose freely.",
+      "ai": "Budget is a real constraint. A transition period could allow it: the ban starts only where free support classes exist. That way no student loses help, and the conflict of interest still ends."
     }
   ],
   "verdict": {
-    "logique": 7,
-    "preuves": 5,
-    "clarte": 8,
+    "logic": 7,
+    "evidence": 4,
+    "clarity": 8,
     "respect": 9,
-    "feedback": "Arguments clairs et respectueux, avec une bonne réfutation de l'analogie de la voiture. Pour progresser : appuyer chaque affirmation sur une source ou un exemple chiffré, et anticiper le compromis « interdiction d'usage, pas de possession »."
+    "feedback": "Clear and respectful, with a strong local example (small towns). To improve: bring figures on salaries or tutoring costs, and anticipate the transition-period compromise."
   }
 }

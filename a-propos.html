@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>À propos · Agora</title>
-<meta name="description" content="Fonctionnement de l&#x27;IA locale, confidentialité, compatibilité et accessibilité d&#x27;Agora.">
-<meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+<title>About · Hiwar</title>
+<meta name="description" content="Charter, how it works, privacy, AI and accessibility of Hiwar.">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1520" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,14 +15,14 @@
 <link rel="stylesheet" href="css/main.css">
 <script>
   document.documentElement.classList.add('js');
-  try { const t = JSON.parse(localStorage.getItem('agora:theme')); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  try { const t = JSON.parse(localStorage.getItem('hiwar:theme')); if (t) document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem('hiwar:data-saver'))) document.documentElement.classList.add('is-data-saver'); } catch (e) {}
 </script>
 <script type="module" src="js/main.js"></script>
 </head>
-<body class="l-page" data-page="a-propos">
+<body class="l-page" data-page="about">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="u-visually-hidden">
   <!-- Hand-written 24×24 stroke icons. Used with <svg class="u-icon"><use href="#i-name"/></svg>. -->
-  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M4 12 16 5l12 7M6 12h20M8 14v10M13 14v10M19 14v10M24 14v10M5 27h22"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M8 28V14a8 8 0 0 1 16 0v14M5 28h22"/><path d="M12 28V16a4 4 0 0 1 8 0v12"/><circle cx="13.5" cy="21" r=".6"/><circle cx="18.5" cy="21" r=".6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -53,77 +53,101 @@
   <symbol id="i-offline" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 5-2.8M22 8.5A15 15 0 0 0 11 5M5 12a10 10 0 0 1 4-2M19 12a10 10 0 0 0-3-1.8M8.5 15.5a5 5 0 0 1 7 0M12 19v.5M3 3l18 18"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0ZM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9Z"/></symbol>
 </svg>
-<a class="c-skip-link" href="#contenu">Aller au contenu</a>
+<a class="c-skip-link" href="#contenu">Skip to content</a>
 <header class="c-header">
 <div class="l-container c-header__inner">
-<a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Agora</span></a>
-<nav class="c-nav" aria-label="Navigation principale" data-nav>
+<a class="c-logo" href="index.html"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></a>
+<nav class="c-nav" aria-label="Main navigation" data-nav>
 <button class="c-button c-button--ghost c-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><span data-nav-label>Menu</span></button>
 <ul class="c-nav__list" id="nav-list" role="list">
-<li><a class="c-nav__link" href="index.html">Accueil</a></li>
-<li><a class="c-nav__link" href="debats.html">Motions</a></li>
-<li><a class="c-nav__link" href="arene.html">Arène</a></li>
-<li><a class="c-nav__link" href="proposer.html">Proposer</a></li>
-<li><a class="c-nav__link" href="a-propos.html" aria-current="page">À propos</a></li>
+<li><a class="c-nav__link" href="index.html">Home</a></li>
+<li><a class="c-nav__link" href="debats.html">Debates</a></li>
+<li><a class="c-nav__link" href="proposer.html">Start a debate</a></li>
+<li><a class="c-nav__link" href="observatoire.html">Observatory</a></li>
+<li><a class="c-nav__link" href="arene.html">Practice</a></li>
+<li><a class="c-nav__link" href="a-propos.html" aria-current="page">About</a></li>
 </ul>
 </nav>
-<button class="c-button c-button--ghost c-button--icon c-theme-toggle" type="button" aria-pressed="false" aria-label="Activer le thème sombre" data-theme-toggle>
+<a class="c-me-link u-js-only" href="profil.html" data-me-link><span class="c-avatar c-avatar--sm" aria-hidden="true">?</span><span class="c-me-link__name">My profile</span></a>
+<button class="c-button c-button--ghost c-button--icon c-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" data-theme-toggle>
 <svg class="u-icon c-theme-toggle__sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
 <svg class="u-icon c-theme-toggle__moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
 </button>
 </div>
 </header>
+<div class="c-mode-banner" data-mode-banner hidden></div>
 <main id="contenu" class="l-main">
 <div class="l-container l-prose">
 <header class="c-page-head">
-<p class="u-eyebrow">À propos</p>
-<h1>Une IA qui reste chez vous</h1>
-<p class="u-lead">Agora est un projet d'intégration web : HTML, CSS et JavaScript natifs, sans framework ni serveur.</p>
+
+<p class="u-eyebrow">About</p>
+<h1>A Tunisian square for ideas</h1>
+<p class="u-lead">Hiwar (حوار, “dialogue”) is an open platform where Tunisians of every generation and region debate with arguments and sources. Web integration project: native HTML, CSS and JavaScript, no framework.</p>
 </header>
 <picture><source type="image/avif" srcset="assets/img/about-480.avif 480w, assets/img/about-800.avif 800w, assets/img/about-1200.avif 1200w" sizes="(width >= 48rem) 42rem, 100vw"><source type="image/webp" srcset="assets/img/about-480.webp 480w, assets/img/about-800.webp 800w, assets/img/about-1200.webp 1200w" sizes="(width >= 48rem) 42rem, 100vw"><img src="assets/img/about-800.jpg" srcset="assets/img/about-480.jpg 480w, assets/img/about-800.jpg 800w, assets/img/about-1200.jpg 1200w" sizes="(width >= 48rem) 42rem, 100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture>
-<section class="l-section u-flow" id="ia" aria-labelledby="ia-title">
-<h2 id="ia-title">Comment fonctionne l'IA locale</h2>
-<p>Chrome intègre des modèles de langage qui tournent sur l'appareil. Agora utilise uniquement les API stables :</p>
-<ul>
-<li><strong>Summarizer</strong> : résumé des arguments de chaque camp ;</li>
-<li><strong>LanguageModel</strong> (Prompt API) : steelman, adversaire de l'Arène, juge et coach ;</li>
-<li><strong>LanguageDetector</strong> et <strong>Translator</strong> : traduction d'un argument en anglais ou en arabe.</li>
-</ul>
-<p>Le site vérifie d'abord que chaque API existe, puis sa disponibilité. Les boutons IA n'apparaissent que si le modèle peut fonctionner. Une session est créée au clic, la réponse s'affiche progressivement, un bouton Stop l'interrompt, puis la session est détruite.</p>
+<section class="l-section u-flow" id="charter" aria-labelledby="charter-title">
+<h2 id="charter-title">The debate charter</h2>
+<ol>
+<li>Attack the idea, never the person.</li>
+<li>One idea per argument, justified; a source when you state a fact.</li>
+<li>Answer what was written, not a caricature (no straw man).</li>
+<li>Acknowledge a good argument, even from the other side: “Changed my mind” is an honour, not a defeat.</li>
+<li>No insults, harassment, spam or illegal content.</li>
+<li>No named individuals, no regionalism (jihawiya), no attacks on religion, no defamation.</li>
+</ol>
 </section>
-<section class="l-section u-flow" id="confidentialite" aria-labelledby="conf-title">
-<h2 id="conf-title">Confidentialité</h2>
-<p>Aucune requête n'est envoyée à un serveur d'IA. Aucune donnée personnelle ne quitte votre appareil : l'email du formulaire n'est jamais transmis. Pas de cookie, pas de mesure d'audience.</p>
+<section class="l-section u-flow" id="tunisia" aria-labelledby="tunisia-title">
+<h2 id="tunisia-title">Built for Tunisia</h2>
+<ul>
+<li><strong>Every language we speak:</strong> write in Derja (Arabic or Latin letters, 3 7 9 included), Standard Arabic, French or English. Right-to-left text is handled automatically.</li>
+<li><strong>Every generation:</strong> Gen Z, Millennials, Gen X and elders can declare their generation anonymously, so each debate shows where generations agree and where they part.</li>
+<li><strong>Every region:</strong> the optional governorate field shows how the coast and the interior see things, without ever exposing anyone.</li>
+<li><strong>Safety first:</strong> no account, no phone number, no email. Tunisian law punishes defamation and false information online (including Decree-Law 2022-54), so the charter asks you to debate ideas and policies, not people, and to cite sources.</li>
+<li><strong>Light on data:</strong> mobile-first pages and a <em>Data saver</em> switch (footer) that hides decorative images.</li>
+</ul>
+</section>
+<section class="l-section u-flow" id="how" aria-labelledby="how-title">
+<h2 id="how-title">How it works</h2>
+<p>Pages are static and readable without JavaScript. With JavaScript, they connect to a PostgreSQL database hosted by Supabase, queried directly with <code>fetch()</code> through its REST API, with no library. The database only allows reading public views and calling functions that check every write: device identity, length, banned words, posting limits, debate status.</p>
+<p>When no database is configured, the site switches to demo mode: everything works the same way, with data kept on your device.</p>
+</section>
+<section class="l-section u-flow" id="ai" aria-labelledby="ai-title">
+<h2 id="ai-title">People first, AI in the background</h2>
+<p>Hiwar is about people talking to people. A few optional helpers run on your device and stay folded away: a thread summary (<strong>Summarizer</strong>), the other side's best case and a tone check before you post (<strong>LanguageModel</strong>), translation into French or Arabic (<strong>LanguageDetector</strong>, <strong>Translator</strong>), and a private practice room. They never vote, never post and never judge public debates.</p>
+</section>
+<section class="l-section u-flow" id="privacy" aria-labelledby="privacy-title">
+<h2 id="privacy-title">Privacy</h2>
+<p>No email, no password, no advertising cookie, no analytics. The database stores your username, your public texts, your votes (to prevent duplicates) and the hash of your secret key, never the key itself. The Observatory only publishes totals.</p>
 </section>
 <section class="l-section u-flow" aria-labelledby="compat-title">
-<h2 id="compat-title">Compatibilité</h2>
+<h2 id="compat-title">Compatibility</h2>
 <table>
-<caption class="u-visually-hidden">Fonctions disponibles selon le navigateur</caption>
-<thead><tr><th scope="col">Fonction</th><th scope="col">Chrome récent (ordinateur)</th><th scope="col">Autres navigateurs</th></tr></thead>
+<caption class="u-visually-hidden">Features by browser</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col">Recent Chrome (desktop)</th><th scope="col">Other browsers</th></tr></thead>
 <tbody>
-<tr><th scope="row">Lecture, filtres, vote, formulaire</th><td>Oui</td><td>Oui</td></tr>
-<tr><th scope="row">IA locale</th><td>Selon l'appareil</td><td>Repli statique</td></tr>
-<tr><th scope="row">Transitions de page</th><td>Oui</td><td>Navigation classique</td></tr>
-<tr><th scope="row">Hors ligne (PWA)</th><td>Oui</td><td>Oui</td></tr>
+<tr><th scope="row">Debate, vote, report, moderate</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">On-device AI assistants</th><td>Depends on device</td><td>Hidden</td></tr>
+<tr><th scope="row">Page transitions</th><td>Yes</td><td>Classic navigation</td></tr>
+<tr><th scope="row">Offline reading (PWA)</th><td>Yes</td><td>Yes</td></tr>
 </tbody>
 </table>
 </section>
 <section class="l-section u-flow" aria-labelledby="faq-title">
-<h2 id="faq-title">Questions fréquentes</h2>
-<details class="c-accordion"><summary class="c-accordion__summary">Faut-il un compte ?</summary><div class="c-accordion__body"><p>Non. Agora n&#x27;a ni compte ni serveur. Vos votes, arguments et matchs sont stockés dans le localStorage de votre navigateur.</p></div></details>
-<details class="c-accordion"><summary class="c-accordion__summary">Pourquoi les boutons IA n&#x27;apparaissent-ils pas ?</summary><div class="c-accordion__body"><p>Votre navigateur ne propose pas encore les API d&#x27;IA intégrées, ou le modèle n&#x27;est pas disponible sur cet appareil. Le site reste entièrement utilisable : synthèses écrites à la main et match de démonstration.</p></div></details>
-<details class="c-accordion"><summary class="c-accordion__summary">Le premier usage est-il lent ?</summary><div class="c-accordion__body"><p>Au premier clic, Chrome peut télécharger le modèle. Une barre de progression l&#x27;indique ; ensuite, il est réutilisé sans téléchargement.</p></div></details>
-<details class="c-accordion"><summary class="c-accordion__summary">L&#x27;IA peut-elle se tromper ?</summary><div class="c-accordion__body"><p>Oui. Chaque réponse porte la mention « Généré par IA locale — peut contenir des erreurs ». Vérifiez les faits avec les sources.</p></div></details>
-<details class="c-accordion"><summary class="c-accordion__summary">Puis-je utiliser Agora hors ligne ?</summary><div class="c-accordion__body"><p>Oui, après une première visite : le service worker garde les pages et les données en cache.</p></div></details>
-<details class="c-accordion"><summary class="c-accordion__summary">Comment effacer mes données ?</summary><div class="c-accordion__body"><p>Effacez les données du site dans les réglages de votre navigateur : tout ce qu&#x27;Agora a enregistré disparaît.</p></div></details>
+<h2 id="faq-title">Frequently asked questions</h2>
+<details class="c-accordion"><summary class="c-accordion__summary">Do I need an account?</summary><div class="c-accordion__body"><p>No. On your first visit, your device creates a username and a secret key kept in the browser. Clearing the site&#x27;s data starts you over with a new username.</p></div></details>
+<details class="c-accordion"><summary class="c-accordion__summary">Who can read my contributions?</summary><div class="c-accordion__body"><p>Everyone: debates are public. Only your username and your texts are shown. Your For/Against stances stay anonymous and only count in totals.</p></div></details>
+<details class="c-accordion"><summary class="c-accordion__summary">How does moderation work?</summary><div class="c-accordion__body"><p>Three reports hide a post. Volunteer moderators (clubs, teachers) review and decide; every decision is published in the moderation log.</p></div></details>
+<details class="c-accordion"><summary class="c-accordion__summary">What does “Changed my mind” mean?</summary><div class="c-accordion__body"><p>It is Hiwar&#x27;s strongest signal: you declare that an argument made you switch sides. Your stance flips and the author is credited on the leaderboard.</p></div></details>
+<details class="c-accordion"><summary class="c-accordion__summary">Does the AI read my texts?</summary><div class="c-accordion__body"><p>The AI assistants (summary, steelman, tone coach, Arena) run in Chrome, on your device. No text is sent to an AI service.</p></div></details>
+<details class="c-accordion"><summary class="c-accordion__summary">Does the site work offline?</summary><div class="c-accordion__body"><p>Reading pages you already visited, yes. Posting and seeing new arguments needs a connection.</p></div></details>
 </section>
-<section class="l-section u-flow" id="accessibilite" aria-labelledby="a11y-title">
-<h2 id="a11y-title">Déclaration d'accessibilité</h2>
-<p>Agora vise le niveau AA des WCAG 2.2 : navigation complète au clavier, lien d'évitement, focus visible, contrastes d'au moins 4,5:1 dans les deux thèmes, cibles d'au moins 24 × 24 px, textes alternatifs, annonces <code>aria-live</code> pour les contenus dynamiques et respect de <code>prefers-reduced-motion</code>. Pour et Contre sont toujours signalés par une icône et un libellé, jamais par la couleur seule.</p>
+<section class="l-section u-flow" id="accessibility" aria-labelledby="a11y-title">
+<h2 id="a11y-title">Accessibility statement</h2>
+<p>Hiwar targets WCAG 2.2 level AA: full keyboard navigation, skip link, visible focus, contrast of at least 4.5:1 in both themes, targets of at least 24 × 24 px, alt text, <code>aria-live</code> announcements for new content and respect for <code>prefers-reduced-motion</code>. For and Against always come with an icon and a label, never colour alone.</p>
 </section>
 <section class="l-section u-flow" aria-labelledby="credits-title">
-<h2 id="credits-title">Crédits</h2>
-<p>Conception et intégration : Mohamed Trigui, ESC Sfax, 2026–2027. Polices Fraunces et Inter (licence SIL OFL). Illustrations générées par script dans la palette du projet. Code produit avec l'aide de Claude (voir le rapport IA).</p>
+<h2 id="credits-title">Credits</h2>
+<p>Design and development: Mohamed Trigui, ESC Sfax, 2026–2027. Fraunces and Inter fonts (SIL OFL). Artwork generated by script in the project palette. Code produced with Claude's help (see the AI report).</p>
 </section>
 </div>
 </main>
@@ -131,29 +155,33 @@
 <div class="l-container">
 <div class="c-footer__grid">
 <div>
-<p class="c-logo"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Agora</span></p>
-<p class="u-muted">Débattre mieux, pas plus fort. Une plateforme d'entraînement à l'argumentation dont l'IA tourne sur votre appareil.</p>
+<p class="c-logo"><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg><span>Hiwar <span class="c-logo__ar" lang="ar">حوار</span></span></p>
+<p class="u-muted" lang="aeb">Nqéchou, ma n'tkhasmouch.</p><p class="u-muted">Tunisia's open debate square: argue with sources, in Derja, Arabic, French or English, without an account and without insults.</p>
+<p><button class="c-button c-button--small c-button--ghost u-js-only" type="button" aria-pressed="false" data-saver><svg class="u-icon" aria-hidden="true" focusable="false"><use href="#i-offline"></use></svg> Data saver</button></p>
 </div>
 <div>
-<h2 class="c-footer__title">Explorer</h2>
+<h2 class="c-footer__title">Explore</h2>
 <ul class="c-footer__list" role="list">
-<li><a href="debats.html">Toutes les motions</a></li>
-<li><a href="arene.html">Arène</a></li>
-<li><a href="proposer.html">Proposer un argument</a></li>
+<li><a href="debats.html">All debates</a></li>
+<li><a href="proposer.html">Start a debate</a></li>
+<li><a href="observatoire.html">Observatory</a></li>
+<li><a href="arene.html">Practice room</a></li>
 </ul>
 </div>
 <div>
-<h2 class="c-footer__title">Le projet</h2>
+<h2 class="c-footer__title">Community</h2>
 <ul class="c-footer__list" role="list">
-<li><a href="a-propos.html#ia">Comment marche l'IA locale</a></li>
-<li><a href="a-propos.html#confidentialite">Confidentialité</a></li>
-<li><a href="a-propos.html#accessibilite">Accessibilité</a></li>
+<li><a href="profil.html">Profiles and leaderboard</a></li>
+<li><a href="moderation.html">Moderation and public log</a></li>
+<li><a href="a-propos.html#charter">Debate charter</a></li>
+<li><a href="a-propos.html#privacy">Privacy</a></li>
 </ul>
 </div>
 </div>
-<p class="c-footer__legal">Projet d'intégration web : Mohamed Trigui, ESC Sfax, 2026–2027. Motions et pseudonymes fictifs.</p>
+<p class="c-footer__legal">Made in Sfax · Web integration project: Mohamed Trigui, ESC Sfax, 2026–2027. Starting debates and usernames are fictional.</p>
 </div>
 </footer>
 <div class="u-visually-hidden" aria-live="polite" data-announcer></div>
+<div class="c-toasts" role="status" aria-live="polite" data-toasts></div>
 </body>
 </html>
