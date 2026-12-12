@@ -1,10 +1,10 @@
 /*
- * Comment ça marche : petit « coffre » autour de localStorage. Le navigateur peut
- * refuser l'accès (navigation privée, quota plein) ; chaque appel est donc entouré
- * d'un try/catch et renvoie une valeur par défaut au lieu de faire planter la page.
- * Les données sont stockées en JSON sous une clé préfixée « agora: ».
+ * How it works: a small safe wrapper around localStorage. The browser may refuse
+ * access (private browsing, full quota), so every call is wrapped in try/catch and
+ * returns a default instead of crashing the page. Data is stored as JSON under
+ * keys prefixed "hiwar:".
  */
-const PREFIX = 'agora:';
+const PREFIX = 'hiwar:';
 
 export function load(key, fallback = null) {
   try {
